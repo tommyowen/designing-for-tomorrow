@@ -580,7 +580,10 @@ html:not(.locked) header{padding:calc(var(--pad) * .5) var(--m)}
 #fine{font-family:var(--font)}
 
 /* ---- the reading grid: 12 columns; label rail 2, content 10 ---- */
-.read{background:var(--ground);transition:background 1.2s ease}
+@property --ground{syntax:"<color>";inherits:true;initial-value:#0c0806}
+html{transition:--ground 1.2s ease}
+@media (prefers-reduced-motion:reduce){html{transition:none}}
+.read{background:var(--ground)}
 .unit{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:var(--sp5)}
 .unit>.kick{grid-column:1 / span 2}
 .unit>div{grid-column:3 / -1}
@@ -1069,16 +1072,17 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
 .unit.cine>div>.copy{margin-top:var(--sp8);padding-bottom:var(--s6)}
 .unit.cine>div>.fig.reel{grid-column:1 / -1}
 .fig.reel{--gut:clamp(28px,4vw,72px);--cw:clamp(300px,32vw,600px);position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);height:max(700px,100svh);margin-top:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;max-width:none;overflow:hidden;-webkit-backdrop-filter:none;backdrop-filter:none}
-.rl-gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.rl-glass{position:absolute;inset:0;z-index:0;-webkit-backdrop-filter:blur(44px) saturate(125%);backdrop-filter:blur(44px) saturate(125%);
+.rl-gl{position:absolute;left:-4%;top:-4%;width:27%;height:27%;display:block;z-index:0;transform:scale(4);transform-origin:0 0;filter:blur(11px) saturate(125%)}
+.rl-glass{position:absolute;inset:0;z-index:0;
   background:linear-gradient(180deg,var(--ground) 0%,rgba(10,8,6,.46) 20%,rgba(10,8,6,.4) 78%,var(--ground) 100%)}
 .rl-head{grid-row:1;position:relative;z-index:2;padding:clamp(96px,13vh,132px) var(--m) 0;display:flex;flex-direction:column;gap:var(--sp4)}
 .rl-kick{display:flex;gap:12px;align-items:baseline;font-size:var(--t-label);line-height:1.3;letter-spacing:.05em;text-transform:uppercase;font-weight:500;color:rgba(242,242,242,.6)}
 .rl-kick b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--accent)}
 .rl-head .hl{max-width:14em}
 .rl-sub{margin:0;max-width:30em;font-size:var(--t-body);line-height:1.5;color:rgba(242,242,242,.62)}
+.fig.reel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,var(--ground))}
 .reel-m{display:none}
-.reel-d{grid-row:2;position:relative;z-index:1;min-height:0;display:grid;align-items:center;perspective:1400px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 86%,transparent 100%);padding-bottom:clamp(32px,5vh,64px);
+.reel-d{grid-row:2;position:relative;z-index:1;min-height:0;display:grid;align-items:center;perspective:1400px;padding-bottom:clamp(32px,5vh,64px);
   grid-template-columns:minmax(0,1fr) var(--cw) minmax(0,1fr);column-gap:var(--gut)}
 /* names: the chosen one sits on the centre line; the list slides under it */
 .rl-names{grid-column:1;grid-row:1;align-self:stretch;position:relative;z-index:2;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 30%,#000 70%,transparent 98%);mask-image:linear-gradient(180deg,transparent 2%,#000 30%,#000 70%,transparent 98%)}
@@ -1089,7 +1093,7 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
 /* cards: one column, the chosen card centred in it; the next waits above, the previous below */
 .rl-deck{grid-column:2;grid-row:1;position:relative;z-index:1;display:grid;place-items:center;transform-style:preserve-3d;pointer-events:none}
 .rl-card{grid-area:1 / 1;width:100%;aspect-ratio:16 / 10;position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:var(--g-window);box-shadow:0 50px 100px -30px rgba(0,0,0,.9);cursor:pointer;pointer-events:auto;
-  transform:translate3d(calc(var(--o) * 34%),calc(var(--o) * -68%),0) rotateY(calc((-22 + var(--o) * -7) * 1deg + var(--ty,0deg))) rotateX(var(--tx,0deg)) scale(calc(1 - var(--a) * .1));
+  transform:translate3d(calc(var(--o) * 60%),calc(var(--o) * -66%),0) rotateY(calc((-22 + var(--o) * -7) * 1deg + var(--ty,0deg))) rotateX(var(--tx,0deg)) scale(calc(1 - var(--a) * .1));
   opacity:calc(1 - var(--a) * .45);filter:blur(calc(var(--a) * 6px));z-index:calc(10 - var(--a));transition:transform .6s var(--spring),opacity .6s ease,filter .6s ease}
 .rl-card.far{pointer-events:none;opacity:0}
 .rl-card.tilt{transition:transform .12s linear,opacity .6s ease,filter .6s ease}
@@ -1117,6 +1121,7 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
   .unit.cine>div>.copy{padding:0 0 var(--s6)}
   .fig.reel{display:block;height:auto;overflow:visible}
   .rl-gl,.rl-glass,.reel-d{display:none}
+  .fig.reel::after{display:none}
   .rl-head{padding:var(--s6) var(--m) 0}
   .reel-m{display:grid;gap:var(--sp7,40px);padding:var(--sp6) var(--m) 0}
   .rm{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
