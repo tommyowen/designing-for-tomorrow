@@ -16,7 +16,7 @@
   $$("[data-alt]").forEach((root) => {
     const rects = $$(".frames rect", root), zoom = root.querySelector(".zoom"), btns = $$(".alist button", root), S = [1, 1.62, 4.3];
     let touched = false;
-    const on = (i) => { btns.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k === i)); }); rects.forEach((r, k) => r.classList.toggle("on", k === i)); zoom.style.transform = `scale(${S[i]})`; };
+    const on = (i) => { btns.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k === i)); }); rects.forEach((r, k) => r.classList.toggle("on", k === i)); root.dataset.lv = String(i); zoom.style.transform = `scale(${S[i]})`; };
     btns.forEach((b, i) => { const go = () => { touched = true; on(i); }; b.addEventListener("click", go); b.addEventListener("pointerenter", go); b.addEventListener("focus", go); });
     on(0);
     if (!REDUCED) { let done = false; inView(root, (v) => { if (!v || done) return; done = true; [1, 2, 0].forEach((k, j) => setTimeout(() => !touched && on(k), 1100 + j * 1700)); }, { threshold: .5 }); }
@@ -26,7 +26,7 @@
   $$("[data-fb]").forEach((root) => {
     const F = JSON.parse(root.dataset.fb), [prev, next] = $$(".pg button", root), ix = root.querySelector(".ix"), qa = root.querySelector(".a q"), qb = root.querySelector(".b q"), body = root.querySelector(".fb2");
     let i = 0;
-    const show = () => { body.classList.remove("swap"); void body.offsetWidth; qa.textContent = F[i][0]; qb.textContent = F[i][1]; ix.textContent = (i + 1) + " / " + F.length; body.classList.add("swap"); };
+    const show = () => { body.classList.remove("swap"); void body.offsetWidth; qa.textContent = ""; const sp = document.createElement("span"); sp.textContent = F[i][0]; qa.appendChild(sp); qb.textContent = F[i][1]; ix.textContent = (i + 1) + " / " + F.length; body.classList.add("swap"); };
     prev.addEventListener("click", () => { i = (i + F.length - 1) % F.length; show(); }); next.addEventListener("click", () => { i = (i + 1) % F.length; show(); }); show();
   });
 
@@ -45,6 +45,38 @@
     d.addEventListener("pointermove", (e) => { if (y0 == null) return; const dy = e.clientY - y0; if (dy > 0) { d.style.transition = "none"; d.style.translate = "0 " + dy + "px"; } });
     const up = (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; d.style.transition = ""; if (dy > 70) close(); else d.style.translate = ""; };
     d.addEventListener("pointerup", up); d.addEventListener("pointercancel", up);
+  });
+
+  /* figures move only while they are on screen */
+  $$(".fig").forEach((f) => inView(f, (v) => f.classList.toggle("live", v), { threshold: .2 }));
+
+  /* 03: once the paths have drawn, a point travels the chosen one, start to finish */
+  $$(".f03 .sg.exp").forEach((sg) => {
+    const p = sg.querySelector("path.pick"); if (!p || REDUCED) return;
+    const dot = document.createElement("i"); dot.className = "trav"; sg.appendChild(dot); let done = false;
+    inView(sg, (v) => { if (!v || done) return; done = true; const len = p.getTotalLength(), t0 = performance.now() + 2400, dur = 1700;
+      const tick = (t) => { let k = (t - t0) / dur; if (k < 0) return requestAnimationFrame(tick); if (k >= 1) { dot.style.opacity = "0"; return; } k = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; const pt = p.getPointAtLength(len * k); dot.style.left = pt.x + "%"; dot.style.top = pt.y + "%"; dot.style.opacity = "1"; requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); }, { threshold: .6 });
+  });
+
+  /* 14: a packet travels the loop. Each node lights as it passes, and the centre keeps a notch for every lap. */
+  $$("[data-loop]").forEach((root) => {
+    const orb = root.querySelector(".orb"), nodes = $$("b", root), ticks = $$(".nt line", root); if (REDUCED) return;
+    let a = 0, last = 0, vis = false, q = 0;
+    const step = (t) => { if (!vis) { last = 0; return; } if (last) a += (t - last) / 10000; last = t; const g = a * 2 * Math.PI; orb.setAttribute("cx", (200 + 150 * Math.sin(g)).toFixed(2)); orb.setAttribute("cy", (200 - 150 * Math.cos(g)).toFixed(2));
+      const k = Math.floor(a * 4 + .05); if (k !== q) { q = k; const n = nodes[k % 4]; n.classList.add("hit"); setTimeout(() => n.classList.remove("hit"), 900); if (k % 4 === 0) { const tk = ticks[(k / 4 - 1) % 12]; if (tk) tk.classList.add("on"); } }
+      requestAnimationFrame(step); };
+    inView(root, (v) => { const was = vis; vis = v; if (v && !was) requestAnimationFrame(step); }, { threshold: .3 });
+  });
+
+  /* every segmented control: the selection is one glass thumb that slides to the choice (Relay's tabs), instead of a fill that jumps */
+  $$(".seg").forEach((sg) => {
+    const btns = $$("button", sg); if (!btns.length) return;
+    const th = document.createElement("i"); th.className = "thumb"; th.setAttribute("aria-hidden", "true"); sg.insertBefore(th, sg.firstChild);
+    const place = () => { const i = btns.findIndex((b) => b.getAttribute("aria-pressed") === "true"); sg.style.setProperty("--i", String(Math.max(0, i))); if (i < 0) { th.style.opacity = "0"; return; } const b = btns[i]; th.style.opacity = "1"; th.style.width = b.offsetWidth + "px"; th.style.height = b.offsetHeight + "px"; th.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; };
+    new MutationObserver(place).observe(sg, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+    if (window.ResizeObserver) new ResizeObserver(place).observe(sg);
+    place(); sg.classList.add("slid");
   });
 
   /* film: pick a size for the screen, play only while visible, poster until the first frame */

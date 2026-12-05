@@ -69,7 +69,7 @@ def fig08(pg):
     L = [tuple(t.strip() for t in x.split('—')) for x in L]
     D = ['The future vision.', 'The experience we’re shaping today.', 'The details that make it feel right.']   # his own phrases, from this page's first line
     btn = ''.join(f'<button type="button"><span class="n">{i + 1:02d}</span><strong>{E(a)}</strong><span class="q">{E(b)}?</span><span class="d">{E(D[i])}</span></button>' for i, (a, b) in enumerate(L))
-    svg = '<svg viewBox="0 0 400 300" aria-hidden="true"><g class="zoom"><rect x="24" y="22" width="352" height="256" rx="16"/><path class="dt" d="M44 46h60M44 58h34M300 46h56"/><rect x="100" y="78" width="200" height="150" rx="10"/><path class="dt" d="M114 94h44M114 212h70M250 212h36"/><rect x="164" y="124" width="72" height="54" rx="5"/><path class="dt" d="M172 136h28M172 144h18"/><circle class="dt" cx="224" cy="166" r="4"/></g></svg>'
+    svg = '<svg viewBox="0 0 400 300" aria-hidden="true"><g class="zoom">' '<g class="lv l0"><rect x="24" y="22" width="352" height="256" rx="16"/><path class="dt" d="M44 46h60M44 58h34"/><path class="dt arc" pathLength="1" d="M48 250 C 110 250, 80 60, 352 50"/><circle class="dt" cx="352" cy="50" r="5"/></g>' '<g class="lv l1"><rect x="100" y="78" width="200" height="150" rx="10"/><path class="dt" d="M114 94h44M114 212h70M250 212h36"/><path class="dt" d="M114 110h36v80h-36zM250 110h36v80h-36z"/></g>' '<g class="lv l2"><rect x="164" y="124" width="72" height="54" rx="5"/><path class="dt" d="M172 136h28M172 144h18M172 152h23"/><circle class="dt" cx="224" cy="166" r="4"/><path class="dt" d="M172 164h30v6h-30z"/></g>' '</g></svg>'
     return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><div class="alt" data-alt><div class="frames">{svg}</div><div class="alist">{btn}</div></div></figure>'
 
 FEEDBACK = [["Make it bigger", "What needs to be understood first, and does the hierarchy support that?"],                        # from the narrative
@@ -90,7 +90,7 @@ def fig12(pg):
             out += f'<line pathLength="1" x1="{cx}" y1="112" x2="{x:.1f}" y2="{y:.1f}" style="transition-delay:{.3 + k * .12:.2f}s"/>'
         out += f'<circle class="p halo" cx="{cx}" cy="112" r="26"/><rect class="p work" x="{cx - 9}" y="103" width="18" height="18" rx="4"/>'
         for k, (x, y) in enumerate(pts):
-            out += f'<circle class="p {"lead" if k == 0 else "ring"}" cx="{x:.1f}" cy="{y:.1f}" r="11" style="transition-delay:{.1 + k * .12:.2f}s"/>'
+            out += f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="3.5" style="--dx:{cx - x:.1f}px;--dy:{112 - y:.1f}px;animation-delay:{k * .55:.2f}s"/><circle class="p {"lead" if k == 0 else "ring"}" cx="{x:.1f}" cy="{y:.1f}" r="11" style="transition-delay:{.1 + k * .12:.2f}s"/>'
         return out + f'<text x="{cx}" y="236" text-anchor="middle">{name}</text>'
     svg = f'<svg class="podsvg" viewBox="0 0 640 250" role="img" aria-label="Two illustrative mixed pods, sizes 4 and 3, each around one piece of work">{pod(170, 4, "Pod of 4", -2.2)}{pod(470, 3, "Pod of 3", -1.2)}</svg>'
     return paras(pg['blocks']) + f"""<figure class="fig f12" data-r="3"><div class="podcol">{svg}
@@ -123,10 +123,12 @@ def fig13(pg):
     data = [r for r in rws if len(r) == 4 and r[0] in names]
     assert [d[0] for d in data] == ['Intent', 'Exploration', 'Experience', 'Craft', 'Release'], data
     btns = ''.join(f'<button type="button">{E(d[0])}</button>' for d in data)
-    return paras(pg['blocks']) + f'<figure class="fig" data-r="3" data-stages="{E(json.dumps(data))}"><div class="seg" role="group" aria-label="Stage of the work">{btns}</div><div class="panel" aria-live="polite"></div></figure>'
+    return paras(pg['blocks']) + f'<figure class="fig" data-r="3" data-stages="{E(json.dumps(data))}"><div class="seg rail" role="group" aria-label="Stage of the work">{btns}</div><div class="panel" aria-live="polite"></div></figure>'
 
 def fig14(pg):
-    return paras(pg['blocks']) + '''<figure class="fig" data-r="3"><div class="loop"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.3)"/><g class="orb"><circle cx="200" cy="50" r="7" fill="#f24d12"/></g></svg>
+    import math
+    ticks = ''.join(f'<line x1="{200 + 88 * math.sin(k * math.pi / 6):.1f}" y1="{200 - 88 * math.cos(k * math.pi / 6):.1f}" x2="{200 + 97 * math.sin(k * math.pi / 6):.1f}" y2="{200 - 97 * math.cos(k * math.pi / 6):.1f}"/>' for k in range(12))
+    return paras(pg['blocks']) + f'''<figure class="fig" data-r="3"><div class="loop" data-loop><svg viewBox="0 0 400 400" aria-hidden="true"><circle class="trk" cx="200" cy="200" r="150" pathLength="1"/><g class="nt">{ticks}</g><circle class="orb" cx="200" cy="50" r="6"/></svg>
 <b style="left:50%;top:12.5%">Build</b><b style="left:87.5%;top:50%">Critique</b><b style="left:50%;top:87.5%">Codify</b><b style="left:12.5%;top:50%">Enable</b><em>Collective design intelligence</em></div></figure>'''
 
 def fig15(pg):
@@ -159,7 +161,7 @@ def fig18(pg):
     orb = ''
     for i, w in enumerate(words):
         r = 95 if i % 2 == 0 else 135; a = i * 2 * math.pi / 5 - 1.2; x, y = 150 + r * math.cos(a), 150 + r * math.sin(a)
-        orb += f'<g class="orbit{" r" if i % 2 else ""}"><circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#f24d12"/></g>'
+        orb += f'<line class="spoke" pathLength="1" x1="150" y1="150" x2="{x:.1f}" y2="{y:.1f}" style="transition-delay:{.3 + i * .07:.2f}s"/><circle class="ag" cx="{x:.1f}" cy="{y:.1f}" r="6" style="transition-delay:{.5 + i * .07:.2f}s"/><circle class="go" cx="150" cy="150" r="3" style="--dx:{x - 150:.1f}px;--dy:{y - 150:.1f}px;animation-delay:{i * .9:.1f}s"/>'
     return paras(pg['blocks']) + f'''<figure class="fig" data-r="3"><div class="cap2"><figure><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{me}</svg><figcaption>Traditional resourcing</figcaption></figure>
 <figure><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{ring(135)}{orb}{me}</svg><figcaption>Human + agent</figcaption><div class="chipsline">{"".join(f"<span class=tag>{w}</span>" for w in words)}</div></figure></div><p class="note" style="text-align:center;margin-inline:auto">Extend capacity. Preserve human accountability.</p></figure>'''
 
@@ -190,7 +192,7 @@ def fig23(pg):
 def fig24(pg):
     cad = ['Weekly first 30 days', 'Monthly through day 90', 'Quarterly once stable', 'Continuous feedback and event-triggered validation', 'Six-month library review']
     out = ['Quality of decisions', 'Independent building', 'Reduced avoidable rework', 'Creative capacity']
-    return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><p class="cap" style="margin:0">Review cadence</p><div class="chipsline">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad)}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
+    return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><p class="cap" style="margin:0">Review cadence</p><ol class="cadrail">{"".join(f"<li>{E(c)}</li>" for c in cad[:3])}</ol><div class="chipsline">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad[3:])}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
 
 FIG = {'03': fig03, '05': fig05, '08': fig08, '09': fig09, '10': fig10, '11': fig11, '12': fig12, '13': fig13, '14': fig14, '15': fig15, '16': fig16, '17': fig17, '18': fig18, '19': fig19, '22': fig22, '23': fig23, '24': fig24}
 

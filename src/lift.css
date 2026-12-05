@@ -29,3 +29,132 @@
   .model .end{font-size:10.5px;padding:5px 8px}
   .model .end.resp{left:85%!important;width:6.6em}
 }
+
+/* ---- 03 the curve: labels sit clear of the paths; a point travels the chosen one ---- */
+.f03 .track{margin-bottom:28px}
+.f03 .sg em{bottom:-28px}
+.f03 .trow.now{margin-top:var(--sp4)}
+.f03 .fpa{top:-26px;height:calc(50% + 26px)}
+.f03 .trav{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--k-acc2);box-shadow:0 0 10px 2px var(--accent);opacity:0;pointer-events:none;z-index:2}
+.sg.exp svg{transition-timing-function:var(--sweep)}
+
+/* ---- 12 pods: a pulse goes from each person to the work; the facts are a quiet row ---- */
+.podsvg .pulse{fill:var(--k-acc2);opacity:0}
+.live .podsvg .pulse{animation:pulse12 3.6s var(--sweep) infinite}
+@keyframes pulse12{0%{opacity:0;translate:0 0}8%{opacity:1}55%{opacity:1;translate:var(--dx) var(--dy)}64%,100%{opacity:0;translate:var(--dx) var(--dy)}}
+.f12 .podcol{grid-column:1 / -1;justify-items:center}
+.f12 .stats{grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--g-hair)}
+.f12 .stats div{padding:var(--sp4) var(--sp4) 0 0;border-top:0;gap:2px}
+.f12 .stats div:last-child{border-bottom:0}
+.f12 .stats b{font-size:var(--t-body);line-height:1.3;letter-spacing:0}
+.f12 .stats span{font-size:var(--t-label)}
+.podsvg{max-width:560px}
+.podsvg text{font-size:14px}
+
+/* ---- 14 the loop: glass nodes, a packet, a notch per lap ---- */
+.loop .trk{fill:none;stroke:rgba(255,255,255,.26);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--sweep) .2s}
+.seen .loop .trk{stroke-dashoffset:0}
+.loop .orb{fill:var(--k-acc2);filter:drop-shadow(0 0 6px var(--accent));animation:none}
+.loop .nt line{stroke:rgba(255,255,255,.16);stroke-width:1.5;stroke-linecap:round;transition:stroke .45s var(--spring)}
+.loop .nt line.on{stroke:var(--accent)}
+.loop b{background:rgba(28,18,14,.94);border-color:var(--g-border);box-shadow:var(--g-float);z-index:1;transition:border-color .45s var(--spring),box-shadow .45s var(--spring)}
+.loop b.hit{border-color:var(--accent);box-shadow:0 0 0 4px rgba(242,77,18,.2),var(--g-float)}
+
+/* ---- 18 capacity: work goes out along a spoke and comes back to the designer ---- */
+.cap2 .spoke{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--sweep)}
+.seen .cap2 .spoke{stroke-dashoffset:0}
+.cap2 .ag{fill:var(--ground);stroke:var(--accent);stroke-width:1.5;transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .45s var(--spring)}
+.seen .cap2 .ag{scale:1}
+.cap2 .go{fill:var(--k-acc2);opacity:0}
+.live .cap2 .go{animation:goback 4.5s var(--sweep) infinite}
+@keyframes goback{0%{opacity:0;translate:0 0}6%{opacity:1}38%,52%{opacity:1;translate:var(--dx) var(--dy)}90%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+@media (min-width:761px){.f03 .trow:not(.ax){align-items:start}.f03 .trow:not(.ax)>.lk{margin-top:calc(56px - .75em)}}
+@media (max-width:760px){.f03 .trow.now .track{margin-top:26px}}
+@media (max-width:600px){.f12 .stats{grid-template-columns:1fr}.f12 .stats div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp4);padding:var(--sp3) 0;margin:0}.f12 .stats div + div{border-top:1px solid var(--g-hair);margin-top:0}}
+
+/* ---- segmented controls: one sliding glass thumb; the panel swaps in place ---- */
+.seg{position:relative;background:rgba(255,255,255,.04);border-color:var(--g-hair)}
+.seg .thumb{position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);pointer-events:none;opacity:0;transition:transform .45s var(--spring),width .45s var(--spring),height .45s var(--spring)}
+.seg.slid button{position:relative;z-index:1;transition:color .3s var(--spring)}
+.seg.slid button[aria-pressed="true"]{background:none}
+.seg button:hover{transition:background .2s,color .2s}
+.panel.swap,.scn.swap,.capd.swap,.fb2.swap{animation:none}
+.panel.swap>*,.scn.swap>*{animation:kf2 .45s var(--spring) both}
+.panel.swap>*:nth-child(2),.scn.swap>*:nth-child(2){animation-delay:var(--step)}
+.panel.swap>*:nth-child(3),.scn.swap>*:nth-child(3){animation-delay:calc(var(--step) * 2)}
+@keyframes kf2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* on a phone the choices are a list, one per line, so nothing wraps to an orphan */
+@media (max-width:640px){
+  .seg:not(.rail){display:grid;grid-template-columns:1fr;border-radius:20px;width:100%}
+  .seg:not(.rail) button{justify-content:flex-start;text-align:left;border-radius:16px}
+  .seg:not(.rail) .thumb{border-radius:16px}
+}
+
+/* ---- 13 stages: five steps on a rail, because the stages are a sequence ---- */
+.seg.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:680px;padding:0;gap:0;border:0;background:none;border-radius:0}
+.seg.rail .thumb{display:none}
+.seg.rail::before,.seg.rail::after{content:"";position:absolute;left:10%;top:9px;height:1px;background:var(--k-line)}
+.seg.rail::before{width:80%}
+.seg.rail::after{width:calc(var(--i,0) * 20%);background:var(--accent);transition:width .45s var(--spring)}
+.seg.rail button{display:flex;flex-direction:column;align-items:center;gap:10px;height:auto;padding:0 2px 6px;border-radius:10px;background:none!important;color:rgba(242,242,242,.6);font-size:var(--t-small);line-height:1.2}
+.seg.rail button::before{content:"";width:19px;height:19px;border-radius:50%;border:1px solid var(--k-mute);background:var(--ground);box-shadow:0 0 0 5px var(--ground) inset;transition:border-color .45s var(--spring),background .45s var(--spring),box-shadow .45s var(--spring)}
+.seg.rail button:has(~ button[aria-pressed="true"])::before{border-color:var(--accent);background:var(--accent)}
+.seg.rail button[aria-pressed="true"]{color:#fff}
+.seg.rail button[aria-pressed="true"]::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px var(--ground) inset,0 0 0 4px rgba(242,77,18,.2)}
+.seg.rail button:hover{color:#fff}
+@media (max-width:480px){.seg.rail button{font-size:10.5px;letter-spacing:-.01em}}
+
+/* ---- 08 altitude: each level has its own content, and only the level you are at is in focus ---- */
+.frames{background:var(--g-window);border-color:var(--g-hair)}
+.frames .zoom{transition:transform .9s var(--spring-soft)}
+.frames .lv{opacity:.22;transition:opacity .45s var(--spring)}
+[data-lv="0"] .l0,[data-lv="1"] .l1,[data-lv="2"] .l2{opacity:1}
+[data-lv="1"] .l0,[data-lv="2"] .l1{opacity:.4}
+.frames .arc{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--sweep)}
+[data-lv="0"] .arc{stroke-dashoffset:0}
+.frames .l0 circle.dt{stroke:var(--accent)}
+.alist button{transition:opacity .45s var(--spring)}
+
+/* ---- 10 feedback: the old line is struck by a stroke that draws; the better question resolves out of a blur ---- */
+.fb2 .a q{text-decoration:none}
+.fb2 .a q span{background:linear-gradient(currentColor,currentColor) 0 56%/100% 1px no-repeat;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.fb2.swap .a q{animation:kfade .3s var(--spring) both}
+.fb2.swap .a q span{animation:strike .7s var(--sweep) .3s both}
+.fb2.swap .b q{display:block;animation:softin .7s var(--spring-soft) .7s both}
+@keyframes kfade{from{opacity:0}to{opacity:1}}
+@keyframes strike{from{background-size:0 1px}to{background-size:100% 1px}}
+
+/* ---- 15 library: families arrive in turn; the selected capability is ringed, not filled ---- */
+.lib .fam{opacity:0;transform:translateY(12px);transition:opacity .45s var(--spring),transform .45s var(--spring)}
+.seen .lib .fam{opacity:1;transform:none}
+.lib .fam:nth-child(2){transition-delay:calc(var(--step) * 1)}.lib .fam:nth-child(3){transition-delay:calc(var(--step) * 2)}.lib .fam:nth-child(4){transition-delay:calc(var(--step) * 3)}.lib .fam:nth-child(5){transition-delay:calc(var(--step) * 4)}
+.capb{transition:background .3s var(--spring),border-color .3s var(--spring),box-shadow .3s var(--spring),opacity .3s var(--spring)}
+.capb:hover{background:rgba(255,255,255,.06);border-color:var(--g-border)}
+.capb[aria-pressed="true"]{background:rgba(255,255,255,.1);color:#fff;border-color:var(--g-stroke);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.lib .capd{background:var(--g-window);border-color:var(--g-hair);box-shadow:var(--g-float)}
+.capd.swap>*{animation:kf2 .45s var(--spring) both}
+.capd.swap>*:nth-child(2){animation-delay:var(--step)}
+
+/* ---- 05 / 19 / 23 cards: glass, and a tag that is the size of its word ---- */
+.pcard{background:var(--g-card);border-color:var(--g-edge);box-shadow:var(--g-float);transition:border-color .45s var(--spring)}
+.pcard>.tag{align-self:flex-start}
+a.pcard:hover{transform:none;border-color:var(--g-edge)}
+a.pcard:focus-visible{transform:none;border-color:var(--g-stroke)}
+@media (hover:hover){a.pcard:hover{border-color:var(--g-stroke)}}
+a.pcard .go{transition:color .45s var(--spring),translate .45s var(--spring)}
+a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
+
+/* ---- 24 cadence: the three review rhythms are a sequence, so they sit on a rail ---- */
+.cadrail{list-style:none;margin:var(--sp4) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;max-width:720px}
+.cadrail::before{content:"";position:absolute;left:5px;right:calc(33.33% - 5px);top:5px;height:1px;background:var(--k-line);transform-origin:0 50%;scale:0 1;transition:scale .9s var(--sweep) .2s}
+.seen .cadrail::before{scale:1 1}
+.cadrail li{position:relative;padding:24px var(--sp4) 0 0;font-size:var(--t-body);line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .45s var(--spring),transform .45s var(--spring)}
+.cadrail li::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--ground);border:1px solid var(--accent)}
+.cadrail li:first-child::before{background:var(--accent)}
+.seen .cadrail li{opacity:1;transform:none}
+.cadrail li:nth-child(2){transition-delay:calc(var(--step) * 3)}.cadrail li:nth-child(3){transition-delay:calc(var(--step) * 6)}
+@media (max-width:600px){
+  .cadrail{grid-template-columns:1fr;row-gap:var(--sp4)}
+  .cadrail::before{left:5px;right:auto;top:5px;bottom:1.4em;width:1px;height:auto;transform-origin:50% 0;scale:1 0}
+  .cadrail li{padding:0 0 0 26px}.cadrail li::before{top:.3em}
+}
