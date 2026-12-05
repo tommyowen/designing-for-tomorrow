@@ -92,17 +92,17 @@ const rowShow = (label) => { if (label) rowLabel.textContent = label; rowT.start
 const rowHide = () => rowT.start(1, { config: { duration: 450, easing: easings.easeInCubic } });
 
 /* The options */
-const makeCard = (i, variant = 0, lite = false, delay = 0) => {
-  const b = document.createElement("div"); b.className = "card in" + (LAYOUTS[i].feel === "bold" ? " bold" : "") + (lite ? " lite" : ""); b.dataset.i = String(i); b.style.animationDelay = delay + "ms";
-  const svg = S("svg", { viewBox: "0 0 320 200", "aria-hidden": "true", class: "still" });
-  const k = new Kit(svg, rng(seed + i * 7919 + variant * 104729), 0, i);
-  k.tags = [[LAYOUTS[i].what, !!sel.what], [LAYOUTS[i].aud, !!sel.aud]];
-  LAYOUTS[i].f(k, topic); b.appendChild(svg); shown(b); return b;
+const makeCard = (i, variant = 0, lite = false, delay = 0, detail) => {
+  const L = LAYOUTS[i], b = document.createElement("div"); b.className = "card in" + (L.feel === "bold" ? " bold" : "") + (lite ? " lite" : " ring"); b.dataset.i = String(i); b.style.animationDelay = delay + "ms";
+  b.appendChild(composeCard(L, { title: topic, tags: [[L.what, !!sel.what], [L.aud, !!sel.aud]], seed: seed + i * 7919 + variant * 104729, arrangement: variant % 4, detail: detail || (lite ? "lite" : "full"), delay }));
+  shown(b); return b;
 };
-const lightTags = () => cards.forEach((c) => c.querySelectorAll("tspan[data-k]").forEach((t) => { if (sel[["what", "aud"][+t.dataset.k]]) t.setAttribute("fill", "#fff"); }));
+const lightTags = () => cards.forEach((c) => c.querySelectorAll(".dc-tags [data-k]").forEach((t) => { if (sel[["what", "aud"][+t.dataset.k]]) t.classList.add("on"); }));
 const fit = () => {
   const n = cards.length; if (!n) return;
-  const W = mid.clientWidth, H = mid.clientHeight - narr.offsetHeight - parseFloat(getComputedStyle(mid).rowGap || 28) - 46;
+  /* a single answer card keeps room under it for the tray, so the question never covers the answer */
+  const under = n === 1 && cards[0].classList.contains("answer") ? (innerWidth <= 760 ? 196 : 128) : 0; work.style.marginBottom = under ? under + "px" : "";
+  const W = mid.clientWidth, H = mid.clientHeight - narr.offsetHeight - parseFloat(getComputedStyle(mid).rowGap || 28) - 46 - under;
   const gap = n > 12 ? 8 : Math.max(8, Math.min(16, W * 0.012));
   const cap = n === 1 ? 540 : n <= 2 ? 380 : n <= 6 ? 290 : n <= 12 ? 226 : 180;
   let best = 0, cols = 1;
@@ -153,22 +153,31 @@ const decide = ([key, options, ask]) => new Promise((res) => {
 });
 /* The other ending: not a dashboard. One answer, in the same thin-line kit, that changes with who it is for and how it reaches them. */
 const AUDWORD = { leader: "leader", team: "team", customer: "customer" };
+/* A real component, arriving in order (Relay's approval card): header, the answer, its evidence. Each decision changes the card in place:
+   the tag swaps, and the way it reaches them arrives as a part: a notice that pulses if they are told, the prompt field if they ask.
+   Bars stand in for words until the lines are written. */
+const ansTags = () => [["answer", true], [sel.aud ? AUDWORD[sel.aud] : "who", !!sel.aud], [sel.how ? (sel.how === "push" ? "told" : "asked") : "how", !!sel.how]];
 const drawAnswer = (b) => {
-  const svg = b.firstChild; svg.textContent = ""; const add = (n, a, txt) => { const e = S(n, a); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
-  add("text", { x: 18, y: 28, "font-size": 11.5, "font-weight": 500, fill: "#f2f2f2" }, topic);
-  const tg = add("text", { x: 302, y: 28, "font-size": 8, "text-anchor": "end", "letter-spacing": ".07em" });
-  [["answer", true], [sel.aud ? AUDWORD[sel.aud] : "who", !!sel.aud], [sel.how ? (sel.how === "push" ? "told" : "asked") : "how", !!sel.how]].forEach((t, j) => { const ts = S("tspan", { fill: t[1] ? "#fff" : "rgba(242,242,242,.4)" }); ts.textContent = (j ? "  \u00b7  " : "") + t[0].toUpperCase(); tg.appendChild(ts); });
-  if (sel.how === "push") { add("circle", { cx: 22, cy: 58, r: 4, fill: "#f24d12" }); add("circle", { cx: 22, cy: 58, r: 8, fill: "none", stroke: "rgba(242,77,18,.45)", "stroke-width": 1 }); add("rect", { x: 38, y: 55.5, width: 46, height: 5, rx: 2.5, fill: "rgba(242,242,242,.5)" }); }
-  const y0 = sel.how === "push" ? 78 : 66;
-  add("rect", { x: 18, y: y0, width: 232, height: 13, rx: 6.5, fill: "rgba(242,242,242,.94)" });
-  add("rect", { x: 18, y: y0 + 21, width: 164, height: 13, rx: 6.5, fill: "rgba(242,242,242,.94)" });
-  add("path", { d: `M18 ${y0 + 70} c22 -4 30 -18 52 -14 s26 12 44 2 s20 -18 34 -20`, fill: "none", stroke: "#f24d12", "stroke-width": 1.6, "stroke-linecap": "round" });
-  add("circle", { cx: 148, cy: y0 + 38, r: 3, fill: "#f24d12" });
-  add("rect", { x: 172, y: y0 + 46, width: 112, height: 4.5, rx: 2.25, fill: "rgba(242,242,242,.38)" });
-  add("rect", { x: 172, y: y0 + 57, width: 84, height: 4.5, rx: 2.25, fill: "rgba(242,242,242,.26)" });
-  if (sel.how === "pull") { add("rect", { x: 18, y: 166, width: 284, height: 22, rx: 11, fill: "rgba(255,255,255,.06)", stroke: "rgba(255,255,255,.28)", "stroke-width": 1 }); add("rect", { x: 30, y: 174.5, width: 92, height: 5, rx: 2.5, fill: "rgba(242,242,242,.4)" }); add("circle", { cx: 290, cy: 177, r: 7, fill: "#f2f2f2" }); }
+  const tg = b.querySelectorAll(".dc-tags i");
+  ansTags().forEach((t, j) => { const i = tg[j]; if (i.textContent !== t[0]) { i.textContent = t[0]; i.classList.remove("swap"); void i.offsetWidth; i.classList.add("swap"); } i.classList.toggle("on", t[1]); });
+  b.querySelector(".ans-slot.note").classList.toggle("on", sel.how === "push");
+  b.querySelector(".ans-slot.ask").classList.toggle("on", sel.how === "pull");
 };
-const answerCard = () => { const b = document.createElement("div"); b.className = "card in answer"; b.appendChild(S("svg", { viewBox: "0 0 320 200", "aria-hidden": "true", class: "still" })); drawAnswer(b); shown(b); return b; };
+const answerCard = (detail) => {
+  const b = document.createElement("div"); b.className = "card in answer ring";
+  const c = { R: rng(seed + 17), play: !detail && !REDUCED, base: 260, n: 0 };
+  const head = mk("dc-h"), t = mk("dc-t", null, "span"); t.textContent = topic; head.appendChild(t);
+  if (!detail) { const tg = mk("dc-tags", null, "span"); ansTags().forEach((x) => { const i = document.createElement("i"); i.textContent = x[0]; if (x[1]) i.className = "on"; tg.appendChild(i); }); head.appendChild(tg); }
+  const slot = (cls, inner) => mk("ans-slot " + cls, [mk("", [inner])]);
+  const note = mk("ans-note", [document.createElement("b"), P.bar({}, .2, "", 3)]);
+  const say = mk("ans-say", [P.bar(c, .82, "ink", 13), P.bar(c, .58, "ink", 13)]);
+  const ev = mk("ans-ev", [P.spark(c), mk("", [P.bar(c, 1, "", 4.5), P.bar(c, .74, "line", 4.5)], "span")]);
+  const send = document.createElement("b"); send.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" fill="none" stroke="#0c0c0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ask = mk("ans-ask", [P.bar({}, .34, "", 3), send]);
+  b.appendChild(mk("dc" + (c.play ? " play" : ""), [head, mk("ans-b", [slot("note", note), say, ev, slot("ask", ask)])]));
+  if (detail) drawAnswer0(b); shown(b); return b;
+};
+const drawAnswer0 = (b) => { b.querySelector(".ans-slot.note").classList.toggle("on", sel.how === "push"); b.querySelector(".ans-slot.ask").classList.toggle("on", sel.how === "pull"); };
 const matchSel = (c) => { const L = LAYOUTS[+c.dataset.i]; return (!sel.what || L.what === sel.what) && (!sel.aud || L.aud === sel.aud); };
 
 /* The sequence */
@@ -177,7 +186,7 @@ const unlock = () => { document.documentElement.classList.remove("locked"); skip
 const finish = (keptIdx) => {
   ended = true; grid.textContent = ""; cards = []; narr.textContent = ""; phrases = []; tray.textContent = ""; openBox.textContent = ""; work.hidden = true; rowT.set(1);
   promptEl.textContent = ""; fine.textContent = ""; mid.classList.remove("lift");
-  mine.textContent = ""; if (keptIdx != null) { const c = keptIdx === "answer" ? answerCard() : makeCard(keptIdx); c.classList.remove("in"); mine.appendChild(c); mine.classList.add("on"); }
+  mine.textContent = ""; if (keptIdx != null) { const c = keptIdx === "answer" ? answerCard("thumb") : makeCard(keptIdx, 0, false, 0, "thumb"); c.classList.remove("in"); mine.appendChild(c); mine.classList.add("on"); }
   const sub = document.createElement("p"); sub.className = "sub"; sub.textContent = "A perspective on the evolving role of design, the people behind it and what we can create together.";
   const cue = document.createElement("a"); cue.className = "cue"; cue.href = "#pov"; cue.innerHTML = 'Scroll <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   cue.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("pov").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });

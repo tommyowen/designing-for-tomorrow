@@ -219,7 +219,6 @@ figure.fig{margin-inline:0}
 #work #tray{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:0;border-radius:30px;width:max-content;max-width:min(calc(100vw - 2 * var(--pad)),760px)}
 #work #tray .ask{flex:none;text-align:center;padding:10px 20px 6px;font-size:clamp(15px,1.2vw,17px);font-weight:500;color:rgba(242,242,242,.82);white-space:nowrap}
 .optrow{display:flex;gap:6px}
-.card.answer{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-color:rgba(255,255,255,.3)}
 @media (max-width:760px){
   #work #tray .ask{padding:10px 14px 4px;white-space:normal}
   .optrow{flex-direction:column;align-self:stretch}
