@@ -1304,7 +1304,6 @@ const NEED = ["need", [["explore", "They need to explore the data"], ["answer", 
 const WHAT = ["what", [["read", "Something to read at a glance"], ["tool", "Something to work in"]], "How will they use it?"];
 const HOW = ["how", [["push", "Before they have to ask"], ["pull", "When they ask"]], "How should it reach them?"];
 const WHY = ["aud", [["leader", "A leader has to make a call"], ["team", "A team has to get work done"], ["customer", "A customer has to trust us"]], "Who has to act on it?"];
-const FEEL = ["feel", [["calm", "Calm"], ["bold", "Bold"]]];
 const ATTR = { headline: ["read", "calm"], signal: ["read", "bold"], scorecard: ["tool", "calm"], trend: ["tool", "bold"], table: ["read", "calm"], heatmap: ["read", "bold"], board: ["tool", "calm"], operations: ["tool", "bold"], status: ["read", "calm"], progress: ["read", "bold"], timeline: ["tool", "calm"], steps: ["tool", "bold"] };
 LAYOUTS.forEach((L) => { L.what = ATTR[L.name][0]; L.feel = ATTR[L.name][1]; L.need = "explore"; });
 let run = 0, topic = "", seed = 0, cards = [], peak = 12, sel = {};
@@ -1387,10 +1386,10 @@ const makeCard = (i, variant = 0, lite = false, delay = 0) => {
   const b = document.createElement("div"); b.className = "card in" + (LAYOUTS[i].feel === "bold" ? " bold" : "") + (lite ? " lite" : ""); b.dataset.i = String(i); b.style.animationDelay = delay + "ms";
   const svg = S("svg", { viewBox: "0 0 320 200", "aria-hidden": "true", class: "still" });
   const k = new Kit(svg, rng(seed + i * 7919 + variant * 104729), 0, i);
-  k.tags = [[LAYOUTS[i].what, !!sel.what], [LAYOUTS[i].aud, !!sel.aud], [LAYOUTS[i].feel, !!sel.feel]];
+  k.tags = [[LAYOUTS[i].what, !!sel.what], [LAYOUTS[i].aud, !!sel.aud]];
   LAYOUTS[i].f(k, topic); b.appendChild(svg); shown(b); return b;
 };
-const lightTags = () => cards.forEach((c) => c.querySelectorAll("tspan[data-k]").forEach((t) => { if (sel[["what", "aud", "feel"][+t.dataset.k]]) t.setAttribute("fill", "#fff"); }));
+const lightTags = () => cards.forEach((c) => c.querySelectorAll("tspan[data-k]").forEach((t) => { if (sel[["what", "aud"][+t.dataset.k]]) t.setAttribute("fill", "#fff"); }));
 const fit = () => {
   const n = cards.length; if (!n) return;
   const W = mid.clientWidth, H = mid.clientHeight - narr.offsetHeight - parseFloat(getComputedStyle(mid).rowGap || 28) - 46;
@@ -1460,7 +1459,7 @@ const drawAnswer = (b) => {
   if (sel.how === "pull") { add("rect", { x: 18, y: 166, width: 284, height: 22, rx: 11, fill: "rgba(255,255,255,.06)", stroke: "rgba(255,255,255,.28)", "stroke-width": 1 }); add("rect", { x: 30, y: 174.5, width: 92, height: 5, rx: 2.5, fill: "rgba(242,242,242,.4)" }); add("circle", { cx: 290, cy: 177, r: 7, fill: "#f2f2f2" }); }
 };
 const answerCard = () => { const b = document.createElement("div"); b.className = "card in answer"; b.appendChild(S("svg", { viewBox: "0 0 320 200", "aria-hidden": "true", class: "still" })); drawAnswer(b); shown(b); return b; };
-const matchSel = (c) => { const L = LAYOUTS[+c.dataset.i]; return (!sel.what || L.what === sel.what) && (!sel.aud || L.aud === sel.aud) && (!sel.feel || L.feel === sel.feel); };
+const matchSel = (c) => { const L = LAYOUTS[+c.dataset.i]; return (!sel.what || L.what === sel.what) && (!sel.aud || L.aud === sel.aud); };
 
 /* The sequence */
 let started = false, ended = false;
