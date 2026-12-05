@@ -49,6 +49,25 @@
     d.addEventListener("pointerup", up); d.addEventListener("pointercancel", up);
   });
 
+  /* 22: the work as a deck. Each card sits at its distance from the chosen one; names, arrows, the cards and the arrow keys all move it. */
+  $$("[data-reel]").forEach((root) => {
+    const list = root.querySelector(".rl-list"), names = $$("button", list), cards = $$(".rl-card", root), panes = $$(".rl-pane", root), [prev, next] = $$(".rl-nav button", root), ix = root.querySelector(".rl-ix"), n = cards.length;
+    let i = 0;
+    const set = (k) => { i = Math.max(0, Math.min(n - 1, k)); list.style.setProperty("--i", String(i));
+      names.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); });
+      cards.forEach((c, j) => { c.style.setProperty("--o", String(j - i)); c.style.setProperty("--a", String(Math.abs(j - i))); c.classList.toggle("on", j === i); c.classList.toggle("far", Math.abs(j - i) > 1); c.style.removeProperty("--tx"); c.style.removeProperty("--ty"); c.classList.remove("tilt"); });
+      panes.forEach((p, j) => p.classList.toggle("on", j === i)); prev.disabled = i === 0; next.disabled = i === n - 1; ix.textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); };
+    names.forEach((b, j) => b.addEventListener("click", () => set(j)));
+    cards.forEach((c, j) => c.addEventListener("click", () => { if (j !== i) set(j); }));
+    prev.addEventListener("click", () => set(i - 1)); next.addEventListener("click", () => set(i + 1));
+    root.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); set(i + 1); names[i].focus({ preventScroll: true }); } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); set(i - 1); names[i].focus({ preventScroll: true }); } });
+    /* the chosen card leans a few degrees toward the pointer */
+    if (!REDUCED && matchMedia("(hover: hover) and (pointer: fine)").matches) { const deck = root.querySelector(".reel-d");
+      deck.addEventListener("pointermove", (e) => { const c = cards[i], r = deck.getBoundingClientRect(); c.classList.add("tilt"); c.style.setProperty("--ty", (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + "deg"); c.style.setProperty("--tx", (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + "deg"); });
+      deck.addEventListener("pointerleave", () => { const c = cards[i]; c.classList.remove("tilt"); c.style.removeProperty("--tx"); c.style.removeProperty("--ty"); }); }
+    set(0);
+  });
+
   /* figures move only while they are on screen */
   $$(".fig").forEach((f) => inView(f, (v) => f.classList.toggle("live", v), { rootMargin: "0px 0px -34% 0px", threshold: 0 }));
 

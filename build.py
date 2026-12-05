@@ -180,8 +180,28 @@ def fig22(pg):
     before, items, after = split_at(pg['blocks'], ('item',))
     extra = {'Conversational Intelligence': '<button type="button" class="btn" data-live="work/zenith.html" data-title="Zenith, live prototype">Open the live prototype</button>',
              'Vibe': '<button type="button" class="btn" data-live="work/mars/index.html" data-title="Vibe Mars colony, proof of concept">Open the Mars colony prototype</button>', 'Vibe OS': '<button type="button" class="btn" data-live="work/vibeos-insights/index.html" data-title="Vibe OS Insights, demo feed">Open Vibe OS Insights</button>', 'Do-Go Mapping': '<span class="tag">Example needed</span>'}
-    r = ''.join(f'<div class="worki" data-r="{i}"><strong>{E(a)}</strong><span>{E(t)}</span>{extra[a]}</div>' for i, (_, a, t) in enumerate(items))
-    return paras(before) + f'<div class="rows">{r}</div>' + paras(after)
+    # A deck you move through (the technique is Google Flow's "Flow Sessions": a list of names, and cards offset in depth by their distance
+    # from the chosen one). Names and descriptions are his, verbatim. The pictures are frames captured from the prototypes themselves.
+    # The kind labels reuse the wording already on the buttons' titles; "Example needed" stays a labelled placeholder.
+    IMG = {'Vibe': 'media/work-vibe.jpg', 'Conversational Intelligence': 'media/work-ci.jpg', 'Vibe OS': 'media/work-vibeos.jpg'}
+    KIND = {'Vibe': 'Proof of concept', 'Conversational Intelligence': 'Live prototype', 'Vibe OS': 'Demo feed', 'Do-Go Mapping': 'Example needed'}
+    PLAY = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3.5v11l9-5.5z" fill="currentColor"/></svg>'
+    ARW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    import re as _re
+    def cta(a):
+        m = _re.search(r'data-live="([^"]+)" data-title="([^"]+)">([^<]+)<', extra[a]); return m.groups() if m else None
+    names = ''.join(f'<button type="button" aria-pressed="{str(i == 0).lower()}"{" class=on" if i == 0 else ""}>{E(a)}</button>' for i, (_, a, t) in enumerate(items))
+    cards = ''
+    for i, (_, a, t) in enumerate(items):
+        c = cta(a)
+        inner = (f'<img src="{IMG[a]}" alt="" loading="lazy" decoding="async"><button type="button" class="rl-play" data-live="{c[0]}" data-title="{c[1]}" aria-label="{E(c[2])}"><i>{PLAY}</i></button>'
+                 if c else '<div class="rl-ph"><span class="tag">Example needed</span></div>')
+        cards += f'<div class="rl-card{" on" if i == 0 else ""}" style="--o:{i};--a:{i}">{inner}</div>'
+    panes = ''.join(f'<div class="rl-pane{" on" if i == 0 else ""}"><span class="tag">{KIND[a]}</span><p>{E(t)}</p>{extra[a] if cta(a) else ""}</div>' for i, (_, a, t) in enumerate(items))
+    nav = f'<div class="rl-nav"><button type="button" aria-label="Previous">{ARW}</button><button type="button" aria-label="Next" class="dn">{ARW}</button><span class="rl-ix">01 / {len(items):02d}</span></div>'
+    desk = f'<div class="reel-d"><div class="rl-names"><div class="rl-list">{names}</div></div><div class="rl-deck">{cards}</div><div class="rl-info"><div class="rl-panes">{panes}</div>{nav}</div></div>'
+    mob = ''.join(f'<div class="rm">{(f"""<img src="{IMG[a]}" alt="" loading="lazy" decoding="async">""" if a in IMG else """<div class="rl-ph"><span class="tag">Example needed</span></div>""")}{(f"""<span class="tag">{KIND[a]}</span>""" if a in IMG else "")}<strong>{E(a)}</strong><p>{E(t)}</p>{extra[a] if cta(a) else ""}</div>' for (_, a, t) in items)
+    return paras(before) + f'<figure class="fig reel" data-r="3" data-reel>{desk}<div class="reel-m">{mob}</div></figure>' + paras(after)
 
 def fig23(pg):
     before, items, after = split_at(pg['blocks'], ('item',))

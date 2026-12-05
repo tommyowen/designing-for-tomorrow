@@ -269,7 +269,7 @@ function onMsg(m){
   if(m.kind==='data'){ data = m.data; render(); }
 }
 addEventListener('message', e=> onMsg(e.data));
-const bc = role==='live' && 'BroadcastChannel' in window ? new BroadcastChannel('vibe-room-a') : null;
+let bc = null; try{ if(role==='live' && 'BroadcastChannel' in window) bc = new BroadcastChannel('vibe-room-a'); }catch(e){}
 if(bc) bc.onmessage = e=> onMsg(e.data);
 const hello = {src:'vibe-screen', kind:'hello', role};
 const host = window.opener || (window.parent!==window ? window.parent : null);

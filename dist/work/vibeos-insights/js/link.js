@@ -7,7 +7,7 @@
 const V = window.Vibe;
 
 V.createLink = function(){
-  const bc = 'BroadcastChannel' in window ? new BroadcastChannel('vibe-room-a') : null;
+  let bc = null; try{ if('BroadcastChannel' in window) bc = new BroadcastChannel('vibe-room-a'); }catch(e){}   // a sandboxed frame can refuse the channel; the hub still runs
   const live = new Set();       // room screens
   let preview = null;           // embedded frame showing the staged scene
   let mirror = null;            // embedded frame showing what is live
