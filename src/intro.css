@@ -3,7 +3,10 @@
 #mid{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:calc(var(--pad) + var(--nav-fs) + 56px);bottom:calc(var(--mark-fs) + var(--pad) + 58px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.6vh,38px);transition:opacity .4s ease}
 #mid.out{opacity:0}
 #mid.lift{z-index:3;top:0;bottom:0}
-#narr{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em;row-gap:.04em;max-width:min(30em,100%);font-size:clamp(21px,2.5vw,40px);line-height:1.16;font-weight:500;letter-spacing:-.025em;text-align:center;text-shadow:0 0 30px rgba(11,5,3,.9),0 0 10px rgba(11,5,3,.55)}
+#narr{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em;row-gap:.04em;max-width:min(30em,100%);font-size:clamp(21px,2.5vw,40px);line-height:1.16;font-weight:500;letter-spacing:-.025em;text-align:center;position:relative;isolation:isolate}
+/* legibility over the light comes from one soft pool behind the whole sentence. A text-shadow was clipped by each phrase's reveal mask and showed as a box. */
+#narr::before{content:"";position:absolute;z-index:-1;inset:-1.5em -3.5em;border-radius:50%;background:radial-gradient(closest-side,rgba(11,5,3,.5),rgba(11,5,3,.28) 55%,rgba(11,5,3,0));pointer-events:none}
+#narr:empty::before{display:none}
 .ph{display:inline-block;opacity:0;will-change:transform,opacity}
 .ph.in{animation:softin .8s cubic-bezier(.2,.7,.2,1) both}
 .ph.seen{color:rgba(242,242,242,.45);transition:color .7s ease}
@@ -65,7 +68,7 @@
 #veil.on{--wash:.56;opacity:1}
 #story{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px);padding:0 var(--pad);pointer-events:none;text-align:center}
 #big{font-size:clamp(38px,7.6vw,136px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:100%}
-.line-word{display:inline-block;clip-path:inset(-.4em -.4em -.24em -.4em)}
+.line-word{display:inline-block}
 #under{width:min(700px,100%);display:flex;flex-direction:column;align-items:center;gap:20px;transition:opacity .3s}
 #under.off{opacity:0;pointer-events:none}
 #under.live{pointer-events:auto}

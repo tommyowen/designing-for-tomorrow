@@ -110,9 +110,6 @@
 .frames .lv{opacity:.22;transition:opacity .45s var(--spring)}
 [data-lv="0"] .l0,[data-lv="1"] .l1,[data-lv="2"] .l2{opacity:1}
 [data-lv="1"] .l0,[data-lv="2"] .l1{opacity:.4}
-.frames .arc{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--sweep)}
-[data-lv="0"] .arc{stroke-dashoffset:0}
-.frames .l0 circle.dt{stroke:var(--accent)}
 .alist button{transition:opacity .45s var(--spring)}
 
 /* ---- 10 feedback: the old line is struck by a stroke that draws; the better question resolves out of a blur ---- */

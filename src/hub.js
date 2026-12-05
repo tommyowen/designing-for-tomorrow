@@ -4,7 +4,10 @@
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: .08 });
-  $$("[data-r]").forEach((n, i) => { n.style.transitionDelay = (n.dataset.r || 0) * 90 + "ms"; io.observe(n); });
+  /* a figure waits until you have reached it: its top a third of the way up the screen, or most of it in view. Text keeps the early reveal. */
+  const seeFig = (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); fio.unobserve(e.target); fio2.unobserve(e.target); } });
+  const fio = new IntersectionObserver(seeFig, { rootMargin: "0px 0px -34% 0px", threshold: 0 }), fio2 = new IntersectionObserver(seeFig, { threshold: .7 });
+  $$("[data-r]").forEach((n, i) => { const f = n.matches(".fig,.cards3,.cards2"); n.style.transitionDelay = (f ? 0 : (n.dataset.r || 0) * 90) + "ms"; if (f) { fio.observe(n); fio2.observe(n); } else io.observe(n); });
   /* chapter index */
   const links = $$("#chap a");
   const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.dataset.ch === e.target.dataset.ch))); }), { rootMargin: "-45% 0px -50% 0px" });

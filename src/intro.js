@@ -55,7 +55,7 @@ const narrSet = async (parts) => {
 };
 const narrNext = () => { phrases.forEach((sp, k) => { if (k < narr._i) sp.classList.add("seen"); }); const sp = phrases[narr._i++]; if (sp) sp.classList.add("in"); };
 
-/* Big lines rise out of a mask, a line at a time (Calder Venn's hero rule). */
+/* Big lines resolve out of a blur, a line at a time and left to right inside the line (Relay's focus text). Nothing slides, so no mask cuts the letters. */
 const setLines = (host, text, { delay = 0, stagger = 150 } = {}) => {
   host.textContent = "";
   const sr = document.createElement("span"); sr.setAttribute("style", SEO_STYLE); sr.textContent = text; host.appendChild(sr);
@@ -63,7 +63,7 @@ const setLines = (host, text, { delay = 0, stagger = 150 } = {}) => {
   holder.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;column-gap:.24em"; host.appendChild(holder);
   const inners = text.split(" ").map((word) => {
     const wrap = document.createElement("span"); wrap.className = "line-word";
-    const inner = document.createElement("span"); inner.style.cssText = "display:inline-block;opacity:0;transform:translate3d(0,110%,0)"; inner.textContent = word;
+    const inner = document.createElement("span"); inner.style.cssText = "display:inline-block;opacity:0;filter:blur(10px)"; inner.textContent = word;
     wrap.appendChild(inner); holder.appendChild(wrap); return inner;
   });
   const tops = [], out = [];
@@ -74,7 +74,7 @@ const setLines = (host, text, { delay = 0, stagger = 150 } = {}) => {
     out[i].els.push(inner);
   });
   out.forEach((line, i) => {
-    line.spring.onChange((v) => line.els.forEach((n) => { n.style.opacity = String(Math.min(1, v * 1.25)); n.style.transform = `translate3d(0,${(1 - v) * 110}%,0)`; }));
+    line.spring.onChange((v) => line.els.forEach((n, k) => { const u = Math.max(0, Math.min(1, v * 1.45 - .45 * k / Math.max(1, line.els.length - 1))); n.style.opacity = String(u); n.style.filter = u > .995 ? "none" : `blur(${((1 - u) * 10).toFixed(2)}px)`; }));
     line.spring.start(1, { delay: delay + i * stagger });
   });
   return out;
@@ -186,7 +186,7 @@ const unlock = () => { document.documentElement.classList.remove("locked"); skip
 const finish = (keptIdx) => {
   ended = true; grid.textContent = ""; cards = []; narr.textContent = ""; phrases = []; tray.textContent = ""; openBox.textContent = ""; work.hidden = true; rowT.set(1);
   promptEl.textContent = ""; fine.textContent = ""; mid.classList.remove("lift");
-  mine.textContent = ""; if (keptIdx != null) { const c = keptIdx === "answer" ? answerCard("thumb") : makeCard(keptIdx, 0, false, 0, "thumb"); c.classList.remove("in"); mine.appendChild(c); mine.classList.add("on"); }
+  mine.textContent = ""; mine.classList.remove("on");   /* the kept card is no longer shown on the title screen */
   const sub = document.createElement("p"); sub.className = "sub"; sub.textContent = "A perspective on the evolving role of design, the people behind it and what we can create together.";
   const cue = document.createElement("a"); cue.className = "cue"; cue.href = "#pov"; cue.innerHTML = 'Scroll <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   cue.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("pov").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });

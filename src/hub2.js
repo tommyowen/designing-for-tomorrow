@@ -27,7 +27,9 @@
     const F = JSON.parse(root.dataset.fb), [prev, next] = $$(".pg button", root), ix = root.querySelector(".ix"), qa = root.querySelector(".a q"), qb = root.querySelector(".b q"), body = root.querySelector(".fb2");
     let i = 0;
     const show = () => { body.classList.remove("swap"); void body.offsetWidth; qa.textContent = ""; const sp = document.createElement("span"); sp.textContent = F[i][0]; qa.appendChild(sp); qb.textContent = F[i][1]; ix.textContent = (i + 1) + " / " + F.length; body.classList.add("swap"); };
-    prev.addEventListener("click", () => { i = (i + F.length - 1) % F.length; show(); }); next.addEventListener("click", () => { i = (i + 1) % F.length; show(); }); show();
+    prev.addEventListener("click", () => { i = (i + F.length - 1) % F.length; show(); }); next.addEventListener("click", () => { i = (i + 1) % F.length; show(); });
+    /* the first strike plays when the figure is reached, not when the page loads */
+    show(); body.classList.remove("swap"); { let done = false; inView(root, (v) => { if (!v || done) return; done = true; show(); }, { rootMargin: "0px 0px -34% 0px", threshold: 0 }); }
   });
 
   /* 15: on a phone the detail is a half sheet over the list (tap outside, the close button, or swipe it down) */
@@ -48,7 +50,7 @@
   });
 
   /* figures move only while they are on screen */
-  $$(".fig").forEach((f) => inView(f, (v) => f.classList.toggle("live", v), { threshold: .2 }));
+  $$(".fig").forEach((f) => inView(f, (v) => f.classList.toggle("live", v), { rootMargin: "0px 0px -34% 0px", threshold: 0 }));
 
   /* 03: once the paths have drawn, a point travels the chosen one, start to finish */
   $$(".f03 .sg.exp").forEach((sg) => {

@@ -168,7 +168,8 @@ details.more .kv{margin-top:14px;font-size:15px}
 @media (max-width:760px){.cap2{grid-template-columns:1fr}}
 .cap2 figure{margin:0;display:grid;gap:10px;justify-items:center;text-align:center}
 .cap2 svg{width:min(300px,100%);overflow:visible}
-.cap2 .orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 40s linear infinite}
+.cap2 .orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 40s linear infinite paused}
+.live .cap2 .orbit{animation-play-state:running}
 .cap2 .orbit.r{animation-direction:reverse;animation-duration:29s}
 .cap2 figcaption{font-size:17px;font-weight:500}
 .cap2 .chipsline{justify-content:center;margin-top:4px}
