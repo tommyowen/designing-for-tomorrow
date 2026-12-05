@@ -57,7 +57,7 @@
     "bgColor": "#0a0806", "colorA": "#1e1712", "colorB": "#c9743d", "colorC": "#4a7896", "colorD": "#f6ede0",
     "scale": 0.2, "speed": 0.33, "flow": 0.12, "warp": 2.2, "warpScale": 1.5, "roughness": 0.45, "lacunarity": 2.15,
     "angle": -0.62, "fan": 0.4, "smear": 1.25, "taper": 0.78, "blockiness": 1.6, "stripes": 11, "contrast": 1.8, "midpoint": 0.66,
-    "glow": 0.22, "grain": 0.046, "grainAnim": 0, "dither": 1.02, "vignette": 0.24, "cursor": 1,
+    "glow": 0.22, "grain": 0.046, "grainAnim": 0, "dither": 1.02, "vignette": 0.24, "cursor": 0,
     "pointerRadius": 0.84, "pointerCurl": 0.58, "pointerLift": 0.16, "parallax": 0.004, "maxDpr": 1
   };
   const STRIGIL_VERT = `#version 300 es
@@ -211,8 +211,7 @@ void main() {
     let resizeQueued = false; const queue = () => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; resize(); }); };
     addEventListener("resize", queue, { passive: true }); if (window.ResizeObserver) new ResizeObserver(queue).observe(canvas);
     const mouse = { x: 0, y: 0, ax: 0, ay: 0, tx: 0, ty: 0 };
-    const aim = (e) => { const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; const a = r.width / r.height; mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * a; mouse.ty = 0.5 - (e.clientY - r.top) / r.height; };
-    addEventListener("pointermove", aim, { passive: true }); addEventListener("pointerdown", aim, { passive: true });
+    /* ambient only: the field never follows the pointer (Tom) */
     let visible = false; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
     let prevT = performance.now(), clock = 0;
     const frame = (now) => { requestAnimationFrame(frame);

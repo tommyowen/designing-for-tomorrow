@@ -199,11 +199,12 @@ def fig22(pg):
         cards += f'<div class="rl-card{" on" if i == 0 else ""}" style="--o:{i};--a:{i}">{inner}</div>'
     panes = ''.join(f'<div class="rl-pane{" on" if i == 0 else ""}"><span class="tag">{KIND[a]}</span><p>{E(t)}</p>{extra[a] if cta(a) else ""}</div>' for i, (_, a, t) in enumerate(items))
     nav = f'<div class="rl-nav"><button type="button" aria-label="Previous">{ARW}</button><button type="button" aria-label="Next" class="dn">{ARW}</button><span class="rl-ix">01 / {len(items):02d}</span></div>'
-    head = f'<div class="rl-head"><div class="rl-kick"><b>{pg["n"]}</b>{E(pg["name"])}</div><h3 class="hl">{"".join(f"<span>{E(h)}</span>" for h in pg["heads"])}</h3></div>'
+    sub = ''.join(f'<p class="rl-sub">{E(b[1])}</p>' for b in after if b[0] == 'p')  # the narrative's closing line, moved up under the headline
+    head = f'<div class="rl-head"><div class="rl-kick"><b>{pg["n"]}</b>{E(pg["name"])}</div><h3 class="hl">{"".join(f"<span>{E(h)}</span>" for h in pg["heads"])}</h3>{sub}</div>'
     back = '<canvas class="rl-gl" aria-hidden="true"></canvas><i class="rl-glass" aria-hidden="true"></i>'
     desk = f'{back}{head}<div class="reel-d"><div class="rl-names"><div class="rl-list">{names}</div></div><div class="rl-deck">{cards}</div><div class="rl-info"><div class="rl-panes">{panes}</div>{nav}</div></div>'
     mob = ''.join(f'<div class="rm">{(f"""<img src="{IMG[a]}" alt="" loading="lazy" decoding="async">""" if a in IMG else """<div class="rl-ph"><span class="tag">Example needed</span></div>""")}{(f"""<span class="tag">{KIND[a]}</span>""" if a in IMG else "")}<strong>{E(a)}</strong><p>{E(t)}</p>{extra[a] if cta(a) else ""}</div>' for (_, a, t) in items)
-    return paras(before) + f'<figure class="fig reel" data-r="3" data-reel>{desk}<div class="reel-m">{mob}</div></figure>' + paras(after)
+    return paras(before) + f'<figure class="fig reel" data-r="3" data-reel>{desk}<div class="reel-m">{mob}</div></figure>'
 
 def fig23(pg):
     before, items, after = split_at(pg['blocks'], ('item',))
