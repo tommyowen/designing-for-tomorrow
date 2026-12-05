@@ -269,7 +269,7 @@ header{position:fixed;z-index:10;left:var(--pad);right:var(--pad);top:calc(var(-
 #prompt{color:var(--dim);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:760px){#prompt{display:none}}
 @media (max-width:420px){.ttl{display:none}}
-''' + open('intro.css').read() + open('glass.css').read() + open('hub.css').read() + open('type.css').read() + open('sys.css').read() + '''</style>
+''' + open('intro.css').read() + open('glass.css').read() + open('hub.css').read() + open('type.css').read() + open('sys.css').read() + open('lift.css').read() + '''</style>
 </head>
 <body>
 <div id="ground" aria-hidden="true"><canvas id="gl"></canvas></div>

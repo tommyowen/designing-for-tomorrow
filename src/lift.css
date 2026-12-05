@@ -1,0 +1,31 @@
+/* =====================================================================================
+   Figure lift. Loaded last. Each block reworks one figure against Relay's techniques
+   (glass surfaces, strokes that draw, something travelling the stroke, springs, 70ms steps)
+   in this site's palette and typeface.
+   ===================================================================================== */
+.fig{border-color:var(--g-edge);background:var(--g-card);box-shadow:var(--g-float)}
+
+/* ---- 16 / 17 the model ---- */
+.model{background:var(--g-window);border-color:var(--g-hair)}
+.model svg line{display:none}
+.model svg .rt{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--sweep) var(--d,0ms)}
+.model svg .rt.on{stroke-dashoffset:0}
+.model svg .pk{fill:var(--k-acc2);filter:drop-shadow(0 0 5px var(--accent))}
+.nd{transition:left .9s var(--spring-soft),top .9s var(--spring-soft),background .45s var(--spring),box-shadow .45s var(--spring),opacity .45s var(--spring)}
+.model[data-mode="B"] .nd{background:rgba(255,255,255,.8)}
+.model[data-mode="C"] .nd.on{transition-delay:0s,0s,.7s,.7s,.7s}
+/* a label is a small chip with its own ground, so it never tangles with a route or a neighbour; the right-hand families label to the left, clear of the response */
+.nd::after{left:13px;padding:3px 7px;border-radius:99px;background:rgba(20,13,10,.92);border:1px solid var(--g-hair);font-size:11px;line-height:1.2;z-index:1;transition:opacity .45s var(--spring) .8s}
+.nd.lft::after{left:auto;right:13px}
+.model[data-mode="C"] .nd.on{z-index:2}
+.model[data-mode="C"] .nd.on::after{opacity:1}
+.model .end{background:rgba(28,18,14,.92);border-color:var(--g-border);z-index:3;transition:opacity .45s var(--spring)}
+.model[data-mode="B"] .end:not(.resp){opacity:1}
+.model .mono-box{border-color:var(--g-border);background:rgba(255,255,255,.03);transition:opacity .45s var(--spring)}
+.mcap.swap>*,.mcap.swap{animation:kswap .45s var(--spring) both}
+@media (max-width:760px){
+  .nd{width:8px;height:8px;margin:-4px 0 0 -4px}
+  .nd::after{font-size:10px;padding:2px 6px;left:11px}.nd.lft::after{right:11px}
+  .model .end{font-size:10.5px;padding:5px 8px}
+  .model .end.resp{left:85%!important;width:6.6em}
+}
