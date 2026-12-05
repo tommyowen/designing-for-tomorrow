@@ -49,9 +49,188 @@
     d.addEventListener("pointerup", up); d.addEventListener("pointercancel", up);
   });
 
+  /* Strigil: the supplied WebGL2 gradient behind the stage. Shader and CONFIG are as supplied, untouched.
+     Two things are adapted to live inside a section instead of a whole page, and nothing else:
+     the drawing buffer follows the canvas box (not the window), and the pointer is measured against that box.
+     The blur is not on the canvas: a frosted layer above it does that, so the canvas itself carries no CSS filter. */
+  const STRIGIL = {
+    "bgColor": "#0a0806", "colorA": "#1e1712", "colorB": "#c9743d", "colorC": "#4a7896", "colorD": "#f6ede0",
+    "scale": 0.2, "speed": 0.33, "flow": 0.12, "warp": 2.2, "warpScale": 1.5, "roughness": 0.45, "lacunarity": 2.15,
+    "angle": -0.62, "fan": 0.4, "smear": 1.25, "taper": 0.78, "blockiness": 1.6, "stripes": 11, "contrast": 1.8, "midpoint": 0.66,
+    "glow": 0.22, "grain": 0.046, "grainAnim": 0, "dither": 1.02, "vignette": 0.24, "cursor": 1,
+    "pointerRadius": 0.84, "pointerCurl": 0.58, "pointerLift": 0.16, "parallax": 0.004, "maxDpr": 1
+  };
+  const STRIGIL_VERT = `#version 300 es
+void main() {
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+  const STRIGIL_FRAG = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+
+uniform vec2  iResolution;
+uniform float iTime;
+uniform vec2  iMouse;
+
+uniform vec3  uBg, uColorA, uColorB, uColorC, uColorD;
+uniform float uScale, uSpeed, uFlow, uWarp, uWarpScale, uRoughness, uLacunarity;
+uniform float uAngle, uFan, uSmear, uTaper, uBlockiness, uStripes;
+uniform float uContrast, uMidpoint, uGlow, uGrain, uDither, uVignette;
+uniform float uPointerRadius, uPointerCurl, uPointerLift, uParallax;
+
+#define OCTAVES 4
+
+vec2 hash2(vec2 p) {
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+}
+
+float snoise(vec2 p) {
+  const float K1 = 0.366025404, K2 = 0.211324865;
+  vec2 i = floor(p + (p.x + p.y) * K1);
+  vec2 a = p - i + (i.x + i.y) * K2;
+  float m = step(a.y, a.x);
+  vec2 o = vec2(m, 1.0 - m);
+  vec2 b = a - o + K2;
+  vec2 c = a - 1.0 + 2.0 * K2;
+  vec3 h = max(0.5 - vec3(dot(a, a), dot(b, b), dot(c, c)), 0.0);
+  vec3 n = h * h * h * h * vec3(dot(a, hash2(i)), dot(b, hash2(i + o)), dot(c, hash2(i + 1.0)));
+  return dot(n, vec3(70.0));
+}
+
+float fbm(vec2 p) {
+  float v = 0.0, amp = 0.5;
+  for (int i = 0; i < OCTAVES; i++) {
+    v += amp * snoise(p);
+    p *= uLacunarity;
+    amp *= uRoughness;
+  }
+  return v;
+}
+
+vec3 ramp4(float t) {
+  vec3 c = mix(uColorA, uColorB, smoothstep(0.00, 0.36, t));
+  c = mix(c, uColorC, smoothstep(0.32, 0.70, t));
+  c = mix(c, uColorD, smoothstep(0.66, 1.00, t));
+  return c;
+}
+
+float triDither(vec2 fc) {
+  float a = fract(sin(dot(fc, vec2(12.9898, 78.233))) * 43758.5453);
+  float b = fract(sin(dot(fc + 17.0, vec2(12.9898, 78.233))) * 43758.5453);
+  return (a + b - 1.0) / 255.0;
+}
+
+vec2 rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+
+#define TAPS 5
+
+/* the thing being smeared. Blocky on purpose — a blur of something smooth is
+   just something smooth again */
+float base(vec2 q, float t, vec2 kv) {
+  float n = fbm(q * uWarpScale + vec2(0.0, t * uFlow));
+  float v = sin(dot(q, kv) + n * uWarp * 2.2 + t * 0.25);
+  return 0.5 + 0.5 * tanh(v * uBlockiness);
+}
+
+
+// ---- house grain. ONE look across the collection: an integer hash (no sin() streaks),
+// triangular so it reads as film rather than static, weighted into the midtones so it
+// never crusts a black or a white. Static by default; uGrainAnim re-seeds it 24×/s.
+uniform float uGrainAnim;
+float houseGrain(vec2 fc) {
+  uvec2 q = uvec2(fc) * uvec2(1597334677u, 3812015801u)
+          + uint(floor(iTime * 24.0 * uGrainAnim)) * 2654435769u;
+  uint n = q.x ^ q.y; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 2246822519u; n ^= n >> 13u;
+  float a = float(n & 0xffffu) / 65535.0;
+  n *= 3266489917u; n ^= n >> 16u;
+  float b = float(n & 0xffffu) / 65535.0;
+  return a + b - 1.0;
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * iResolution) / iResolution.y;
+  float t = iTime * uSpeed;
+
+  vec2 d = uv - iMouse;
+  float near = exp(-dot(d, d) / max(1e-4, uPointerRadius * uPointerRadius));
+
+  vec2 p = (uv - iMouse * uParallax) * uScale;
+
+  // the drag axis turns across the frame, and turns again around the cursor
+  float ang = uAngle + uv.y * uFan + near * uPointerCurl;
+  vec2 dir = vec2(cos(ang), sin(ang));
+
+  /* the wave vector runs ACROSS the drag. Smearing along the stripes only
+     softens them — the field has to vary fastest in the direction it is pulled */
+  vec2 kv = vec2(-dir.y, dir.x) * uStripes;
+
+  float acc = 0.0, wsum = 0.0;
+  for (int i = 0; i < TAPS; i++) {
+    float k = float(i) / float(TAPS - 1);
+    float w = mix(1.0, 1.0 - uTaper, k);            // the trail fades behind
+    acc += base(p - dir * k * uSmear, t, kv) * w;
+    wsum += w;
+  }
+  float f = acc / max(0.001, wsum);
+  f = clamp((f - uMidpoint) * uContrast + 0.5 + near * uPointerLift, 0.0, 1.0);
+
+  vec3 col = uColorA;
+  col = mix(col, uColorC, smoothstep(0.10, 0.52, f) * 0.9);
+  col = mix(col, uColorB, smoothstep(0.56, 0.90, f));
+  col = mix(col, uColorD, smoothstep(0.90, 1.00, f) * 0.45);
+  col += uColorD * uGlow * pow(f, 5.0);
+  col = mix(uBg, col, 0.94);
+
+  col *= 1.0 - uVignette * dot(uv, uv);
+  { float hgL = clamp(dot(col, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
+    col += houseGrain(gl_FragCoord.xy) * uGrain * mix(1.0, 4.0 * hgL * (1.0 - hgL), 0.6); }
+  col += triDither(gl_FragCoord.xy) * uDither;
+
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
+  const strigil = (canvas) => {
+    if (!canvas) return; const CONFIG = STRIGIL;
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    if (!gl) { canvas.style.display = "none"; return; }
+    const compile = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+    let program;
+    try { program = gl.createProgram(); gl.attachShader(program, compile(gl.VERTEX_SHADER, STRIGIL_VERT)); gl.attachShader(program, compile(gl.FRAGMENT_SHADER, STRIGIL_FRAG)); gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program)); } catch (e) { canvas.style.display = "none"; return; }
+    gl.useProgram(program); gl.bindVertexArray(gl.createVertexArray());
+    const LOC = {}, loc = (n) => (n in LOC ? LOC[n] : (LOC[n] = gl.getUniformLocation(program, n)));
+    const u1f = (n, v) => gl.uniform1f(loc(n), v), u2f = (n, x, y) => gl.uniform2f(loc(n), x, y);
+    const u3c = (n, hex) => { const v = parseInt(hex.slice(1), 16); gl.uniform3f(loc(n), ((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255); };
+    const resize = () => { const dpr = Math.min(window.devicePixelRatio || 1, CONFIG.maxDpr), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h); gl.useProgram(program); u2f("iResolution", w, h); };
+    u3c("uBg", CONFIG.bgColor); u3c("uColorA", CONFIG.colorA); u3c("uColorB", CONFIG.colorB); u3c("uColorC", CONFIG.colorC); u3c("uColorD", CONFIG.colorD);
+    ["scale", "speed", "flow", "warp", "warpScale", "roughness", "lacunarity", "angle", "fan", "smear", "taper", "blockiness", "stripes", "contrast", "midpoint", "glow", "grain", "grainAnim", "dither", "vignette", "pointerRadius", "pointerCurl", "pointerLift", "parallax"]
+      .forEach((k) => u1f("u" + k[0].toUpperCase() + k.slice(1), CONFIG[k]));
+    resize();
+    let resizeQueued = false; const queue = () => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; resize(); }); };
+    addEventListener("resize", queue, { passive: true }); if (window.ResizeObserver) new ResizeObserver(queue).observe(canvas);
+    const mouse = { x: 0, y: 0, ax: 0, ay: 0, tx: 0, ty: 0 };
+    const aim = (e) => { const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; const a = r.width / r.height; mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * a; mouse.ty = 0.5 - (e.clientY - r.top) / r.height; };
+    addEventListener("pointermove", aim, { passive: true }); addEventListener("pointerdown", aim, { passive: true });
+    let visible = false; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
+    let prevT = performance.now(), clock = 0;
+    const frame = (now) => { requestAnimationFrame(frame);
+      const raw = now - prevT; prevT = now; if (!visible || document.hidden) return;
+      const ms = raw > 50 ? 50 : raw < 4.167 ? 4.167 : raw, s = ms > 36.7 ? 2.2 : ms * 0.06; clock += ms * 0.001;
+      const kLead = 0.105 * s, kBody = 0.043 * s;
+      mouse.ax += (mouse.tx - mouse.ax) * kLead; mouse.ay += (mouse.ty - mouse.ay) * kLead; mouse.x += (mouse.ax - mouse.x) * kBody; mouse.y += (mouse.ay - mouse.y) * kBody;
+      u1f("iTime", clock);
+      if (mouse.rest === undefined) mouse.rest = { x: mouse.tx, y: mouse.ty };
+      if (!CONFIG.cursor) { mouse.tx = mouse.rest.x; mouse.ty = mouse.rest.y; }
+      u2f("iMouse", mouse.x, mouse.y); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    u1f("iTime", 0); u2f("iMouse", 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!REDUCED) requestAnimationFrame(frame);   /* reduced motion: the one still frame above is all there is */
+  };
+
   /* 22: the work as a deck. Each card sits at its distance from the chosen one; names, arrows, the cards and the arrow keys all move it. */
   $$("[data-reel]").forEach((root) => {
-    const list = root.querySelector(".rl-list"), names = $$("button", list), cards = $$(".rl-card", root), panes = $$(".rl-pane", root), [prev, next] = $$(".rl-nav button", root), ix = root.querySelector(".rl-ix"), amb = $$(".rl-amb i", root), n = cards.length;
+    const list = root.querySelector(".rl-list"), names = $$("button", list), cards = $$(".rl-card", root), panes = $$(".rl-pane", root), [prev, next] = $$(".rl-nav button", root), ix = root.querySelector(".rl-ix"), n = cards.length;
     /* the stage runs the full width of the screen, whatever column the page gives it */
     const bleed = () => { root.style.marginLeft = "0px"; root.style.width = ""; const w = document.documentElement.clientWidth, l = root.getBoundingClientRect().left; root.style.width = w + "px"; root.style.marginLeft = -l + "px"; };
     bleed(); addEventListener("resize", bleed); if (window.ResizeObserver) new ResizeObserver(bleed).observe(root.parentElement);
@@ -59,7 +238,7 @@
     const set = (k) => { i = Math.max(0, Math.min(n - 1, k)); list.style.setProperty("--i", String(i));
       names.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); });
       cards.forEach((c, j) => { c.style.setProperty("--o", String(j - i)); c.style.setProperty("--a", String(Math.abs(j - i))); c.classList.toggle("on", j === i); c.classList.toggle("far", Math.abs(j - i) > 1); c.style.removeProperty("--tx"); c.style.removeProperty("--ty"); c.classList.remove("tilt"); });
-      panes.forEach((p, j) => p.classList.toggle("on", j === i)); amb.forEach((a, j) => a.classList.toggle("on", j === i)); prev.disabled = i === 0; next.disabled = i === n - 1; ix.textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); };
+      panes.forEach((p, j) => p.classList.toggle("on", j === i)); prev.disabled = i === 0; next.disabled = i === n - 1; ix.textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); };
     names.forEach((b, j) => b.addEventListener("click", () => set(j)));
     cards.forEach((c, j) => c.addEventListener("click", () => { if (j !== i) set(j); }));
     prev.addEventListener("click", () => set(i - 1)); next.addEventListener("click", () => set(i + 1));
@@ -69,6 +248,7 @@
       deck.addEventListener("pointermove", (e) => { const c = cards[i], r = deck.getBoundingClientRect(); c.classList.add("tilt"); c.style.setProperty("--ty", (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + "deg"); c.style.setProperty("--tx", (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + "deg"); });
       deck.addEventListener("pointerleave", () => { const c = cards[i]; c.classList.remove("tilt"); c.style.removeProperty("--tx"); c.style.removeProperty("--ty"); }); }
     set(0);
+    strigil(root.querySelector(".rl-gl"));
   });
 
   /* figures move only while they are on screen */
