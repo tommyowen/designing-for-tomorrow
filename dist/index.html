@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing for Tomorrow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Designing for Tomorrow. One played moment up front (page 02), then the philosophy as a scroll: full-bleed chapter openers that are windows
+   onto the living ground, reading on a calm dark ground, and a few sections that open up for depth. Dark by choice. Nothing here calls a model. */
+:root{color-scheme:dark;--asset:#0b0503;--ink:#f2f2f2;--dim:rgba(242,242,242,.5);--hair:rgba(255,255,255,.28);--film:rgba(255,255,255,.1);--filmedge:rgba(255,255,255,.12);
+  --accent:#f24d12;--font:"Onest",system-ui,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --pad:30px;--nav-fs:18px;--mark-fs:112px;--foot-fs:15px}
+@media (max-width:1366px){:root{--pad:22px;--nav-fs:16px;--mark-fs:88px;--foot-fs:14px}}
+@media (max-width:1100px){:root{--pad:20px;--nav-fs:15px;--mark-fs:72px}}
+@media (max-width:760px){:root{--pad:18px;--nav-fs:14px;--mark-fs:56px;--foot-fs:12px}}
+@media (max-height:640px){:root{--mark-fs:48px}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--asset);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+button,input{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#ground{position:fixed;inset:0;z-index:0;background:radial-gradient(80% 70% at 60% 30%,#2a0f06 0%,var(--asset) 70%)}
+#gl{display:block;width:100%;height:100%}
+header{position:fixed;z-index:10;left:var(--pad);right:var(--pad);top:calc(var(--pad) * .6);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:var(--nav-fs);font-weight:500;line-height:1}
+.brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:.78em;height:.78em;border:2px solid #fff;border-radius:50%;flex:none}
+.ttl{font-weight:400;color:rgba(242,242,242,.72);margin-left:6px;padding-left:14px;border-left:1px solid var(--hair)}
+#prompt{color:var(--dim);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:760px){#prompt{display:none}}
+@media (max-width:420px){.ttl{display:none}}
+/* ---------- intro: one centered column that reorganizes itself ---------- */
+#stage{position:relative;height:100svh;overflow:hidden}
+#mid{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:calc(var(--pad) + var(--nav-fs) + 56px);bottom:calc(var(--mark-fs) + var(--pad) + 58px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.6vh,38px);transition:opacity .4s ease}
+#mid.out{opacity:0}
+#mid.lift{z-index:3;top:0;bottom:0}
+#narr{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em;row-gap:.04em;max-width:min(30em,100%);font-size:clamp(21px,2.5vw,40px);line-height:1.16;font-weight:500;letter-spacing:-.025em;text-align:center;text-shadow:0 0 30px rgba(11,5,3,.9),0 0 10px rgba(11,5,3,.55)}
+.ph{display:inline-block;opacity:0;will-change:transform,opacity}
+.ph.in{animation:softin .8s cubic-bezier(.2,.7,.2,1) both}
+.ph.seen{color:rgba(242,242,242,.45);transition:color .7s ease}
+.ph.gone,.gone{animation:softout .3s ease both!important}
+@keyframes softin{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes softout{from{opacity:1}to{opacity:0}}
+#open{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(700px,100%)}
+#open>*{opacity:0;animation:softin .8s cubic-bezier(.2,.7,.2,1) both}
+#open.gone>*{animation:softout .3s ease both}
+.bridge{display:inline-flex;align-items:center;gap:8px;font-size:clamp(15px,1.3vw,19px);font-weight:500;line-height:1}
+.bridge i{width:.72em;height:.72em;border:1.5px solid #fff;border-radius:50%;flex:none}
+.composer{display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 6px 6px 26px;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:border-color .2s}
+.composer:focus-within{border-color:rgba(255,255,255,.6)}
+.composer input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:clamp(16px,1.3vw,19px);padding:12px 0}
+.composer input::placeholder{color:rgba(242,242,242,.5)}
+.send{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:background .2s}
+.send:hover{background:#fff}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:999px;font-size:15.5px;font-weight:400;white-space:nowrap;outline:1px solid rgba(242,242,242,.42);outline-offset:-1px;background:rgba(11,5,3,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s,color .2s}
+.pill:hover{background:rgba(255,255,255,.14)}
+.pill:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+#work{position:relative;flex:none}
+#work[hidden]{display:none}
+#grid{display:grid;gap:var(--gap,14px)}
+.card{display:block;aspect-ratio:16/10;border-radius:clamp(8px,6%,18px);overflow:hidden;opacity:0;border:1px solid var(--filmedge);will-change:transform;
+  background:linear-gradient(180deg,var(--film) 0%,rgba(255,255,255,.02) 100%);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);transition:opacity .35s ease,border-color .3s ease,box-shadow .3s ease}
+.card.in{animation:softin .7s cubic-bezier(.2,.7,.2,1) both}
+.card.lite.in{animation-name:fadein;animation-duration:.5s}
+.card.shown{opacity:1}
+.card.dimmed{opacity:.2}
+.card.match{border-color:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(0,0,0,.4)}
+.card.bold{background:linear-gradient(180deg,rgba(242,77,18,.3) 0%,rgba(242,77,18,.05) 100%);border-color:rgba(242,120,70,.35)}
+.card.lite{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(46,32,26,.78),rgba(22,14,11,.74))}
+.card.lite.bold{background:linear-gradient(180deg,rgba(128,46,16,.8),rgba(44,19,10,.76))}
+.card svg{display:block;width:100%;height:100%}
+.card text{font-family:var(--font)}
+.card .mono{font-family:var(--mono)}
+
+/* the selection tray: floats over the lower edge of the options, so it reads as the thing to act on */
+#tray{position:absolute;z-index:3;left:50%;bottom:-34px;translate:-50% 0;display:flex;gap:6px;padding:7px;border-radius:999px;background:rgba(18,11,8,.78);border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 24px 70px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.06) inset;opacity:0;white-space:nowrap}
+#tray:empty{display:none}
+#tray.in{animation:trayin .55s cubic-bezier(.2,.8,.2,1) both}
+#tray.gone{animation:softout .25s ease both}
+@keyframes trayin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.opt{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-size:clamp(15px,1.25vw,18px);font-weight:500;color:var(--ink);transition:background .2s ease,color .2s ease,opacity .25s ease}
+.opt::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);transition:background .2s,border-color .2s}
+.opt:hover,.opt:focus-visible{background:rgba(255,255,255,.14)}
+.opt:hover::before,.opt:focus-visible::before{border-color:#fff}
+.opt.picked{background:var(--ink);color:#0c0c0c}
+.opt.picked::before{background:var(--accent);border-color:var(--accent)}
+.opt.passed{opacity:.25}
+@media (max-width:760px){#tray{flex-direction:column;border-radius:26px;bottom:-22px;white-space:normal;width:max-content;max-width:calc(100vw - 2 * var(--pad))}.opt{height:46px;padding:0 20px}}
+
+#veil{position:absolute;inset:0;z-index:2;background:rgba(11,5,3,var(--wash,.5));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .6s ease}
+#veil.soft{--wash:.34;opacity:1}
+#veil.on{--wash:.56;opacity:1}
+#story{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px);padding:0 var(--pad);pointer-events:none;text-align:center}
+#big{font-size:clamp(38px,7.6vw,136px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:100%}
+.line-word{display:inline-block;clip-path:inset(-.4em -.4em -.24em -.4em)}
+#under{width:min(700px,100%);display:flex;flex-direction:column;align-items:center;gap:20px;transition:opacity .3s}
+#under.off{opacity:0;pointer-events:none}
+#under.live{pointer-events:auto}
+#under>*{opacity:0}
+#under.live>*{animation:softin .9s cubic-bezier(.2,.7,.2,1) both}
+#under.live>*:nth-child(2){animation-delay:.15s}
+#under.live>*:nth-child(3){animation-delay:.3s}
+.sub{font-size:clamp(17px,1.6vw,23px);line-height:1.3;color:rgba(242,242,242,.82);max-width:27em}
+.cue{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,242,242,.7)}
+.cue svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+#row{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 26px);display:flex;align-items:center;gap:clamp(16px,2.5vw,48px);opacity:0;pointer-events:none}
+#count{font-size:var(--mark-fs);line-height:1;font-weight:500;min-width:1.25em}
+#track{flex:1 0 0;height:1px;background:rgba(255,255,255,.3);position:relative}
+#fill{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+#rowlabel{font-size:var(--foot-fs);font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+#fine{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) * .5);font-size:11.5px;color:rgba(242,242,242,.42);text-align:center;pointer-events:none;padding:0 100px}
+@media (max-width:760px){#fine{padding:0 92px 0 0;text-align:left}}
+#skip{position:absolute;z-index:6;right:var(--pad);bottom:calc(var(--pad) * .4);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.55);padding:8px 0}
+#skip:hover{color:#fff}
+#mine{position:absolute;z-index:4;right:var(--pad);top:calc(var(--pad) + var(--nav-fs) + 34px);width:clamp(120px,14vw,220px);visibility:hidden}
+#mine.on{visibility:visible}
+#mine .card{border-radius:12px;opacity:1;animation:fadein .8s both}
+@media (prefers-reduced-motion:reduce){.ph,.card,#open>*,#tray,#under>*{opacity:1!important}.gone{display:none!important}}
+/* ---------- the hub: Editions rhythm. Full-bleed openers are windows onto the living ground; reading happens on a calm dark ground. ---------- */
+html.locked{overflow:hidden}
+html.locked #hub{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#chap{display:flex;gap:2px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+html.locked #chap{display:none}
+html:not(.locked) #prompt{display:none}
+#chap a{color:rgba(242,242,242,.45);text-decoration:none;padding:8px 7px;border-radius:8px;transition:color .2s}
+#chap a:hover{color:#fff}
+#chap a[aria-current="true"]{color:#fff;box-shadow:inset 0 -1px 0 #fff}
+header{transition:background .3s}
+html:not(.locked) header{position:fixed;left:0;right:0;top:0;padding:calc(var(--pad) * .5) var(--pad);background:linear-gradient(180deg,rgba(11,5,3,.9),rgba(11,5,3,0))}
+@media (max-width:760px){#chap a:not([aria-current="true"]){display:none}#chap a[aria-current="true"]::after{content:" / 08";color:rgba(242,242,242,.45)}}
+
+#hub{position:relative;z-index:1}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--pad)}
+.opener{min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(11,5,3,.1) 0%,rgba(11,5,3,.35) 55%,rgba(11,5,3,.92) 100%)}
+.rule{display:flex;align-items:center;gap:clamp(16px,2.5vw,48px);margin-bottom:clamp(18px,3vh,34px)}
+.rule .mark{font-size:var(--mark-fs);line-height:1;font-weight:500}
+.rule .line{flex:1;height:1px;background:#fff;transform-origin:0 50%}
+.rule .pages{font-size:var(--foot-fs);font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.ct{font-size:clamp(40px,7.6vw,128px);line-height:1;letter-spacing:-.04em;font-weight:500;max-width:14em;text-wrap:balance}
+.read{background:#0c0806;position:relative}
+.unit{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:clamp(72px,13vh,150px) 0;border-top:1px solid rgba(255,255,255,.09)}
+.read .wrap>.unit:first-child{border-top:0}
+.unit>*{min-width:0}
+.chipsline .tag{white-space:normal}
+@media (max-width:860px){.unit{grid-template-columns:1fr;gap:18px}}
+.kick{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(242,242,242,.6);display:flex;gap:12px;align-items:baseline;align-self:start;position:sticky;top:76px}
+.kick b{font-family:var(--mono);font-weight:400;color:var(--accent)}
+@media (max-width:860px){.kick{position:static}}
+.hl{font-size:clamp(32px,4.8vw,72px);line-height:1.03;letter-spacing:-.035em;font-weight:500;text-wrap:balance;margin:0}
+.hl span{display:block}
+.hl span+span{color:rgba(242,242,242,.55)}
+.copy{margin-top:clamp(22px,3.4vh,40px);display:grid;gap:1em;max-width:36em;font-size:clamp(17px,1.45vw,22px);line-height:1.45;color:rgba(242,242,242,.8)}
+.copy p{margin:0}
+.rows{margin-top:clamp(22px,3.4vh,40px);border-top:1px solid rgba(255,255,255,.14);max-width:52em}
+.rowi{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(16px,1.3vw,20px);line-height:1.4}
+.rowi strong{font-weight:500;color:#fff}
+.rowi span{color:rgba(242,242,242,.72)}
+@media (max-width:640px){.rowi{grid-template-columns:1fr}}
+.fig{margin-top:clamp(28px,5vh,56px);border:1px solid var(--filmedge);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 100%);padding:clamp(18px,2.6vw,36px);max-width:100%}
+.fig text{font-family:var(--font)}
+.cap{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.5)}
+.note{font-size:13.5px;line-height:1.4;color:rgba(242,242,242,.5);margin-top:16px;max-width:52em}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:rgba(242,242,242,.75);white-space:nowrap}
+.tag.hot{border-color:rgba(242,77,18,.7);color:#ffd9c8}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);flex:none}
+.dot.pilot{background:var(--accent)}
+.dot.next{background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+
+/* reveal on scroll: soft, once */
+[data-r]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+[data-r].seen{opacity:1;transform:none;filter:none}
+.rule .line[data-r]{transform:scaleX(0);filter:none;opacity:1;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.rule .line[data-r].seen{transform:none}
+@media (prefers-reduced-motion:reduce){[data-r]{opacity:1!important;transform:none!important;filter:none!important}}
+.dr2{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.seen .dr2{stroke-dashoffset:0}
+.seen .dr2.late{transition-delay:.7s}
+
+/* segmented controls and option buttons */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.seg button{height:40px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:500;color:rgba(242,242,242,.72);transition:background .2s,color .2s}
+.seg button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);color:#0c0c0c}
+@media (max-width:640px){.seg{border-radius:22px}}
+.panel{margin-top:22px;display:grid;gap:18px}
+.panel .q{font-size:clamp(22px,2.6vw,38px);line-height:1.1;letter-spacing:-.025em;font-weight:500}
+.kv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 22px;font-size:clamp(15px,1.2vw,18px);line-height:1.45}
+.kv dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.5);padding-top:.35em}
+.kv dd{margin:0;color:rgba(242,242,242,.85)}
+@media (max-width:640px){.kv{grid-template-columns:1fr}}
+.swap{animation:softin .5s ease both}
+
+/* pillars, pilots, stage cards */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,5vh,56px)}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(28px,5vh,56px)}
+@media (max-width:860px){.cards3,.cards2{grid-template-columns:1fr}}
+.pcard{display:flex;flex-direction:column;gap:14px;text-align:left;padding:26px;border-radius:24px;border:1px solid var(--filmedge);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015));color:inherit;text-decoration:none;transition:border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1),background .25s;min-height:220px}
+a.pcard:hover,a.pcard:focus-visible{border-color:rgba(255,255,255,.6);transform:translateY(-4px)}
+.pcard h4{margin:0;font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.025em;font-weight:500}
+.pcard p{margin:0;font-size:16px;line-height:1.45;color:rgba(242,242,242,.75)}
+.pcard .go{margin-top:auto;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(242,242,242,.6)}
+details.more{border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(242,242,242,.7);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" +"}details.more[open] summary::after{content:" \2212"}
+details.more .kv{margin-top:14px;font-size:15px}
+
+/* p08 layers */
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:760px){.layers{grid-template-columns:1fr}}
+.stack{height:300px;perspective:1100px;display:grid;place-items:center}
+.stack i{position:absolute;width:210px;height:210px;border-radius:26px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);transform:rotateX(60deg) rotateZ(45deg) translateZ(calc(var(--z) * 1px));transition:transform .6s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s}
+.stack i.on{background:rgba(242,77,18,.45);border-color:#ffb597;transform:rotateX(60deg) rotateZ(45deg) translateZ(calc(var(--z) * 1px + 22px))}
+.lay{display:grid;gap:6px}
+.lay button{text-align:left;padding:16px 18px;border-radius:18px;border:1px solid transparent;transition:background .25s,border-color .25s}
+.lay button strong{display:block;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.02em}
+.lay button span{color:rgba(242,242,242,.7);font-size:16px}
+.lay button.on{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+
+/* p09 org, p10 feedback, p12 pods */
+.org{display:grid;gap:14px;justify-items:center;text-align:center}
+.org .lead,.org .pf{padding:16px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.org .lead{border-color:rgba(242,77,18,.6)}
+.org strong{display:block;font-weight:500;font-size:17px}.org span{font-size:14.5px;color:rgba(242,242,242,.65)}
+.org .pfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+@media (max-width:760px){.org .pfs{grid-template-columns:1fr}}
+.org .stem{width:1px;height:22px;background:rgba(255,255,255,.3)}
+.fb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.5fr);gap:18px;align-items:center}
+@media (max-width:760px){.fb{grid-template-columns:1fr}.fb svg{transform:rotate(90deg);justify-self:center}}
+.fb q{quotes:"\201C" "\201D";font-size:clamp(20px,2.2vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
+.fb .old{color:rgba(242,242,242,.4);text-decoration:line-through;text-decoration-thickness:1px}
+.pods{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center}
+.pods .facts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* p13/p11 selectors use .seg + .panel. p14 loop */
+.loop{position:relative;width:min(420px,100%);aspect-ratio:1;margin:0 auto}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop .orb{transform-box:view-box;transform-origin:50% 50%;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loop b{position:absolute;font-weight:500;font-size:clamp(15px,1.4vw,19px);translate:-50% -50%;background:#120c09;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.loop em{position:absolute;left:50%;top:50%;translate:-50% -50%;font-style:normal;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.6);width:11em}
+
+/* p15 library */
+.libbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.fams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fams{grid-template-columns:1fr}}
+.fam{min-width:0}
+.fam h5{margin:0 0 10px;font-size:16px;font-weight:500;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.fam h5 small{font-family:var(--mono);font-size:11px;color:rgba(242,242,242,.45);font-weight:400}
+.fam ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.capb{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:14.5px;transition:background .2s,border-color .2s,opacity .3s}
+.capb:hover{background:rgba(255,255,255,.09)}
+.capb[aria-pressed="true"]{background:var(--ink);color:#0c0c0c;border-color:var(--ink)}
+.capb.fade{opacity:.25}
+.capd{margin-top:20px;padding:22px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);min-height:150px}
+.capd h6{margin:0 0 4px;font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.025em;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* p16/p17 model */
+.model{position:relative;aspect-ratio:16/9;margin-top:18px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+@media (max-width:760px){.model{aspect-ratio:4/5}}
+.model svg{position:absolute;inset:0;width:100%;height:100%}
+.model svg line{stroke:rgba(255,255,255,.5);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .5s ease .5s}
+.model svg line.on{opacity:1}
+.nd{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.45);transition:left 1s cubic-bezier(.5,0,.15,1),top 1s cubic-bezier(.5,0,.15,1),background .4s,box-shadow .4s,opacity .4s}
+.nd::after{content:attr(data-n);position:absolute;left:16px;top:50%;translate:0 -50%;white-space:nowrap;font-size:11.5px;color:#fff;opacity:0;transition:opacity .4s}
+.model[data-mode="A"] .nd{box-shadow:14px 0 0 -3px rgba(255,255,255,.25)}
+.model[data-mode="C"] .nd{opacity:.4}
+.model[data-mode="C"] .nd.on{opacity:1;background:var(--accent);box-shadow:0 0 0 5px rgba(242,77,18,.25)}
+@media (min-width:900px){.model[data-mode="C"] .nd.on::after{opacity:1}}
+.model .mono-box{position:absolute;left:33%;top:20%;width:34%;height:60%;border:1px solid rgba(255,255,255,.5);border-radius:14px;opacity:0;transition:opacity .6s}
+.model[data-mode="B"] .mono-box{opacity:1}
+.model .end{position:absolute;translate:-50% -50%;font-size:12.5px;font-weight:500;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:#140d0a;opacity:0;transition:opacity .6s;white-space:nowrap}
+.model[data-mode="C"] .end{opacity:1}
+.model .famh{position:absolute;top:5%;translate:-50% 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.55);opacity:0;transition:opacity .6s}
+.model[data-mode="C"] .famh{opacity:1}
+.mcap{margin-top:16px;font-size:clamp(16px,1.35vw,20px);line-height:1.4;color:rgba(242,242,242,.85);min-height:2.8em}
+.mcap strong{font-weight:500;color:#fff}
+.scn q{display:block;quotes:"\201C" "\201D";font-size:clamp(19px,2vw,28px);line-height:1.18;letter-spacing:-.02em;font-weight:500;margin-bottom:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+
+/* p18 capacity */
+.cap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.cap2{grid-template-columns:1fr}}
+.cap2 figure{margin:0;display:grid;gap:10px;justify-items:center;text-align:center}
+.cap2 svg{width:min(300px,100%);overflow:visible}
+.cap2 .orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 40s linear infinite}
+.cap2 .orbit.r{animation-direction:reverse;animation-duration:29s}
+.cap2 figcaption{font-size:17px;font-weight:500}
+.cap2 .chipsline{justify-content:center;margin-top:4px}
+.scrollx{overflow-x:auto}
+.scrollx svg{min-width:640px;display:block}
+@media (max-width:760px){.model .famh{display:none}.model .end{font-size:10.5px;padding:5px 8px}.model .end.resp{left:76%!important;white-space:normal;width:7.5em;text-align:center}}
+
+/* p22 work, overlay */
+.worki{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px 28px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:center;font-size:clamp(16px,1.3vw,20px);line-height:1.4}
+.worki strong{font-weight:500}.worki span{color:rgba(242,242,242,.72)}
+@media (max-width:860px){.worki{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#0c0c0c;font-size:14.5px;font-weight:500;white-space:nowrap}
+.btn:hover{background:#fff}
+#live{position:fixed;inset:0;z-index:20;background:rgba(6,3,2,.92);display:none;flex-direction:column;padding:16px}
+#live.on{display:flex}
+#live .bar{display:flex;justify-content:space-between;align-items:center;padding:0 4px 12px;font-size:14px}
+#live iframe{flex:1;width:100%;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:#000}
+.chipsline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.closing .wrap{display:grid;gap:var(--s5)}
+.closing{min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,rgba(11,5,3,.92) 0%,rgba(11,5,3,.3) 40%,rgba(11,5,3,.3) 100%)}
+.closing h2{margin:0;font-size:clamp(34px,6.4vw,112px);line-height:1.02;letter-spacing:-.04em;font-weight:500}
+.closing h2 span{display:block}
+.closing .brand{font-size:var(--nav-fs);font-weight:500}
+
+/* the point of view: the statement, on its own screen, straight after the title */
+.pov{min-height:100svh;display:flex;align-items:center;padding:clamp(90px,16vh,160px) 0;background:linear-gradient(180deg,rgba(11,5,3,.25) 0%,rgba(11,5,3,.72) 30%,rgba(11,5,3,.72) 75%,#0c0806 100%)}
+.pov .cap{margin-bottom:clamp(20px,3vh,34px)}
+.pov1{font-size:clamp(32px,5vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:17em;text-wrap:balance}
+.povrest{margin-top:clamp(30px,6vh,64px);display:grid;gap:1.1em;max-width:36em;font-size:clamp(19px,1.9vw,28px);line-height:1.32;letter-spacing:-.012em;color:rgba(242,242,242,.86)}
+.povrest p{margin:0}
+
+/* ---------- type and rhythm: one scale, one spacing ladder, applied everywhere ----------
+   Seven type steps and six spacing steps. Every text style on the page maps to a step; nothing sets its own size.
+   display  one-line moments (intro lines, chapter titles)      h1    page headlines
+   display2 statement screens (point of view, closing)          h2    narrator, questions, quotes
+   h3       card and group titles                               lead  reading copy
+   body     supporting copy and data                            small notes and controls      label  mono captions */
+:root{
+  --t-display:clamp(40px,7.4vw,128px);--t-display2:clamp(34px,5.4vw,92px);--t-h1:clamp(32px,4.8vw,72px);--t-h2:clamp(22px,2.5vw,38px);--t-h3:clamp(19px,1.7vw,25px);
+  --t-lead:clamp(18px,1.45vw,22px);--t-body:clamp(16px,1.2vw,18px);--t-small:14px;--t-label:12px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:clamp(28px,4.4vh,40px);--s5:clamp(40px,7vh,64px);--s6:clamp(72px,13vh,136px)}
+/* display */
+#big,.ct{font-size:var(--t-display);line-height:1;letter-spacing:-.04em;font-weight:500}
+#big{line-height:1.04}
+.pov1,.closing h2{font-size:var(--t-display2);line-height:1.03;letter-spacing:-.038em;font-weight:500;text-wrap:balance}
+.hl{font-size:var(--t-h1);line-height:1.04;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+/* h2 */
+#narr,.panel .q,.fb q,.scn q,.capd h6{font-size:var(--t-h2);line-height:1.14;letter-spacing:-.025em;font-weight:500}
+/* h3 */
+.pcard h4,.lay button strong,.org .lead strong{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.018em;font-weight:500}
+/* lead */
+.copy,.povrest,.sub{font-size:var(--t-lead);line-height:1.45;letter-spacing:-.008em;text-wrap:pretty}
+.povrest{color:rgba(242,242,242,.84)}
+/* body */
+.rowi,.worki,.kv,.pcard p,.mcap,.lay button span,.fam h5,.org strong,.org span,.loop b,.cap2 figcaption,.opt,.bridge,.composer input,.pill.lg{font-size:var(--t-body);line-height:1.5;letter-spacing:0}
+.fam h5,.org strong,.loop b,.cap2 figcaption,.opt,.bridge,.rowi strong,.worki strong{font-weight:500}
+.opt,.bridge,.loop b{line-height:1}
+/* small */
+.note,.pill,.seg button,.btn,.capb,details.more summary,.pcard .go,details.more .kv{font-size:var(--t-small);line-height:1.45;letter-spacing:0}
+.pill,.seg button,.btn,.capb{line-height:1}
+details.more summary,.pcard .go{font-weight:500;letter-spacing:.04em;text-transform:uppercase;font-size:var(--t-label)}
+/* label */
+.cap,.tag,.kick,.kv dt,#chap,.cue,#skip,.fam h5 small,.loop em,.model .famh{font-family:var(--mono);font-size:var(--t-label);line-height:1.3;letter-spacing:.07em;text-transform:uppercase;font-weight:400}
+.kick{font-family:var(--font);font-weight:500;letter-spacing:.05em}
+.tag,.model .famh{font-size:11px}
+#fine{font-size:var(--t-label);letter-spacing:0}
+
+/* rhythm */
+.unit{padding:var(--s6) 0}
+.kick{padding-top:clamp(6px,.9vw,14px)}
+.copy,.rows{margin-top:var(--s4)}
+.copy{gap:1em;max-width:36em}
+.fig,.cards3,.cards2{margin-top:var(--s5)}
+.fig + .copy,.cards3 + .copy,.cards2 + .copy,.note + .copy,.rows + .copy{margin-top:var(--s5)}
+.note{margin-top:var(--s2)}
+.fig{padding:clamp(20px,2.6vw,36px)}
+.panel{margin-top:var(--s3);gap:var(--s3)}
+.model{margin-top:var(--s3)}
+.mcap{margin-top:var(--s2)}
+.capd{margin-top:var(--s3);padding:var(--s3)}
+.capd h6{margin-bottom:var(--s2)}
+.libbar{margin-bottom:var(--s3)}
+.rowi,.worki{padding:var(--s2) 0}
+.pcard{padding:var(--s3);gap:var(--s2)}
+.rule{margin-bottom:var(--s3)}
+.opener{padding:0 0 var(--s5)}
+.pov{padding:var(--s6) 0}
+.pov .cap{margin-bottom:var(--s3)}
+.povrest{margin-top:var(--s5);gap:1em;max-width:36em}
+.closing{padding:var(--s6) 0;gap:var(--s5)}
+#mid{gap:var(--s4)}
+#open{gap:var(--s2)}
+#story{gap:var(--s4)}
+#under{gap:var(--s3)}
+
+/* the statement now opens on its long second sentence: headline step, wider measure */
+.pov1{font-size:var(--t-h1);line-height:1.06;letter-spacing:-.032em;max-width:23em}
+
+/* =====================================================================================
+   System layer. Foundations follow Material 3: 4 / 8 / 12 columns by window class,
+   a 4px spacing base, and its type roles (display, headline, title, body, label),
+   scaled up for a presentation site. One typeface. Motion follows Relay: short dense
+   springs, strokes that draw in, a 70ms sibling step.
+   ===================================================================================== */
+:root{
+  --mono:var(--font);
+  --m:20px;--g:16px;
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--sp10:128px;
+  --s1:var(--sp2);--s2:var(--sp4);--s3:var(--sp5);--s4:var(--sp6);--s5:var(--sp7);--s6:var(--sp9);
+  --t-lead:clamp(18px,1.35vw,21px);--t-body:16px;--t-small:14px;--t-label:13px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ground:#0c0806;
+}
+@media (min-width:600px){:root{--m:32px;--g:24px}}
+@media (min-width:900px){:root{--m:48px;--s6:clamp(128px,19vh,200px)}}
+@media (min-width:1200px){:root{--m:80px}}
+.wrap{width:100%;max-width:1360px;padding-inline:var(--m)}
+header{left:var(--m);right:var(--m)}
+html:not(.locked) header{padding:calc(var(--pad) * .5) var(--m)}
+
+/* ---- labels: one face, sentence case ---- */
+.cap,.tag,.kick,.kv dt,.cue,#skip,.fam h5 small,.loop em,.model .famh,details.more summary,.pcard .go,.rule .pages,#rowlabel{
+  font-family:var(--font);font-size:var(--t-label);line-height:1.25;letter-spacing:.01em;text-transform:none;font-weight:500}
+.tag,.model .famh{font-size:12.5px}
+.tag{padding:5px 11px;border-color:rgba(255,255,255,.16);color:rgba(242,242,242,.78)}
+.kick b{font-family:var(--font);font-weight:500;font-variant-numeric:tabular-nums}
+#fine{font-family:var(--font)}
+
+/* ---- the reading grid: 12 columns; label rail 2, content 10 ---- */
+.read{background:var(--ground);transition:background 1.2s ease}
+.unit{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:var(--sp5)}
+.unit>.kick{grid-column:1 / span 2}
+.unit>div{grid-column:3 / -1}
+.unit.wide>.kick{grid-column:1 / -1;position:static}
+.unit.wide>div:not(.kick){grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.unit.wide>div:not(.kick)>*{grid-column:1 / -1}
+.unit.wide>div>.hl{grid-column:1 / span 7}
+.unit.wide>div>.hl + .copy{grid-column:8 / -1;margin-top:0;align-self:end;max-width:none}
+.unit.wide>div>.copy ~ .copy{grid-column:1 / span 7}
+@media (max-width:899px){
+  .unit>.kick,.unit>div{grid-column:1 / -1}
+  .unit>.kick{position:static}
+  .unit.wide>div>.hl,.unit.wide>div>.hl + .copy,.unit.wide>div>.copy ~ .copy{grid-column:1 / -1}
+  .unit.wide>div>.hl + .copy{margin-top:var(--s4)}
+}
+.copy{max-width:38em}
+.rows{max-width:none}
+.rowi,.worki{grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:var(--g)}
+.worki{grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto}
+@media (max-width:899px){.rowi,.worki{grid-template-columns:1fr}}
+
+/* ---- surfaces: flatter, quieter ---- */
+.fig{border-radius:20px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.035);padding:clamp(20px,3vw,48px)}
+.pcard{border-radius:20px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.035);padding:var(--sp6);gap:var(--sp4)}
+.cards3,.cards2{gap:var(--g)}
+.seg{padding:4px;gap:2px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.seg button{height:36px;padding:0 16px;font-size:14px}
+[data-r]{transform:translateY(24px);filter:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+
+/* ---- section index: a rail on the right, titles on hover ---- */
+@media (min-width:761px){
+  #chap{position:fixed;right:calc(var(--m) * .35);top:50%;translate:0 -50%;z-index:12;flex-direction:column;align-items:flex-end;gap:0;font-family:var(--font)}
+  #chap a{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:7px 4px;border-radius:0;box-shadow:none!important;font-size:13px;font-weight:500;letter-spacing:0;color:#fff}
+  #chap a b{display:none}
+  #chap a::after{content:"";width:14px;height:1.5px;border-radius:2px;background:rgba(255,255,255,.35);transition:width .35s var(--ease),background .25s}
+  #chap a .lb{opacity:0;translate:8px 0;white-space:nowrap;padding:5px 10px;border-radius:999px;background:rgba(18,14,12,.82);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .25s,translate .35s var(--ease);pointer-events:none}
+  #chap a:hover::after,#chap a:focus-visible::after{width:22px;background:#fff}
+  #chap a[aria-current="true"]::after{width:28px;background:#fff}
+  #chap a:hover .lb,#chap a:focus-visible .lb{opacity:1;translate:0 0}
+}
+@media (max-width:760px){
+  #chap{font-family:var(--font);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+  #chap a .lb{display:none}
+  #chap a[aria-current="true"]{box-shadow:none}
+}
+
+/* ---- intro: clearer hierarchy between the line, the invitation and the field ---- */
+
+#mid.lift{gap:var(--sp7)}
+#mid.lift #narr{font-size:var(--t-h1);line-height:1.05;letter-spacing:-.035em;max-width:15em}
+#open{width:min(760px,100%);gap:var(--sp5)}
+.bridge{font-size:var(--t-lead);font-weight:400;color:rgba(242,242,242,.85)}
+.composer{padding:8px 8px 8px 30px}
+.composer input{font-size:clamp(17px,1.5vw,21px);padding:16px 0}
+.send{width:54px;height:54px}
+.chips{gap:8px}
+.pill{height:42px;padding:0 18px;font-size:14.5px;outline-color:rgba(242,242,242,.28)}
+.pill.lg{height:48px;padding:0 24px;font-size:16px}
+@media (max-width:600px){#mid.lift{gap:var(--sp6)}.composer{padding-left:22px}.send{width:48px;height:48px}}
+
+/* ---- 03: two paths ---- */
+.f03{display:grid;gap:var(--sp7)}
+.lane{display:grid;gap:var(--sp3)}
+.lrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,13em);align-items:center;column-gap:var(--sp5)}
+.lrow b{font-size:var(--t-h3);font-weight:500;letter-spacing:-.018em;line-height:1.2}
+.lk{color:rgba(242,242,242,.5);font-size:var(--t-label);font-weight:500}
+.path{position:relative;height:40px}
+.lane.hot .path{height:clamp(110px,14vw,170px)}
+.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.path path{fill:none;vector-effect:non-scaling-stroke;stroke:rgba(242,242,242,.34);stroke-width:1.25;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s cubic-bezier(.45,0,.2,1)}
+.path path.pick{stroke:var(--accent);stroke-width:2}
+.lane:not(.hot) .path path{transition-duration:.55s}
+.seen .path path{stroke-dashoffset:0}
+.path::before,.path::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#f2f2f2;scale:0;transition:scale .5s var(--ease)}
+.path::before{left:-4px}.path::after{right:-4px}
+.lane.hot .path::after{background:var(--accent);box-shadow:0 0 0 6px rgba(242,77,18,.18)}
+.seen .path::before{scale:1}
+.seen .lane:not(.hot) .path::after{scale:1;transition-delay:.55s}
+.seen .lane.hot .path::after{scale:1;transition-delay:2.6s}
+.path .mid{position:absolute;left:50%;bottom:-6px;translate:-50% 100%;color:rgba(242,242,242,.6);font-size:var(--t-small)}
+.f03 .note{margin:0;padding-top:var(--sp5);border-top:1px solid rgba(255,255,255,.1);max-width:none;font-size:var(--t-body);color:rgba(242,242,242,.75)}
+@media (max-width:760px){.lrow{grid-template-columns:1fr;row-gap:var(--sp4)}.lane.hot .path{height:120px;margin-bottom:22px}.path{margin-inline:5px}}
+
+/* ---- 08: altitudes as one frame you move through ---- */
+.alt{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--g);align-items:center;row-gap:var(--sp6)}
+.frames{grid-column:1 / span 5;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);position:relative}
+.frames svg{position:absolute;inset:0;width:100%;height:100%}
+.frames .zoom{transform-box:view-box;transform-origin:50% 50%;transition:transform 1.1s cubic-bezier(.5,0,.15,1)}
+.frames rect,.frames path,.frames circle{vector-effect:non-scaling-stroke;fill:none;stroke:rgba(242,242,242,.3);stroke-width:1.1;transition:stroke .5s,fill .5s}
+.frames .on{stroke:#fff;fill:rgba(242,77,18,.14)}
+.frames .dt{stroke:rgba(242,242,242,.5)}
+.alist{grid-column:6 / -1;display:grid}
+.alist button{display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:var(--sp3);row-gap:2px;text-align:left;padding:var(--sp5) 0;border-top:1px solid rgba(255,255,255,.1);opacity:.5;transition:opacity .35s}
+.alist button:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.alist button.on,.alist button:hover{opacity:1}
+.alist .n{grid-row:1 / span 3;font-size:var(--t-small);color:rgba(242,242,242,.5);padding-top:.45em;font-variant-numeric:tabular-nums}
+.alist button.on .n{color:var(--accent)}
+.alist strong{font-size:var(--t-h3);font-weight:500;letter-spacing:-.018em}
+.alist .q{font-size:var(--t-lead);color:#fff}
+.alist .d{font-size:var(--t-body);color:rgba(242,242,242,.6)}
+@media (max-width:760px){.frames,.alist{grid-column:1 / -1}}
+
+/* ---- 10: feedback, reframed ---- */
+.f10{display:grid;gap:var(--sp6)}
+.fbhead{display:flex;justify-content:space-between;align-items:center;gap:var(--sp4)}
+.pg{display:flex;align-items:center;gap:var(--sp3);font-size:var(--t-small);color:rgba(242,242,242,.6);font-variant-numeric:tabular-nums}
+.pg button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.pg button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.fb2{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--g);row-gap:var(--sp5);align-items:start}
+.fb2>div{display:grid;gap:var(--sp3)}
+.fb2 .a{grid-column:1 / span 4}.fb2 .b{grid-column:5 / -1;padding-left:var(--sp6);border-left:1px solid rgba(255,255,255,.14)}
+.fb2 q{quotes:"\201C" "\201D";font-size:var(--t-h2);line-height:1.16;letter-spacing:-.025em;font-weight:500}
+.fb2 .a q{color:rgba(242,242,242,.42);text-decoration:line-through;text-decoration-thickness:1px}
+@media (max-width:760px){.fb2 .a,.fb2 .b{grid-column:1 / -1}.fb2 .b{padding-left:0;border-left:0;padding-top:var(--sp5);border-top:1px solid rgba(255,255,255,.14)}}
+
+/* ---- 12: pods ---- */
+.f12{display:grid;gap:var(--sp6)}
+.podsvg{width:100%;height:auto;display:block;overflow:visible}
+.podsvg line{stroke:rgba(242,242,242,.34);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.45,0,.2,1)}
+.seen .podsvg line{stroke-dashoffset:0}
+.podsvg .p{transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .6s var(--ease)}
+.seen .podsvg .p{scale:1}
+.podsvg .ring{fill:var(--ground);stroke:rgba(242,242,242,.75);stroke-width:1.4}
+.podsvg .lead{fill:#f2f2f2}
+.podsvg .work{fill:var(--accent)}
+.podsvg .halo{fill:rgba(242,77,18,.16)}
+.podsvg text{font-family:var(--font);font-size:13px;fill:rgba(242,242,242,.6)}
+.plegend{display:flex;flex-wrap:wrap;gap:var(--sp2) var(--sp5);font-size:var(--t-small);color:rgba(242,242,242,.7)}
+.plegend span{display:inline-flex;align-items:center;gap:8px}
+.plegend i{width:10px;height:10px;border-radius:50%;background:#f2f2f2;flex:none}
+.plegend i.r{background:none;box-shadow:inset 0 0 0 1.4px rgba(242,242,242,.75)}
+.plegend i.w{background:var(--accent);border-radius:3px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.1)}
+.stats div{display:grid;gap:4px;padding:var(--sp5) var(--sp5) 0 0}
+.stats div + div{padding-left:var(--sp5);border-left:1px solid rgba(255,255,255,.1)}
+.stats b{font-size:var(--t-h2);font-weight:500;letter-spacing:-.025em;line-height:1.1}
+.stats span{font-size:var(--t-small);color:rgba(242,242,242,.6)}
+@media (max-width:600px){.stats{grid-template-columns:1fr}.stats div + div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1);margin-top:var(--sp5)}}
+.f12 .note{margin:0}
+
+/* ---- 15: library with the detail beside it ---- */
+.libbar{align-items:center}
+.libcount{font-size:var(--t-small);color:rgba(242,242,242,.7);display:flex;flex-wrap:wrap;gap:6px var(--sp4);align-items:center}
+.lib{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--sp7);row-gap:var(--sp5);align-items:start}
+.lib .fams{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--sp5) var(--sp4)}
+.lib .capd{margin-top:0;position:sticky;top:88px;background:rgba(0,0,0,.3);border-radius:16px;padding:var(--sp6);min-height:0}
+.lib .capd h6{display:grid;gap:var(--sp3);justify-items:start;margin-bottom:var(--sp5)}
+.lib .capd h6 .tags{display:flex;flex-wrap:wrap;gap:6px}
+.lib .capd .kv{grid-template-columns:1fr;row-gap:2px}
+.lib .capd .kv dd{margin-bottom:var(--sp4)}
+.fam h5{font-size:var(--t-small);color:rgba(242,242,242,.6);padding-bottom:var(--sp2);border-bottom:1px solid rgba(255,255,255,.1)}
+.capb{border-radius:10px;padding:9px 11px;font-size:14px;border-color:rgba(255,255,255,.08);background:none}
+@media (max-width:1000px){.lib{grid-template-columns:1fr}.lib .capd{position:static}}
+
+/* ---- chapter openers: each has its own light; 07 carries film ---- */
+.opener{position:relative;overflow:hidden}
+.opener .wrap{position:relative;z-index:1}
+.opener .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.opener.vid{min-height:100svh}
+.opener.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,10,.28) 0%,rgba(5,8,10,0) 30%,rgba(5,8,10,.2) 55%,rgba(5,8,10,.9) 100%)}
+.opener.vid .ct,.opener.vid .rule{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+
+html:not(.locked) header{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 90%,transparent),transparent)}
+
+figure.fig{margin-inline:0}
+
+.worki{grid-template-columns:minmax(0,4fr) minmax(0,6fr) 13em}
+.worki>:last-child{justify-self:end}
+@media (max-width:899px){.worki{grid-template-columns:1fr}.worki>:last-child{justify-self:start}}
+.f12{grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--g);align-items:center}
+.f12>*{grid-column:1 / -1}
+.f12 .podcol{grid-column:1 / span 6;display:grid;gap:var(--sp5)}
+.f12 .stats{grid-column:8 / -1;grid-template-columns:1fr;border-top:0}
+.f12 .stats div{padding:var(--sp5) 0;border-top:1px solid rgba(255,255,255,.1)}
+.f12 .stats div + div{padding-left:0;border-left:0;margin-top:0}
+.f12 .stats div:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){.f12 .podcol,.f12 .stats{grid-column:1 / -1}}
+
+@media (max-width:760px){html:not(.locked) header{padding-bottom:26px;background:linear-gradient(180deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 88%,transparent) 55%,transparent 100%)}}
+
+/* wordmark: Outfit, set tight so it reads as a logotype */
+.brand{font-family:"Outfit",var(--font);font-weight:600;letter-spacing:-.03em;word-spacing:-.02em;font-size:1.08em;gap:0}
+.brand .ttl{font-family:var(--font);font-weight:400;letter-spacing:0;word-spacing:0;font-size:.926em;margin-left:14px}
+.closing .brand{font-size:calc(var(--nav-fs) * 1.2)}
+/* the question sits in the tray with its answers */
+#work #tray{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:0;border-radius:30px;width:max-content;max-width:min(calc(100vw - 2 * var(--pad)),760px)}
+#work #tray .ask{flex:none;text-align:center;padding:10px 20px 6px;font-size:clamp(15px,1.2vw,17px);font-weight:500;color:rgba(242,242,242,.82);white-space:nowrap}
+.optrow{display:flex;gap:6px}
+.card.answer{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-color:rgba(255,255,255,.3)}
+@media (max-width:760px){
+  #work #tray .ask{padding:10px 14px 4px;white-space:normal}
+  .optrow{flex-direction:column;align-self:stretch}
+  #work #tray[data-below="1"]{bottom:auto;top:calc(100% + 12px)}
+}
+
+@media (max-width:760px){
+  #stage:has(#tray[data-below="1"] .opt) #row{opacity:0!important}
+  #work #tray[data-below="1"]{top:calc(100% + 8px)}
+  #work #tray[data-below="1"] .opt{height:42px}
+}
+
+/* index rail: only the tick is a target; the title floats beside it */
+@media (min-width:761px){
+  #chap a{position:relative;padding:7px 2px 7px 10px}
+  #chap a .lb{position:absolute;right:calc(100% + 2px);top:50%;translate:8px -50%}
+  #chap a:hover .lb,#chap a:focus-visible .lb{translate:0 -50%}
+}
+/* tray: answers always stay inside their surface */
+#work #tray{max-width:calc(100vw - 2 * var(--pad))}
+.optrow{flex-wrap:wrap;justify-content:center}
+#work #tray .opt{padding:0 20px}
+/* narrator: a phrase resolves in place, out of a blur, in reading order */
+@property --reveal{syntax:"<percentage>";inherits:false;initial-value:140%}
+.ph{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--reveal) - 40%),transparent var(--reveal));mask-image:linear-gradient(90deg,#000 calc(var(--reveal) - 40%),transparent var(--reveal))}
+.ph.in{animation:focusin 1.25s cubic-bezier(.3,.6,.2,1) both}
+@keyframes focusin{from{opacity:0;filter:blur(8px);--reveal:0%}to{opacity:1;filter:blur(0);--reveal:140%}}
+/* more air between sections */
+.fig,.cards3,.cards2{margin-top:var(--sp8)}
+.opener{min-height:100svh}
+.read .wrap>.unit:last-child{padding-bottom:calc(var(--s6) * 1.15)}
+.ph{padding:.4em .35em;margin:-.4em -.35em}
+#narr{column-gap:.3em}
+@media (min-width:761px){#chap a{height:28px}}
+
+/* ---- title screen: the site's own title opens like every chapter, anchored low and left ---- */
+#stage.titled #story{align-items:flex-start;justify-content:flex-end;text-align:left;padding:0 var(--m) var(--sp8);gap:0}
+#stage.titled #story .rule{width:100%;animation:softin .9s var(--ease) both;margin-bottom:var(--sp5)}
+#stage.titled #big{max-width:14em;text-wrap:balance}
+#stage.titled #big>span[aria-hidden]{justify-content:flex-start!important}
+#stage.titled #under{align-items:flex-start;width:min(46em,100%);margin-top:var(--sp6);gap:var(--sp5)}
+#stage.titled .sub{max-width:30em}
+.tacts{display:flex;align-items:center;gap:var(--sp6)}
+.cue.quiet{color:rgba(242,242,242,.6);text-decoration:none}
+.cue.quiet:hover{color:#fff}
+#mine::before{content:"You kept";display:block;margin-bottom:8px;font-size:var(--t-label);font-weight:500;color:rgba(242,242,242,.6)}
+#mine{right:var(--m);width:clamp(120px,12vw,190px)}
+@media (max-width:760px){#stage.titled #story{padding-bottom:var(--sp7)}#mine{display:none}}
+
+/* ---- figures sized to their section: a diagram sits beside its explanation, not over it ---- */
+.unit.wide [data-model]{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--sp7);row-gap:var(--sp5);align-items:start}
+.unit.wide [data-model]>.seg{grid-column:1 / -1;justify-self:start}
+.unit.wide [data-model]>.model{grid-column:1;grid-row:2 / span 2;margin-top:0;aspect-ratio:16/10}
+.unit.wide [data-model]>.mcap,.unit.wide [data-model]>.scn{grid-column:2;grid-row:2;margin-top:0!important}
+.unit.wide [data-model]>.note{grid-column:2;grid-row:3;align-self:end;margin-top:0}
+.mcap{font-size:var(--t-lead);min-height:0}
+.mcap strong{display:block;font-size:var(--t-h3);letter-spacing:-.018em;margin-bottom:var(--sp2)}
+.scn q{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.018em;margin-bottom:var(--sp5)}
+.scn .kv{grid-template-columns:1fr;row-gap:2px}
+.model .famh{font-size:11.5px}
+.nd::after{font-size:11px}
+@media (max-width:1000px){.unit.wide [data-model]{grid-template-columns:1fr}.unit.wide [data-model]>*{grid-column:1!important;grid-row:auto!important}}
+.panel .q{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.018em}
+.fb2 q{font-size:clamp(20px,1.9vw,28px)}
+.frames{max-width:440px}
+.loop{width:min(360px,100%)}
+.cap2 svg{width:min(240px,100%)}
+.podsvg{max-width:520px}
+.lane.hot .path{height:clamp(96px,10vw,132px)}
+.model .end.resp{white-space:normal;width:8.5em;text-align:center;left:86%!important;border-radius:14px;line-height:1.25}
+.cap2{align-items:start}
+
+/* ---- 03 redrawn: one shared timeline. The wait shrinks; exploration keeps its room. ---- */
+.tl{display:grid;gap:var(--sp6)}
+.trow{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;column-gap:var(--sp5)}
+.trow>.lk{font-size:var(--t-body);font-weight:500;color:#f2f2f2}
+.track{display:flex;height:112px;position:relative}
+.track::before,.track::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#f2f2f2;scale:0;transition:scale .5s var(--ease);z-index:1}
+.track::before{left:-4px}.track::after{right:-4px;background:var(--accent);box-shadow:0 0 0 6px rgba(242,77,18,.18);transition-delay:1.5s}
+.seen .track::before,.seen .track::after{scale:1}
+.sg{position:relative;min-width:0;height:100%}
+.sg em{position:absolute;bottom:0;left:0;font-style:normal;font-size:var(--t-small);color:rgba(242,242,242,.6);white-space:nowrap}
+.sg.wait::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed rgba(242,242,242,.4);clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.45,0,.2,1)}
+.seen .sg.wait::before{clip-path:inset(0 0 0 0)}
+.sg.wait::after{content:"";position:absolute;right:0;top:calc(50% - 9px);height:18px;border-left:1px solid rgba(242,242,242,.4)}
+.sg.exp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sg.exp path{fill:none;vector-effect:non-scaling-stroke;stroke:rgba(242,242,242,.32);stroke-width:1.2;stroke-linecap:round}
+.sg.exp svg{clip-path:inset(-30% 100% -30% 0);transition:clip-path 1.5s cubic-bezier(.45,0,.2,1) .7s}
+.seen .sg.exp svg{clip-path:inset(-30% -4% -30% 0)}
+.sg.exp path.pick{stroke:var(--accent);stroke-width:2}
+.sg.exp em{left:50%;translate:-50% 0}
+.trow:not(.now) .sg.exp em{left:auto;right:0;translate:none}
+.fpa{position:absolute;left:17%;top:0;display:flex;flex-direction:column;align-items:center;gap:0;translate:-50% 0;height:50%;font-size:var(--t-small);color:#f2f2f2;white-space:nowrap;opacity:0;transition:opacity .6s 1.3s}
+.fpa i{order:2;flex:1;width:1px;background:rgba(242,242,242,.45);margin-top:6px}
+.fpa::after{content:"";order:3;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #f2f2f2;background:var(--ground);margin-bottom:-4.5px}
+.seen .fpa{opacity:1}
+.axis{display:flex;justify-content:space-between;gap:var(--sp4);font-size:var(--t-h3);font-weight:500;letter-spacing:-.018em;line-height:1.2}
+.axis span:last-child{text-align:right}
+.trow.ax{align-items:start}
+@media (max-width:760px){
+  .trow{grid-template-columns:1fr;row-gap:var(--sp3)}
+  .trow.ax>span:first-child{display:none}
+  .track{height:104px;margin-inline:5px}
+  .fpa{left:24%;translate:-30% 0;align-items:flex-start}
+  .fpa i{margin-left:30%}.fpa::after{margin-left:calc(30% - 4px)}
+  .axis{font-size:var(--t-body)}
+}
+
+/* ---- lists: the last row never carries a line, so a list and a section divider cannot double up ---- */
+.rows .rowi:last-child,.rows .worki:last-child{border-bottom:0}
+.alist button:last-child{border-bottom:0}
+.f12 .stats div:last-child{border-bottom:0}
+
+/* ---- header: a solid band, so nothing reads through it ---- */
+html:not(.locked) header{background:var(--ground);padding-bottom:calc(var(--pad) * .5)}
+html:not(.locked) header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(180deg,var(--ground),transparent);pointer-events:none}
+#chap{white-space:nowrap}
+@media (max-width:760px){
+  html:not(.locked) header{padding-bottom:14px;background:var(--ground)}
+  #chap a{white-space:nowrap}
+}
+@media (max-width:600px){.brand .ttl{display:none}}
+
+/* ---- library on a phone: the detail rises as a half sheet; the list stays put ---- */
+.sheetscrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheetscrim.on{opacity:1;pointer-events:auto}
+.capd.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:41;margin:0;max-height:62svh;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#16171b;padding:34px 22px calc(26px + env(safe-area-inset-bottom));translate:0 105%;transition:translate .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -24px 60px rgba(0,0,0,.5);touch-action:pan-y}
+.capd.sheet.open{translate:0 0}
+.capd.sheet::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.3)}
+.capd.sheet h6{font-size:26px;display:grid;gap:12px;justify-items:start;margin-bottom:20px}
+.capd.sheet .kv{grid-template-columns:1fr;row-gap:2px}
+.capd.sheet .kv dd{margin-bottom:14px}
+.sheetx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;font-size:18px;line-height:1}
+</style>
+</head>
+<body>
+<div id="ground" aria-hidden="true"><canvas id="gl"></canvas></div>
+<header><span class="brand">Growth AI / Creative<span class="ttl">Designing for Tomorrow</span></span><span id="prompt"></span><nav id="chap" aria-label="Chapters"><a href="#stage" data-ch="01" aria-label="Chapter 01, Designing for Tomorrow"><span class="lb">Designing for Tomorrow</span><b>01</b></a><a href="#c02" data-ch="02" aria-label="Chapter 02, What We Believe"><span class="lb">What We Believe</span><b>02</b></a><a href="#c03" data-ch="03" aria-label="Chapter 03, The Evolving Designer"><span class="lb">The Evolving Designer</span><b>03</b></a><a href="#c04" data-ch="04" aria-label="Chapter 04, A Culture of Critique"><span class="lb">A Culture of Critique</span><b>04</b></a><a href="#c05" data-ch="05" aria-label="Chapter 05, Design as Infrastructure"><span class="lb">Design as Infrastructure</span><b>05</b></a><a href="#c06" data-ch="06" aria-label="Chapter 06, Creative Capacity, Reimagined"><span class="lb">Creative Capacity, Reimagined</span><b>06</b></a><a href="#c07" data-ch="07" aria-label="Chapter 07, Intentional Excellence"><span class="lb">Intentional Excellence</span><b>07</b></a><a href="#c08" data-ch="08" aria-label="Chapter 08, Putting It Into Practice"><span class="lb">Putting It Into Practice</span><b>08</b></a></nav></header>
+
+<section id="stage" data-ch="01">
+  <div id="mid"><p id="narr" aria-live="polite"></p><div id="open"></div><div id="work" hidden><div id="grid"></div><div id="tray" role="group" aria-label="Choose one"></div></div></div>
+  <div id="veil"></div>
+  <div id="story"><h1 id="big" aria-live="polite"></h1><div id="under" class="off"></div></div>
+  <div id="row" aria-hidden="true"><span id="count">00</span><span id="track"><span id="fill"></span></span><span id="rowlabel">Options</span></div>
+  <div id="mine" aria-hidden="true"></div>
+  <p id="fine"></p>
+  <button type="button" id="skip">Skip intro</button>
+</section>
+
+<main id="hub"><section class="pov" id="pov" data-ch="01"><div class="wrap"><p class="cap" data-r>Our point of view</p><p class="pov1" data-r="1">Our responsibility as design leaders is no longer just to design great experiences ourselves, but to build the infrastructure that enables an entire organization to create better experiences.</p><div class="povrest"><p data-r="2">That means democratizing the ability to build while elevating the importance of judgment, intentionality and craft.</p><p data-r="3">We should be raising the floor of what everyone can create while continuously pushing the ceiling of what’s possible.</p><p data-r="4">The future of design is as much about shaping how this organization thinks, builds and operates as it is about shaping how an experience looks, works and feels.</p></div></div></section><div class="read" data-ch="01"><div class="wrap"><article class="unit" id="p03"><div class="kick" data-r><b>03</b>The creative process</div><div><h3 class="hl" data-r><span>Compress the wait. Not the exploration.</span></h3><div class="copy"><p data-r="1">We have all experienced strategy having considerable runway while design gets compressed at the end.</p><p data-r="2">AI allows us to participate earlier, challenge assumptions and make ideas tangible before every detail has been defined.</p><p data-r="3">But the messy part of design still matters. It&#x27;s where we discover possibilities, establish direction and make informed decisions.</p><p data-r="4">It used to be that you could move too slowly. Now the danger is settling too early.</p></div><figure class="fig f03" data-r="3" role="img" aria-label="Two timelines with the same start and end. Before: a long wait, then exploration compressed at the end. Now: a short wait, then exploration across the span, passing the first plausible answer and narrowing to an intentional direction.">
+<div class="tl">
+<div class="trow"><span class="lk">Before</span><div class="track"><div class="sg wait" style="flex:70"><em>Waiting</em></div><div class="sg exp" style="flex:30"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 50 C 26 50, 24 10, 50 10 S 74 50, 100 50" style="transition-delay:0.50s"/><path pathLength="1" d="M0 50 C 26 50, 24 90, 50 90 S 74 50, 100 50" style="transition-delay:0.59s"/><path class="pick" pathLength="1" d="M0 50 C 26 50, 24 26, 50 26 S 74 50, 100 50" style="transition-delay:0.68s"/><path pathLength="1" d="M0 50 C 26 50, 24 74, 50 74 S 74 50, 100 50" style="transition-delay:0.77s"/><path pathLength="1" d="M0 50 C 26 50, 24 41, 50 41 S 74 50, 100 50" style="transition-delay:0.86s"/><path pathLength="1" d="M0 50 C 26 50, 24 59, 50 59 S 74 50, 100 50" style="transition-delay:0.95s"/></svg><em>Exploration</em></div></div></div>
+<div class="trow now"><span class="lk">Now</span><div class="track"><div class="sg wait" style="flex:14"><em>Wait</em></div><div class="sg exp" style="flex:86"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 50 C 26 50, 24 10, 50 10 S 74 50, 100 50" style="transition-delay:0.50s"/><path pathLength="1" d="M0 50 C 26 50, 24 90, 50 90 S 74 50, 100 50" style="transition-delay:0.59s"/><path class="pick" pathLength="1" d="M0 50 C 26 50, 24 26, 50 26 S 74 50, 100 50" style="transition-delay:0.68s"/><path pathLength="1" d="M0 50 C 26 50, 24 74, 50 74 S 74 50, 100 50" style="transition-delay:0.77s"/><path pathLength="1" d="M0 50 C 26 50, 24 41, 50 41 S 74 50, 100 50" style="transition-delay:0.86s"/><path pathLength="1" d="M0 50 C 26 50, 24 59, 50 59 S 74 50, 100 50" style="transition-delay:0.95s"/></svg><span class="fpa"><i></i>First plausible answer</span><em>Exploration</em></div></div></div>
+<div class="trow ax"><span></span><div class="axis"><span>Ambiguity</span><span>Intentional direction</span></div></div>
+</div>
+<p class="note">Faster to possibility. Not necessarily faster to final.</p></figure></div></article></div></div><section class="opener" id="c02" data-ch="02"><div class="wrap"><div class="rule"><span class="mark" data-r>02</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 04–05</span></div><h2 class="ct" data-r="1">What We Believe</h2></div></section><div class="read" data-ch="02"><div class="wrap"><article class="unit" id="p04"><div class="kick" data-r><b>04</b>Our philosophy</div><div><h3 class="hl" data-r><span>Make good design accessible.</span><span>Make exceptional design intentional.</span></h3><div class="copy"><p data-r="1">Give everyone the ability to build with confidence, develop designers who think independently, and invest our creative talent where it can make the greatest difference.</p></div></div></article><article class="unit" id="p05"><div class="kick" data-r><b>05</b>Our three pillars</div><div><h3 class="hl" data-r><span>What we believe. How we practice it.</span></h3><div class="cards3"><a class="pcard" href="#c05" data-r="0"><span class="tag">Enable</span><h4>Design Infrastructure</h4><p>Give people the knowledge, tools and guardrails to build better experiences with confidence.</p><span class="go">Chapter 05 &rarr;</span></a><a class="pcard" href="#c04" data-r="1"><span class="tag">Develop</span><h4>A Culture of Critique</h4><p>Develop independent judgment through curiosity, constructive challenge and shared learning.</p><span class="go">Chapter 04 &rarr;</span></a><a class="pcard" href="#c07" data-r="2"><span class="tag">Elevate</span><h4>Intentional Excellence</h4><p>Invest our creative talent where design can create meaningful differentiation, lasting value and exceptional experiences.</p><span class="go">Chapter 07 &rarr;</span></a></div><div class="copy"><p data-r="1">Together, they establish a stronger foundation for everyone and more room for designers to push what&#x27;s possible.</p></div></div></article></div></div><section class="opener" id="c03" data-ch="03"><div class="wrap"><div class="rule"><span class="mark" data-r>03</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 06–08</span></div><h2 class="ct" data-r="1">The Evolving Designer</h2></div></section><div class="read" data-ch="03"><div class="wrap"><article class="unit" id="p06"><div class="kick" data-r><b>06</b>The role is expanding</div><div><h3 class="hl" data-r><span>From receiving the vision to helping shape it.</span></h3><div class="copy"><p data-r="1">The designer&#x27;s role extends beyond translating an established direction into something visual.</p><p data-r="2">We can participate earlier, make ideas tangible, challenge assumptions and help shape the experience before the direction is fully defined.</p></div><div class="rows"><div class="rowi" data-r="0"><strong>Define earlier.</strong><span>Understand the problem and contribute to the vision.</span></div><div class="rowi" data-r="1"><strong>Judge better.</strong><span>Recognize what&#x27;s useful, differentiated and worth pursuing.</span></div><div class="rowi" data-r="2"><strong>Make with intent.</strong><span>Bring ideas to life through craft, experimentation and technology.</span></div><div class="rowi" data-r="3"><strong>Build systems.</strong><span>Make what we learn useful to others.</span></div></div></div></article><article class="unit" id="p07"><div class="kick" data-r><b>07</b>What I expect from our designers</div><div><h3 class="hl" data-r><span>Don&#x27;t just bring the work. Bring the thinking.</span></h3><div class="rows"><div class="rowi" data-r="0"><strong>Think beyond the ask.</strong><span>Understand the problem, the audience and what we&#x27;re trying to accomplish.</span></div><div class="rowi" data-r="1"><strong>Have a point of view.</strong><span>Explore possibilities and articulate why you&#x27;re moving in a particular direction.</span></div><div class="rowi" data-r="2"><strong>Stay close to the craft.</strong><span>Keep making, experimenting and developing your capabilities.</span></div><div class="rowi" data-r="3"><strong>Be willing to be wrong.</strong><span>Challenge assumptions and welcome better ideas.</span></div><div class="rowi" data-r="4"><strong>Make the team better.</strong><span>Share what you learn and contribute to our collective intelligence.</span></div></div></div></article><article class="unit" id="p08"><div class="kick" data-r><b>08</b>Move between altitudes</div><div><h3 class="hl" data-r><span>See the bigger picture. Care about the smallest details.</span></h3><div class="copy"><p data-r="1">Strong designers can move between the future vision, the experience we&#x27;re shaping today and the details that make it feel right.</p><p data-r="2">Experience brings intuition, judgment and perspective. Fresh perspectives bring curiosity, energy and new possibilities.</p><p data-r="3">We need both.</p><p data-r="4">And as design leaders, we should stay connected to the work we&#x27;re asking others to do.</p></div><figure class="fig" data-r="3"><div class="alt" data-alt><div class="frames"><svg viewBox="0 0 400 300" aria-hidden="true"><g class="zoom"><rect x="24" y="22" width="352" height="256" rx="16"/><path class="dt" d="M44 46h60M44 58h34M300 46h56"/><rect x="100" y="78" width="200" height="150" rx="10"/><path class="dt" d="M114 94h44M114 212h70M250 212h36"/><rect x="164" y="124" width="72" height="54" rx="5"/><path class="dt" d="M172 136h28M172 144h18"/><circle class="dt" cx="224" cy="166" r="4"/></g></svg></div><div class="alist"><button type="button"><span class="n">01</span><strong>Vision</strong><span class="q">Where could this go?</span><span class="d">The future vision.</span></button><button type="button"><span class="n">02</span><strong>Experience</strong><span class="q">How should it work?</span><span class="d">The experience we’re shaping today.</span></button><button type="button"><span class="n">03</span><strong>Craft</strong><span class="q">How should it feel?</span><span class="d">The details that make it feel right.</span></button></div></div></figure></div></article></div></div><section class="opener" id="c04" data-ch="04"><div class="wrap"><div class="rule"><span class="mark" data-r>04</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 09–12</span></div><h2 class="ct" data-r="1">A Culture of Critique</h2></div></section><div class="read" data-ch="04"><div class="wrap"><article class="unit" id="p09"><div class="kick" data-r><b>09</b>How we&#x27;re organized</div><div><h3 class="hl" data-r><span>One creative practice. Different areas of ownership.</span></h3><div class="copy"><p data-r="1">Our portfolio structure gives designers clear direction and accountability. Our shared design culture gives us access to perspectives beyond the work we&#x27;re individually responsible for.</p><p data-r="2">Design leads establish direction and support their portfolios. Designers own their work, decisions and development.</p><p data-r="3">We operate as one creative team.</p></div><figure class="fig" data-r="3"><div class="org">
+<div class="lead"><strong>Growth AI / Creative Lead</strong><span>Vision, direction, talent, creative excellence.</span></div><i class="stem"></i>
+<div class="pfs"><div class="pf"><strong>Design Lead</strong><span>Vibe</span></div><div class="pf"><strong>Design Lead</strong><span>AI Pulse</span></div><div class="pf"><strong>Design Lead</strong><span>Conversational Intelligence (Zenith)</span></div></div>
+<i class="stem"></i><div class="pf"><strong>Design talent</strong><span>Individual assignments not confirmed.</span></div></div></figure></div></article><article class="unit" id="p10"><div class="kick" data-r><b>10</b>How we give feedback</div><div><h3 class="hl" data-r><span>Seek truth. Not approval.</span></h3><div class="copy"><p data-r="1">Critique is an opportunity to improve our thinking, not simply correct the work in front of us.</p><p data-r="2">Challenge the idea, not the individual. Be constructive, specific and willing to have your own assumptions challenged.</p><p data-r="3">Defend the intent, not the elements on the page.</p><p data-r="4">The goal isn&#x27;t agreement. It&#x27;s a better outcome.</p></div><figure class="fig f10" data-r="3" data-fb="[[&quot;Make it bigger&quot;, &quot;What needs to be understood first, and does the hierarchy support that?&quot;], [&quot;I don\u2019t like the color&quot;, &quot;What should this color signal, and does it support that?&quot;], [&quot;Can we make it pop?&quot;, &quot;Where should attention go first, and what\u2019s competing with it?&quot;], [&quot;Add more detail&quot;, &quot;What decision does someone need to make here, and what\u2019s missing for them to make it?&quot;]]"><div class="fbhead"><span class="tag">Illustrative</span><div class="pg"><button type="button" aria-label="Previous example"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ix" aria-live="polite"></span><button type="button" aria-label="Next example"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="fb2"><div class="a"><span class="lk">Instead of</span><q></q></div><div class="b"><span class="lk">Ask</span><q></q></div></div></figure></div></article><article class="unit" id="p11"><div class="kick" data-r><b>11</b>The critique framework</div><div><h3 class="hl" data-r><span>The right conversation at the right altitude.</span></h3><div class="copy"><p data-r="1">Not every design decision requires the same level of involvement.</p></div><figure class="fig" data-r="2" data-levels="[[&quot;Self Crit&quot;, &quot;Establish the fundamentals and challenge your own work.&quot;, &quot;Individual, continuous, no meeting; future AI-assisted check&quot;, &quot;Right problem? alternatives? intuitive? system/copy/hierarchy? least confident about?&quot;], [&quot;Peer Crit&quot;, &quot;Explore alternative perspectives and strengthen your reasoning.&quot;, &quot;Mixed pods, informal work in progress&quot;, &quot;What am I missing? what assumptions or alternatives? what evidence?&quot;], [&quot;Portfolio Crit&quot;, &quot;Align the experience with the broader product or portfolio direction.&quot;, &quot;Relevant portfolio lead + designer(s); existing weekly cadence when possible&quot;, &quot;Aligned with vision/customer? consistent? right priorities? investment?&quot;], [&quot;Strategic Crit&quot;, &quot;Challenge consequential decisions, differentiation and creative investment.&quot;, &quot;Creative lead and relevant partners, as needed/existing cadence&quot;, &quot;Differentiated? worth building? where are we settling too early? where should we push?&quot;]]"><div class="seg" role="group" aria-label="Critique levels"><button type="button">Self Crit</button><button type="button">Peer Crit</button><button type="button">Portfolio Crit</button><button type="button">Strategic Crit</button></div><div class="panel" aria-live="polite"></div></figure><div class="copy"><p data-r="1">These are opportunities for feedback, not four mandatory approval gates.</p></div></div></article><article class="unit" id="p12"><div class="kick" data-r><b>12</b>Truth Seeking Pods</div><div><h3 class="hl" data-r><span>Better thinking comes from different perspectives.</span></h3><div class="copy"><p data-r="1">Small, cross-portfolio groups of designers and design leads create space to challenge ideas, share unfinished work and learn from one another.</p><p data-r="2">No formal presentations. No unnecessary preparation. No expectation that the most senior person has the answer.</p><p data-r="3">Bring the intent, what you&#x27;ve explored, where you&#x27;re leaning and what you&#x27;d like challenged.</p><p data-r="4">We&#x27;re developing collective judgment, not another layer of approval.</p></div><figure class="fig f12" data-r="3"><div class="podcol"><svg class="podsvg" viewBox="0 0 640 250" role="img" aria-label="Two illustrative mixed pods, sizes 4 and 3, each around one piece of work"><line pathLength="1" x1="170" y1="112" x2="113.5" y2="50.6" style="transition-delay:0.30s"/><line pathLength="1" x1="170" y1="112" x2="247.6" y2="67.3" style="transition-delay:0.42s"/><line pathLength="1" x1="170" y1="112" x2="226.5" y2="173.4" style="transition-delay:0.54s"/><line pathLength="1" x1="170" y1="112" x2="92.4" y2="156.7" style="transition-delay:0.66s"/><circle class="p halo" cx="170" cy="112" r="26"/><rect class="p work" x="161" y="103" width="18" height="18" rx="4"/><circle class="p lead" cx="113.5" cy="50.6" r="11" style="transition-delay:0.10s"/><circle class="p ring" cx="247.6" cy="67.3" r="11" style="transition-delay:0.22s"/><circle class="p ring" cx="226.5" cy="173.4" r="11" style="transition-delay:0.34s"/><circle class="p ring" cx="92.4" cy="156.7" r="11" style="transition-delay:0.46s"/><text x="170" y="236" text-anchor="middle">Pod of 4</text><line pathLength="1" x1="470" y1="112" x2="504.8" y2="41.2" style="transition-delay:0.30s"/><line pathLength="1" x1="470" y1="112" x2="530.1" y2="171.3" style="transition-delay:0.42s"/><line pathLength="1" x1="470" y1="112" x2="375.1" y2="123.6" style="transition-delay:0.54s"/><circle class="p halo" cx="470" cy="112" r="26"/><rect class="p work" x="461" y="103" width="18" height="18" rx="4"/><circle class="p lead" cx="504.8" cy="41.2" r="11" style="transition-delay:0.10s"/><circle class="p ring" cx="530.1" cy="171.3" r="11" style="transition-delay:0.22s"/><circle class="p ring" cx="375.1" cy="123.6" r="11" style="transition-delay:0.34s"/><text x="470" y="236" text-anchor="middle">Pod of 3</text></svg>
+<div class="plegend"><span><i></i>Design lead</span><span><i class="r"></i>Designer</span><span><i class="w"></i>The work in progress</span></div></div>
+<div class="stats"><div><b>25 minutes</b><span>per session</span></div><div><b>Twice weekly</b><span>cadence</span></div><div><b>Four weeks</b><span>pilot, proposed</span></div></div>
+<p class="note">Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.</p></figure></div></article></div></div><section class="opener" id="c05" data-ch="05"><div class="wrap"><div class="rule"><span class="mark" data-r>05</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 13–15</span></div><h2 class="ct" data-r="1">Design as Infrastructure</h2></div></section><div class="read" data-ch="05"><div class="wrap"><article class="unit" id="p13"><div class="kick" data-r><b>13</b>Critique should match the work</div><div><h3 class="hl" data-r><span>High fidelity does not mean high maturity.</span></h3><div class="copy"><p data-r="1">A functional prototype can still be an unvalidated idea.</p><p data-r="2">The stage of the work should determine the questions we&#x27;re asking, regardless of how polished the output appears.</p><p data-r="3">Challenge the problem during intent. The possibilities during exploration. The interactions during experience design. The details during craft. And the readiness of the experience before release.</p></div><figure class="fig" data-r="3" data-stages="[[&quot;Intent&quot;, &quot;Are we solving the right problem?&quot;, &quot;Clarity, value, differentiation, scope, assumptions/evidence&quot;, &quot;Premature visual feedback&quot;], [&quot;Exploration&quot;, &quot;Have we considered the right possibilities?&quot;, &quot;Meaningful alternatives, viability, assumptions, rationale&quot;, &quot;Pixel-level corrections&quot;], [&quot;Experience&quot;, &quot;Does it work for the user?&quot;, &quot;Journey, interactions, cognitive load, states/recovery, AI trust/control&quot;, &quot;Unnecessary strategic resets without new evidence&quot;], [&quot;Craft&quot;, &quot;Does it feel intentional?&quot;, &quot;Hierarchy, typography, composition, motion, copy, consistency, restraint&quot;, &quot;Subjective preference as fact&quot;], [&quot;Release&quot;, &quot;Is it ready for its intended audience?&quot;, &quot;Accessibility validation, functionality, brand/system, completeness, risk&quot;, &quot;Nonessential refinements&quot;]]"><div class="seg" role="group" aria-label="Stage of the work"><button type="button">Intent</button><button type="button">Exploration</button><button type="button">Experience</button><button type="button">Craft</button><button type="button">Release</button></div><div class="panel" aria-live="polite"></div></figure></div></article><article class="unit" id="p14"><div class="kick" data-r><b>14</b>Make what we know reusable</div><div><h3 class="hl" data-r><span>What we learn today should improve what someone builds tomorrow.</span></h3><div class="copy"><p data-r="1">We shouldn&#x27;t have to solve the same foundational design problems or give the same feedback repeatedly.</p><p data-r="2">By capturing proven principles, patterns, examples and methodologies, we can make our collective design intelligence accessible to both people and AI.</p><p data-r="3">The goal is a stronger starting point for everyone, without restricting what exceptional design can become.</p></div><figure class="fig" data-r="3"><div class="loop"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.3)"/><g class="orb"><circle cx="200" cy="50" r="7" fill="#f24d12"/></g></svg>
+<b style="left:50%;top:12.5%">Build</b><b style="left:87.5%;top:50%">Critique</b><b style="left:50%;top:87.5%">Codify</b><b style="left:12.5%;top:50%">Enable</b><em>Collective design intelligence</em></div></figure></div></article><article class="unit wide" id="p15"><div class="kick" data-r><b>15</b>The Design Intelligence Library</div><div><h3 class="hl" data-r><span>Make our collective intelligence accessible.</span></h3><div class="copy"><p data-r="1">Imagine being able to draw on the team&#x27;s established methodologies, design principles, experience patterns and specialist knowledge whenever you need them.</p><p data-r="2">Not a collection of generic prompts. Intelligence informed by how we work, what we&#x27;ve learned and what we believe good looks like.</p><p data-r="3">Think. Create. Communicate. Evaluate. Scale.</p></div><figure class="fig" data-r="3" data-library><div class="libbar"><div class="seg" role="group" aria-label="Filter by priority"><button type="button" data-f="all" aria-pressed="true">All 30</button><button type="button" data-f="pilot-proposed" aria-pressed="false">Pilots</button><button type="button" data-f="next-priority" aria-pressed="false">Next</button><button type="button" data-f="future-opportunity" aria-pressed="false">Future</button></div><div class="libcount"><span><i class="dot pilot" style="display:inline-block;margin-right:7px"></i>2 proposed pilots</span><span><i class="dot next" style="display:inline-block;margin-right:7px"></i>4 next priorities</span><span><i class="dot " style="display:inline-block;margin-right:7px"></i>24 future opportunities</span><span class="tag">Subject to change</span></div></div><div class="lib"><div class="fams"><div class="fam"><h5>Think<small>06</small></h5><ul><li><button type="button" class="capb" data-id="problem-framing" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Problem Framing</button></li><li><button type="button" class="capb" data-id="why-build" data-p="pilot-proposed" aria-pressed="false"><i class="dot pilot"></i>Why Build</button></li><li><button type="button" class="capb" data-id="scope-challenge" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Scope Challenge</button></li><li><button type="button" class="capb" data-id="do-go-map" data-p="next-priority" aria-pressed="false"><i class="dot next"></i>Do-Go Mapping</button></li><li><button type="button" class="capb" data-id="experience-map" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Experience Map</button></li><li><button type="button" class="capb" data-id="research-synthesis" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Research Synthesis</button></li></ul></div><div class="fam"><h5>Create<small>06</small></h5><ul><li><button type="button" class="capb" data-id="concept-explore" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Concept Explore</button></li><li><button type="button" class="capb" data-id="ui-build" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>UI Build</button></li><li><button type="button" class="capb" data-id="visual-direction" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Visual Direction</button></li><li><button type="button" class="capb" data-id="interaction-design" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Interaction Design</button></li><li><button type="button" class="capb" data-id="prototype" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Prototype</button></li><li><button type="button" class="capb" data-id="vibe-experience" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Vibe Experience</button></li></ul></div><div class="fam"><h5>Communicate<small>06</small></h5><ul><li><button type="button" class="capb" data-id="ux-copy" data-p="next-priority" aria-pressed="false"><i class="dot next"></i>UX Copy</button></li><li><button type="button" class="capb" data-id="story-arc" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Story Arc</button></li><li><button type="button" class="capb" data-id="executive-comms" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Executive Comms</button></li><li><button type="button" class="capb" data-id="deck-design" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Deck Design</button></li><li><button type="button" class="capb" data-id="vibe-voice" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Vibe Voice</button></li><li><button type="button" class="capb" data-id="experience-comms" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Experience Comms</button></li></ul></div><div class="fam"><h5>Evaluate<small>07</small></h5><ul><li><button type="button" class="capb" data-id="design-crit" data-p="pilot-proposed" aria-pressed="false"><i class="dot pilot"></i>Design Crit</button></li><li><button type="button" class="capb" data-id="ux-crit" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>UX Crit</button></li><li><button type="button" class="capb" data-id="craft-crit" data-p="next-priority" aria-pressed="false"><i class="dot next"></i>Craft Crit</button></li><li><button type="button" class="capb" data-id="accessibility-check" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Accessibility Check</button></li><li><button type="button" class="capb" data-id="agent-experience-crit" data-p="next-priority" aria-pressed="false"><i class="dot next"></i>Agent Experience Crit</button></li><li><button type="button" class="capb" data-id="experience-test" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Experience Test</button></li><li><button type="button" class="capb" data-id="release-check" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Release Check</button></li></ul></div><div class="fam"><h5>Scale<small>05</small></h5><ul><li><button type="button" class="capb" data-id="system-check" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>System Check</button></li><li><button type="button" class="capb" data-id="brand-check" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Brand Check</button></li><li><button type="button" class="capb" data-id="vibe-kit" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Vibe Kit</button></li><li><button type="button" class="capb" data-id="handoff" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Handoff</button></li><li><button type="button" class="capb" data-id="capture-learning" data-p="future-opportunity" aria-pressed="false"><i class="dot "></i>Capture Learning</button></li></ul></div></div><div class="capd" aria-live="polite"></div></div><p class="note">Proposed roadmap; not 30 standalone products. Audiences and timings are planning suggestions, not approved access.</p></figure></div></article></div></div><section class="opener" id="c06" data-ch="06"><div class="wrap"><div class="rule"><span class="mark" data-r>06</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 16–19</span></div><h2 class="ct" data-r="1">Creative Capacity, Reimagined</h2></div></section><div class="read" data-ch="06"><div class="wrap"><article class="unit wide" id="p16"><div class="kick" data-r><b>16</b>Rethinking how we build intelligence</div><div><h3 class="hl" data-r><span>More capabilities shouldn&#x27;t mean more complexity.</span></h3><div class="copy"><p data-r="1">As our AI capabilities grow, we have a choice in how we make them accessible.</p><p data-r="2">We can create individual tools for every task. We can combine everything into one large set of instructions. Or we can build specialist intelligence that comes together based on what someone is trying to accomplish.</p><p data-r="3">Our direction is to explore the third approach: simple to access, sophisticated underneath.</p></div><figure class="fig" data-r="3" data-model="abc"><div class="seg" role="group" aria-label="Three ways to make capabilities accessible"><button type="button" data-m="A">A / Fragmented</button><button type="button" data-m="B">B / Monolithic</button><button type="button" data-m="C">C / Composable</button></div>
+<div class="model" data-mode="A" role="img" aria-label="The same thirty capabilities arranged three ways"><svg aria-hidden="true"></svg><i class="mono-box"></i></div><p class="mcap" aria-live="polite"></p><p class="note">Three alternatives, shown with the same thirty capabilities. Model C is a direction we want to test, not something deployed.</p></figure></div></article><article class="unit wide" id="p17"><div class="kick" data-r><b>17</b>Show the magic</div><div><h3 class="hl" data-r><span>Tell us what you&#x27;re trying to accomplish.</span></h3><div class="copy"><p data-r="1">The intelligence adapts to the intent.</p><p data-r="2">Specialist knowledge comes together behind the experience, making it easier for designers and non-designers to access the right expertise at the right moment.</p></div><figure class="fig" data-r="3" data-model="scn"><div class="seg" role="group" aria-label="Example requests"><button type="button">Explore an idea</button><button type="button">Refine an experience</button><button type="button">Prepare for release</button></div>
+<div class="model" data-mode="C" role="img" aria-label="Only the relevant capabilities activate for a request"><svg aria-hidden="true"></svg><i class="mono-box"></i></div><div class="scn" style="margin-top:20px" aria-live="polite"></div><p class="note">Concept illustration. These scenarios are fixtures, not live AI or actual evaluations.</p></figure>
+<div class="copy"><p data-r="1">What if we could eventually access our collective design intelligence through one assistant, or a handful of focused experiences that draw from the same foundation?</p></div></div></article><article class="unit" id="p18"><div class="kick" data-r><b>18</b>Creative capacity</div><div><h3 class="hl" data-r><span>What if we thought differently about creative capacity?</span></h3><div class="copy"><p data-r="1">Today, we think about resourcing primarily in terms of people, their expertise and their availability.</p><p data-r="2">Imagine being able to deploy additional intelligence alongside a designer, helping them research, explore, prototype, communicate and evaluate their work.</p><p data-r="3">The designer remains responsible for the direction, judgment and quality of the experience.</p><p data-r="4">What changes is the capacity available to them.</p></div><figure class="fig" data-r="3"><div class="cap2"><figure><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="95" fill="none" stroke="rgba(255,255,255,.25)"/><circle cx="150" cy="150" r="16" fill="#f2f2f2"/><text x="150" y="196" text-anchor="middle" font-size="13" fill="rgba(242,242,242,.7)">Designer</text></svg><figcaption>Traditional resourcing</figcaption></figure>
+<figure><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="95" fill="none" stroke="rgba(255,255,255,.25)"/><circle cx="150" cy="150" r="135" fill="none" stroke="rgba(255,255,255,.25)"/><g class="orbit"><circle cx="184.4" cy="61.5" r="6" fill="#f24d12"/></g><g class="orbit r"><circle cx="284.8" cy="157.6" r="6" fill="#f24d12"/></g><g class="orbit"><circle cx="174.2" cy="241.9" r="6" fill="#f24d12"/></g><g class="orbit r"><circle cx="36.5" cy="223.0" r="6" fill="#f24d12"/></g><g class="orbit"><circle cx="76.4" cy="89.9" r="6" fill="#f24d12"/></g><circle cx="150" cy="150" r="16" fill="#f2f2f2"/><text x="150" y="196" text-anchor="middle" font-size="13" fill="rgba(242,242,242,.7)">Designer</text></svg><figcaption>Human + agent</figcaption><div class="chipsline"><span class=tag>Research</span><span class=tag>Explore</span><span class=tag>Prototype</span><span class=tag>Communicate</span><span class=tag>Evaluate</span></div></figure></div><p class="note" style="text-align:center;margin-inline:auto">Extend capacity. Preserve human accountability.</p></figure></div></article><article class="unit" id="p19"><div class="kick" data-r><b>19</b>Start with what matters</div><div><h3 class="hl" data-r><span>Two starting points. A broader ambition.</span></h3><div class="cards2"><div class="pcard" data-r="0"><div class="chipsline" style="margin:0"><span class="tag hot"><i class="dot pilot"></i>Proposed pilot</span><span class="tag">Subject to change</span></div><h4>Why Build</h4><p>Challenge before executing. Establish the problem, user value, differentiation and assumptions before committing resources to an idea.</p><details class="more"><summary>Details</summary><dl class="kv"><dt>Solves</dt><dd>Challenge value, analogs, differentiation, necessity and scope</dd><dt>When</dt><dd>Before funding or building a product, feature or experience</dd><dt>Audience</dt><dd>Designers; PM; strategy; engineering</dd></dl></details></div><div class="pcard" data-r="1"><div class="chipsline" style="margin:0"><span class="tag hot"><i class="dot pilot"></i>Proposed pilot</span><span class="tag">Subject to change</span></div><h4>Design Crit</h4><p>Evaluate before escalating. Help designers and builders pressure-test their work using criteria appropriate to its maturity.</p><details class="more"><summary>Details</summary><dl class="kv"><dt>Solves</dt><dd>Stage-aware evaluation, material concerns and next steps</dd><dt>When</dt><dd>Throughout design, before human critique</dd><dt>Audience</dt><dd>Designers; later friendly builders</dd></dl></details></div></div><div class="copy"><p data-r="1">These are our proposed starting points because they address challenges we encounter today and create a foundation for the intelligence we want to develop tomorrow.</p></div></div></article></div></div><section class="opener vid" id="c07" data-ch="07"><video class="bgv" muted loop playsinline preload="none" poster="media/chair-poster.jpg" aria-hidden="true" tabindex="-1"></video><div class="wrap"><div class="rule"><span class="mark" data-r>07</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 20–22</span></div><h2 class="ct" data-r="1">Intentional Excellence</h2></div></section><div class="read" data-ch="07"><div class="wrap"><article class="unit" id="p20"><div class="kick" data-r><b>20</b>Establish a stronger starting point</div><div><h3 class="hl" data-r><span>Good design should be accessible to everyone.</span></h3><div class="copy"><p data-r="1">We want more people across Growth AI to be capable of building functional prototypes and useful internal tools with confidence.</p><p data-r="2">Clear interactions. Purposeful copy. Appropriate components. Strong design fundamentals.</p><p data-r="3">As that capability matures, we can extend it into more client-facing experiences with the right expertise, validation and oversight.</p><p data-r="4">Enabling everyone to build doesn&#x27;t diminish the value of specialist design.</p></div></div></article><article class="unit" id="p21"><div class="kick" data-r><b>21</b>Where we push further</div><div><h3 class="hl" data-r><span>Where can exceptional design make the greatest difference?</span></h3><div class="rows"><div class="rowi" data-r="0"><strong>Commercial opportunity</strong><span>Experiences that support client opportunities and growth for the firm.</span></div><div class="rowi" data-r="1"><strong>Strategic importance</strong><span>P1 initiatives and differentiated capabilities that shape our future.</span></div><div class="rowi" data-r="2"><strong>Brand visibility</strong><span>High-profile moments where the experience influences how people perceive our capabilities.</span></div><div class="rowi" data-r="3"><strong>Sustained value</strong><span>The products, tools and experiences we rely on repeatedly.</span></div></div><div class="copy"><p data-r="1">Good design is the foundation. Exceptional design is an intentional investment.</p></div></div></article><article class="unit" id="p22"><div class="kick" data-r><b>22</b>The philosophy in practice</div><div><h3 class="hl" data-r><span>We&#x27;re already exploring what this can look like.</span></h3><div class="rows"><div class="worki" data-r="0"><strong>Vibe</strong><span>Making AI accessible through real experiences, experimentation and the confidence that comes from building something yourself.</span><button type="button" class="btn" data-live="work/mars/index.html" data-title="Vibe Mars colony, proof of concept">Open the Mars colony prototype</button></div><div class="worki" data-r="1"><strong>Conversational Intelligence</strong><span>Exploring how intelligent experiences behave, communicate and feel, beyond the traditional interface.</span><button type="button" class="btn" data-live="work/zenith.html" data-title="Zenith, live prototype">Open the live prototype</button></div><div class="worki" data-r="2"><strong>Vibe OS</strong><span>Designing for the people operating the experience as well as the people attending it.</span><button type="button" class="btn" data-live="work/vibeos-insights/index.html" data-title="Vibe OS Insights, demo feed">Open Vibe OS Insights</button></div><div class="worki" data-r="3"><strong>Do-Go Mapping</strong><span>Making experience thinking tangible before committing to code.</span><span class="tag">Example needed</span></div></div><div class="copy"><p data-r="1">These are examples of the direction we&#x27;re moving in and the foundation we can continue to build on.</p></div></div></article></div></div><section class="opener" id="c08" data-ch="08"><div class="wrap"><div class="rule"><span class="mark" data-r>08</span><span class="line" data-r></span><span class="pages" data-r="2">Pages 23–25</span></div><h2 class="ct" data-r="1">Putting It Into Practice</h2></div></section><div class="read" data-ch="08"><div class="wrap"><article class="unit" id="p23"><div class="kick" data-r><b>23</b>Experiment, validate, enable</div><div><h3 class="hl" data-r><span>Prove it before we scale it.</span></h3><div class="copy"><p data-r="1">We should approach our own design intelligence with the same discipline we bring to product experimentation.</p></div><div class="cards3"><div class="pcard" data-r="0" style="min-height:0"><span class="tag">Weeks 1–2</span><h4>Prove.</h4><p>Start with a real problem, develop the capability and establish how we&#x27;ll evaluate it.</p></div><div class="pcard" data-r="1" style="min-height:0"><span class="tag">Weeks 3–4</span><h4>Validate.</h4><p>Test within creative, compare against human judgment and apply it to live work.</p></div><div class="pcard" data-r="2" style="min-height:0"><span class="tag">Weeks 5–6</span><h4>Enable.</h4><p>Introduce it to selected cross-functional partners before considering broader adoption.</p></div></div><p class="note">Proposed two-week rhythm; adapt to complexity, risk and capacity.</p><div class="copy"><p data-r="1">Advance when we have evidence that it works, not simply because a development cycle has ended.</p></div></div></article><article class="unit" id="p24"><div class="kick" data-r><b>24</b>Keep the intelligence alive</div><div><h3 class="hl" data-r><span>Build it. Learn from it. Make it better.</span></h3><div class="copy"><p data-r="1">Our design intelligence should evolve as our understanding, standards and capabilities evolve.</p><p data-r="2">Every production capability needs accountable ownership, meaningful evaluation criteria and an appropriate review cadence.</p><p data-r="3">Capture feedback continuously. Revalidate after material changes. Improve, consolidate or retire capabilities as needed.</p><p data-r="4">Success is not the number of Skills we&#x27;ve built. It&#x27;s the difference they make to the work.</p></div><figure class="fig" data-r="3"><p class="cap" style="margin:0">Review cadence</p><div class="chipsline"><span class=tag>Weekly first 30 days</span><span class=tag>Monthly through day 90</span><span class=tag>Quarterly once stable</span><span class=tag>Continuous feedback and event-triggered validation</span><span class=tag>Six-month library review</span></div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline"><span class='tag hot'>Quality of decisions</span><span class='tag hot'>Independent building</span><span class='tag hot'>Reduced avoidable rework</span><span class='tag hot'>Creative capacity</span></div></figure></div></article></div></div><section class="closing" id="p25" data-ch="08"><div class="wrap"><h2><span data-r="0">More people capable of making.</span><span data-r="3">More designers capable of shaping.</span><span data-r="6">More room to create something exceptional.</span></h2><p class="brand" data-r="9">Growth AI / Creative</p></div></section></main>
+<div id="live" role="dialog" aria-modal="true" aria-label="Live prototype"><div class="bar"><span class="t"></span><button type="button" class="pill">Close</button></div><iframe title="Live prototype"></iframe></div>
+<script>window.CAPS = [{"id": "problem-framing", "family": "Think", "name": "Problem Framing", "priority": "future-opportunity", "solves": "Define the problem, user, outcome and assumptions", "when": "Intake, before solution commitment", "audience": "Designers; PM; strategy", "implementationStatus": "not-confirmed-live"}, {"id": "why-build", "family": "Think", "name": "Why Build", "priority": "pilot-proposed", "solves": "Challenge value, analogs, differentiation, necessity and scope", "when": "Before funding or building a product, feature or experience", "audience": "Designers; PM; strategy; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "scope-challenge", "family": "Think", "name": "Scope Challenge", "priority": "future-opportunity", "solves": "Separate essential features from platform complexity", "when": "Scoping or when the build grows beyond the hypothesis", "audience": "Designers; PM; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "do-go-map", "family": "Think", "name": "Do-Go Mapping", "priority": "next-priority", "solves": "Map actions, destinations, decisions and states", "when": "Before functional prototyping or code", "audience": "Designers; PM; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "experience-map", "family": "Think", "name": "Experience Map", "priority": "future-opportunity", "solves": "Identify journey, pain points and opportunities", "when": "Discovery and experience planning", "audience": "Designers; PM; strategy", "implementationStatus": "not-confirmed-live"}, {"id": "research-synthesis", "family": "Think", "name": "Research Synthesis", "priority": "future-opportunity", "solves": "Extract supported themes, evidence and assumptions from approved research", "when": "After research or to frame next questions", "audience": "Designers; strategy; PM", "implementationStatus": "not-confirmed-live"}, {"id": "concept-explore", "family": "Create", "name": "Concept Explore", "priority": "future-opportunity", "solves": "Explore meaningfully different solutions, not cosmetic variants", "when": "Early exploration", "audience": "Designers; PM", "implementationStatus": "not-confirmed-live"}, {"id": "ui-build", "family": "Create", "name": "UI Build", "priority": "future-opportunity", "solves": "Build coherent interfaces with approved patterns/components", "when": "After intent is established", "audience": "Designers; builders; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "visual-direction", "family": "Create", "name": "Visual Direction", "priority": "future-opportunity", "solves": "Explore typography, composition, imagery and aesthetic direction", "when": "Concept and design direction", "audience": "Designers", "implementationStatus": "not-confirmed-live"}, {"id": "interaction-design", "family": "Create", "name": "Interaction Design", "priority": "future-opportunity", "solves": "Develop interactions, transitions and feedback states", "when": "Experience design and refinement", "audience": "Designers; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "prototype", "family": "Create", "name": "Prototype", "priority": "future-opportunity", "solves": "Make a validated flow tangible and functional", "when": "After mapping the experience", "audience": "Designers; PM; builders", "implementationStatus": "not-confirmed-live"}, {"id": "vibe-experience", "family": "Create", "name": "Vibe Experience", "priority": "future-opportunity", "solves": "Design around Vibe learning goals, format and audience", "when": "Session/activation experience planning", "audience": "Designers; Vibe team", "implementationStatus": "not-confirmed-live"}, {"id": "ux-copy", "family": "Communicate", "name": "UX Copy", "priority": "next-priority", "solves": "Clear, purposeful interface language with applicable voice", "when": "Interaction design, editing or pre-release", "audience": "Designers; PM; builders", "implementationStatus": "not-confirmed-live"}, {"id": "story-arc", "family": "Communicate", "name": "Story Arc", "priority": "future-opportunity", "solves": "Structure narrative around audience, tension, opportunity and resolution", "when": "Before communications or deck production", "audience": "Designers; communications; strategy", "implementationStatus": "not-confirmed-live"}, {"id": "executive-comms", "family": "Communicate", "name": "Executive Comms", "priority": "future-opportunity", "solves": "Translate complexity into concise decision-oriented communication", "when": "Leadership or partner communication", "audience": "Designers; leads; PM; strategy", "implementationStatus": "not-confirmed-live"}, {"id": "deck-design", "family": "Communicate", "name": "Deck Design", "priority": "future-opportunity", "solves": "Intentional hierarchy, composition and content density", "when": "Once narrative and audience are established", "audience": "Designers; communications", "implementationStatus": "not-confirmed-live"}, {"id": "vibe-voice", "family": "Communicate", "name": "Vibe Voice", "priority": "future-opportunity", "solves": "Apply established Vibe positioning, language and tone", "when": "Vibe communications", "audience": "Designers; Vibe team", "implementationStatus": "not-confirmed-live"}, {"id": "experience-comms", "family": "Communicate", "name": "Experience Comms", "priority": "future-opportunity", "solves": "Attendee communications, onboarding and instructions", "when": "Experience planning and rollout", "audience": "Designers; Vibe team; builders", "implementationStatus": "not-confirmed-live"}, {"id": "design-crit", "family": "Evaluate", "name": "Design Crit", "priority": "pilot-proposed", "solves": "Stage-aware evaluation, material concerns and next steps", "when": "Throughout design, before human critique", "audience": "Designers; later friendly builders", "implementationStatus": "not-confirmed-live"}, {"id": "ux-crit", "family": "Evaluate", "name": "UX Crit", "priority": "future-opportunity", "solves": "Identify usability, navigation and interaction issues", "when": "Experience design, prototype review", "audience": "Designers; PM; builders", "implementationStatus": "not-confirmed-live"}, {"id": "craft-crit", "family": "Evaluate", "name": "Craft Crit", "priority": "next-priority", "solves": "Evaluate hierarchy, typography, spacing, composition and restraint", "when": "Visual refinement", "audience": "Designers", "implementationStatus": "not-confirmed-live"}, {"id": "accessibility-check", "family": "Evaluate", "name": "Accessibility Check", "priority": "future-opportunity", "solves": "Identify accessibility concerns requiring validation", "when": "Throughout design, especially pre-release", "audience": "Designers; engineering; builders", "implementationStatus": "not-confirmed-live"}, {"id": "agent-experience-crit", "family": "Evaluate", "name": "Agent Experience Crit", "priority": "next-priority", "solves": "Evaluate AI trust, transparency, uncertainty, control and recovery", "when": "Intelligent/agentic experience design", "audience": "Designers; PM; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "experience-test", "family": "Evaluate", "name": "Experience Test", "priority": "future-opportunity", "solves": "Walk scenarios and identify workflow breakdowns", "when": "Prototype and implementation validation", "audience": "Designers; QA; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "release-check", "family": "Evaluate", "name": "Release Check", "priority": "future-opportunity", "solves": "Identify missing states, readiness and unresolved risk", "when": "Before intended audience release; not certification", "audience": "Designers; PM; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "system-check", "family": "Scale", "name": "System Check", "priority": "future-opportunity", "solves": "Check use of approved components, tokens and patterns", "when": "Build/review and pre-release", "audience": "Designers; builders; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "brand-check", "family": "Scale", "name": "Brand Check", "priority": "future-opportunity", "solves": "Assess against applicable approved brand guidance", "when": "Design refinement and pre-release", "audience": "Designers; communications; builders", "implementationStatus": "not-confirmed-live"}, {"id": "vibe-kit", "family": "Scale", "name": "Vibe Kit", "priority": "future-opportunity", "solves": "Generate collateral from approved Vibe templates/assets", "when": "Recurring session/activation materials", "audience": "Designers; Vibe team", "implementationStatus": "not-confirmed-live"}, {"id": "handoff", "family": "Scale", "name": "Handoff", "priority": "future-opportunity", "solves": "Capture decisions, states, specifications and implementation context", "when": "When transitioning to implementation", "audience": "Designers; engineering", "implementationStatus": "not-confirmed-live"}, {"id": "capture-learning", "family": "Scale", "name": "Capture Learning", "priority": "future-opportunity", "solves": "Identify recurring feedback worth codifying and validating", "when": "After critiques, experiments and releases", "audience": "Designers; leads", "implementationStatus": "not-confirmed-live"}];</script>
+<script>
+(() => {
+"use strict";
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOTION = !REDUCED;
+const SEO_STYLE = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;user-select:none";
+const NS = "http://www.w3.org/2000/svg";
+
+// ---------------------------------------------------------------------------
+// Occultation: shader and engine as supplied, with the supplied parameter values.
+// ---------------------------------------------------------------------------
+const CONFIG = {
+  bgColor: "#0b0503", colorA: "#2a0f06", colorB: "#f24d12", colorC: "#3a86a8", colorD: "#ffe2bb",
+  scale: 1, speed: 0.33, flow: 0.16, warpScale: 0.8, roughness: 0.44, lacunarity: 2.05,
+  discX: 0.52, discY: 0.26, discR: 0.62, edgeWobble: 0.055, rimWidth: 0.032, rimGain: 1.45, rimBase: 0.16, core: 0.22,
+  mediumFall: 2.2, mediumGain: 0.85, haze: 0.3, contrast: 1.1, midpoint: 0.5, glow: 0.16, grain: 0, grainAnim: 0,
+  dither: 1.1, vignette: 0.26, cursor: 1, pointerRadius: 0.9, pointerLight: 1, pointerLift: 0.14, parallax: 0.0017, maxDpr: 1,
+};
+const hexToVec3 = (hex) => { const v = parseInt(hex.slice(1), 16); return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255]; };
+try { (() => {
+const canvas = document.getElementById('gl')
+const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' })
+if (!gl) throw new Error('no webgl2')
+
+const VERT = `#version 300 es
+void main() {
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`
+
+/* ====== THE SHADER — ⭐ the only part that changes between gradients ======
+   OCCULTATION — a dark body in front of a light, and the rim that gets
+      round it.
+   
+      The whole image is one signed distance to a circle, used three times: for the
+      body (inside, where nothing survives), for the rim (a gaussian in |distance|,
+      so it is exactly zero-width at the limb) and for the medium outside (an
+      exponential in the same distance, which is what makes the halo hug the edge
+      instead of floating around it).
+   
+      The rim is not uniform. Its brightness carries the dot product between the
+      direction out from the centre and the direction toward the light, so only the
+      part of the limb facing the source burns — that single term is the difference
+      between an eclipse and a ring.
+   
+      The limb is wobbled by a noise sampled on the DIRECTION vector rather than on
+      the plane, which makes the perturbation purely angular: the body stays a body
+      and its edge still reads as an edge, where a plane-sampled noise would dent
+      the circle into a blob.
+   
+      The pointer is the light source, behind. Moving it slides the crescent around
+      the limb, and the two-pole follower means the burn keeps travelling for a
+      beat after the hand has stopped.
+   ====================================================================== */
+const FRAG = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+
+uniform vec2  iResolution;
+uniform float iTime;
+uniform vec2  iMouse;
+
+uniform vec3  uBg, uColorA, uColorB, uColorC, uColorD;
+uniform float uScale, uSpeed, uFlow, uWarpScale, uRoughness, uLacunarity;
+uniform float uDiscX, uDiscY, uDiscR, uEdgeWobble;
+uniform float uRimWidth, uRimGain, uRimBase, uCore, uMediumFall, uMediumGain, uHaze;
+uniform float uContrast, uMidpoint, uGlow, uGrain, uDither, uVignette;
+uniform float uPointerRadius, uPointerLight, uPointerLift, uParallax;
+
+#define OCTAVES 4
+
+vec2 hash2(vec2 p) {
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+}
+
+float snoise(vec2 p) {
+  const float K1 = 0.366025404, K2 = 0.211324865;
+  vec2 i = floor(p + (p.x + p.y) * K1);
+  vec2 a = p - i + (i.x + i.y) * K2;
+  float m = step(a.y, a.x);
+  vec2 o = vec2(m, 1.0 - m);
+  vec2 b = a - o + K2;
+  vec2 c = a - 1.0 + 2.0 * K2;
+  vec3 h = max(0.5 - vec3(dot(a, a), dot(b, b), dot(c, c)), 0.0);
+  vec3 n = h * h * h * h * vec3(dot(a, hash2(i)), dot(b, hash2(i + o)), dot(c, hash2(i + 1.0)));
+  return dot(n, vec3(70.0));
+}
+
+float fbm(vec2 p) {
+  float v = 0.0, amp = 0.5;
+  for (int i = 0; i < OCTAVES; i++) {
+    v += amp * snoise(p);
+    p *= uLacunarity;
+    amp *= uRoughness;
+  }
+  return v;
+}
+
+vec3 ramp4(float t) {
+  vec3 c = mix(uColorA, uColorB, smoothstep(0.00, 0.36, t));
+  c = mix(c, uColorC, smoothstep(0.32, 0.70, t));
+  c = mix(c, uColorD, smoothstep(0.66, 1.00, t));
+  return c;
+}
+
+float triDither(vec2 fc) {
+  float a = fract(sin(dot(fc, vec2(12.9898, 78.233))) * 43758.5453);
+  float b = fract(sin(dot(fc + 17.0, vec2(12.9898, 78.233))) * 43758.5453);
+  return (a + b - 1.0) / 255.0;
+}
+
+vec2 rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+
+
+// ---- house grain. ONE look across the collection: an integer hash (no sin() streaks),
+// triangular so it reads as film rather than static, weighted into the midtones so it
+// never crusts a black or a white. Static by default; uGrainAnim re-seeds it 24×/s.
+uniform float uGrainAnim;
+float houseGrain(vec2 fc) {
+  uvec2 q = uvec2(fc) * uvec2(1597334677u, 3812015801u)
+          + uint(floor(iTime * 24.0 * uGrainAnim)) * 2654435769u;
+  uint n = q.x ^ q.y; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 2246822519u; n ^= n >> 13u;
+  float a = float(n & 0xffffu) / 65535.0;
+  n *= 3266489917u; n ^= n >> 16u;
+  float b = float(n & 0xffffu) / 65535.0;
+  return a + b - 1.0;
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * iResolution) / iResolution.y;
+  float t = iTime * uSpeed;
+
+  vec2 c = vec2(uDiscX, uDiscY) + iMouse * uParallax;
+  vec2 v = (uv - c) * uScale;
+  float len = length(v) + 1e-4;
+  vec2 n = v / len;                                  // guarded — never normalize(0)
+
+  /* the wobble is a sum of harmonics of the ANGLE — purely angular, and smooth
+     all the way round. Sampling a noise on the direction vector instead walks
+     across noise cells and the limb comes out polygonal. */
+  float ang = atan(n.y, n.x);
+  float wob = (sin(ang * 3.0 + t * 0.55) * 0.55
+             + sin(ang * 5.0 - t * 0.37) * 0.30
+             + sin(ang * 8.0 + t * 0.23) * 0.15) * uEdgeWobble;
+  float sd = len - (uDiscR + wob);
+
+  // the light sits behind the body, and the cursor carries it
+  vec2 lv = iMouse * uPointerLight - c;
+  vec2 ld = lv / (length(lv) + 1e-4);
+  float facing = dot(n, ld);
+
+  float rim = exp(-abs(sd) / max(1e-3, uRimWidth)) * (uRimBase + (1.0 - uRimBase) * max(0.0, facing));
+  float medium = exp(-max(0.0, sd) * uMediumFall);
+  float mist = fbm(uv * uWarpScale * 2.0 + vec2(-t * 0.06, t * 0.05)) * 0.5 + 0.5;
+  medium *= 1.0 - uHaze + uHaze * mist;
+
+  float d2 = dot(uv - iMouse, uv - iMouse);
+  float near = exp(-d2 / max(1e-4, uPointerRadius * uPointerRadius));
+
+  vec3 col = uColorA;
+  col = mix(col, uColorC, clamp(medium * uMediumGain * uContrast, 0.0, 1.0));
+  col += uColorB * rim * uRimGain;
+  col += uColorD * pow(rim, 3.0) * uCore;
+  col += uColorD * uGlow * medium * medium * (0.3 + 0.7 * max(0.0, facing));
+  col += uColorC * near * uPointerLift * medium;
+
+  col *= 0.70 + 0.60 * uMidpoint;
+  float inside = 1.0 - smoothstep(-max(0.004, uRimWidth * 1.4), 0.0, sd);
+  col = mix(col, uBg, inside * 0.96);
+
+  col *= 1.0 - uVignette * dot(uv, uv);
+  { float hgL = clamp(dot(col, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
+    col += houseGrain(gl_FragCoord.xy) * uGrain * mix(1.0, 4.0 * hgL * (1.0 - hgL), 0.6); }
+  col += triDither(gl_FragCoord.xy) * uDither;
+
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`
+
+function compile(type, src) {
+  const sh = gl.createShader(type)
+  gl.shaderSource(sh, src)
+  gl.compileShader(sh)
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh))
+  return sh
+}
+
+const program = gl.createProgram()
+gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT))
+gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG))
+gl.linkProgram(program)
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program))
+gl.useProgram(program)
+gl.bindVertexArray(gl.createVertexArray())
+
+const LOC = {}
+const loc = n => (n in LOC ? LOC[n] : (LOC[n] = gl.getUniformLocation(program, n)))
+const u1f = (n, v) => gl.uniform1f(loc(n), v)
+const u2f = (n, x, y) => gl.uniform2f(loc(n), x, y)
+const u3c = (n, hex) => { const c = hexToVec3(hex); gl.uniform3f(loc(n), c[0], c[1], c[2]) }
+
+/* ====== CONFIG → UNIFORMS ====== */
+function applyConfig() {
+  gl.useProgram(program)
+  u3c('uBg', CONFIG.bgColor)
+  u3c('uColorA', CONFIG.colorA)
+  u3c('uColorB', CONFIG.colorB)
+  u3c('uColorC', CONFIG.colorC)
+  u3c('uColorD', CONFIG.colorD)
+  u1f('uScale', CONFIG.scale)
+  u1f('uSpeed', CONFIG.speed)
+  u1f('uFlow', CONFIG.flow)
+  u1f('uWarpScale', CONFIG.warpScale)
+  u1f('uRoughness', CONFIG.roughness)
+  u1f('uLacunarity', CONFIG.lacunarity)
+  u1f('uDiscX', CONFIG.discX)
+  u1f('uDiscY', CONFIG.discY)
+  u1f('uDiscR', CONFIG.discR)
+  u1f('uEdgeWobble', CONFIG.edgeWobble)
+  u1f('uRimWidth', CONFIG.rimWidth)
+  u1f('uRimGain', CONFIG.rimGain)
+  u1f('uRimBase', CONFIG.rimBase)
+  u1f('uCore', CONFIG.core)
+  u1f('uMediumFall', CONFIG.mediumFall)
+  u1f('uMediumGain', CONFIG.mediumGain)
+  u1f('uHaze', CONFIG.haze)
+  u1f('uContrast', CONFIG.contrast)
+  u1f('uMidpoint', CONFIG.midpoint)
+  u1f('uGlow', CONFIG.glow)
+  u1f('uGrain', CONFIG.grain)
+  u1f('uGrainAnim', CONFIG.grainAnim)
+  u1f('uDither', CONFIG.dither)
+  u1f('uVignette', CONFIG.vignette)
+  u1f('uPointerRadius', CONFIG.pointerRadius)
+  u1f('uPointerLight', CONFIG.pointerLight)
+  u1f('uPointerLift', CONFIG.pointerLift)
+  u1f('uParallax', CONFIG.parallax)
+  resize()
+}
+
+/* ====== RESIZE ====== */
+let dpr = 1
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, CONFIG.maxDpr)
+  const w = Math.max(1, Math.round(innerWidth * dpr))
+  const h = Math.max(1, Math.round(innerHeight * dpr))
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  gl.viewport(0, 0, w, h)
+  gl.useProgram(program)
+  u2f('iResolution', w, h)
+}
+/* Coalesced to one resize per frame. A window drag or a phone rotation fires resize far
+   faster than the display refreshes, and every raw call reallocates the drawing buffer and
+   re-uploads iResolution — that burst is the hitch you feel while dragging an edge. */
+let resizeQueued = false
+addEventListener('resize', () => {
+  if (resizeQueued) return
+  resizeQueued = true
+  requestAnimationFrame(() => { resizeQueued = false; resize() })
+}, { passive: true })
+
+/* ====== POINTER (a handful of scalars — the only per-frame CPU maths allowed) ====== */
+const mouse = { x: 0, y: 0, ax: 0, ay: 0, tx: 0, ty: 0 }
+/* One handler for both events, and it does exactly one job: write the target. Everything
+   that moves is integrated in the render loop, so a flick that fires forty events inside a
+   single frame costs the same as one that fires one — and a touch now aims on contact
+   instead of staying dead until the first drag. */
+const aim = e => {
+  const a = innerWidth / innerHeight
+  mouse.tx = (e.clientX / innerWidth - 0.5) * a
+  mouse.ty = (0.5 - e.clientY / innerHeight)
+}
+addEventListener('pointermove', aim, { passive: true })
+addEventListener('pointerdown', aim, { passive: true })
+
+/* ====== RENDER LOOP ====== */
+/* The loop does exactly four things: step the pointer followers by elapsed time, upload two uniforms,
+   draw one triangle, tick the fps readout. Everything else is the shader's job. */
+
+let visible = true
+new IntersectionObserver(es => { visible = es[0].isIntersecting }, { threshold: 0 }).observe(canvas)
+
+const t0 = performance.now()
+let prevT = t0, clock = 0, fpsT = t0, fpsN = 0
+function frame(now) {
+  requestAnimationFrame(frame)
+
+  /* PACING — one clamped clock drives everything below it.
+     `ms` is the real frame interval pinned to [4.17, 50] and `s` is that interval measured
+     in 60 Hz frames, so every ease and every spring in this loop advances by elapsed TIME
+     rather than by frame count — the same follow-lag on a 60, 120 or 144 Hz panel instead
+     of a chase that doubles in speed when the monitor does. The upper clamp on `s` is what
+     stops a dropped frame or a GC pause from flinging the chain across the screen in one
+     step, and it sits low enough that no damping term can ever overshoot into a wobble.
+     The shader clock is accumulated from the SAME clamped interval instead of read off the
+     wall clock — rAF stops in a background tab but wall time does not, and handing the
+     shader that gap is exactly what makes a field lurch on the way back. Clamped, an
+     alt-tab costs a pause and never a jump. */
+  const raw = now - prevT
+  prevT = now
+  if (!visible || document.hidden) return
+  const ms = raw > 50 ? 50 : raw < 4.167 ? 4.167 : raw
+  const s = ms > 36.7 ? 2.2 : ms * 0.06
+  clock += ms * 0.001
+
+  /* Two poles, not one. A single lerp can only decelerate INTO its target: a direction
+     change hinges on a corner and the tail of every move reads as dead weight. A quick lead
+     node feeding a slower body swings through the turn and coasts for a beat after the hand
+     stops — the field chases the cursor instead of hanging off it. Both rates scale with
+     `s`, so the lag is the same at 60 Hz and at 144. */
+  const kLead = 0.105 * s, kBody = 0.043 * s
+  mouse.ax += (mouse.tx - mouse.ax) * kLead
+  mouse.ay += (mouse.ty - mouse.ay) * kLead
+  mouse.x  += (mouse.ax - mouse.x)  * kBody
+  mouse.y  += (mouse.ay - mouse.y)  * kBody
+
+  u1f('iTime', clock)
+  /* cursor 0: the hand is ignored and the pointer eases back to where it rested — the
+     gradient goes fully ambient. Nothing else changes, so it can be flipped live. */
+  if (mouse.rest === undefined) mouse.rest = { x: mouse.tx, y: mouse.ty }
+  if (!CONFIG.cursor) { mouse.tx = mouse.rest.x; mouse.ty = mouse.rest.y }
+  u2f('iMouse', mouse.x, mouse.y)
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+
+  fpsN++
+  if (now - fpsT > 500) {
+    fpsT = now; fpsN = 0
+  }
+}
+
+applyConfig()
+gl.drawArrays(gl.TRIANGLES, 0, 3)        // one draw before the reveal, so we never fade onto a blank canvas
+if (MOTION) requestAnimationFrame(frame)
+})(); } catch (e) { const c = document.getElementById("gl"); if (c) c.remove(); }
+
+// ---------------------------------------------------------------------------
+// Calder Venn: springs (as shipped)
+// ---------------------------------------------------------------------------
+const easings = {
+  linear: (x) => x,
+  easeInCubic: (x) => x * x * x,
+  easeOutCubic: (x) => 1 - Math.pow(1 - x, 3),
+  easeInOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  easeInOutSine: (x) => -(Math.cos(Math.PI * x) - 1) / 2,
+};
+const DEFAULT = { tension: 170, friction: 26 };
+const activeSprings = new Set();
+let springRaf = 0;
+const springLoop = () => {
+  const now = performance.now();
+  for (const spring of [...activeSprings]) {
+    try { spring._advance(now); } catch (error) { console.error("[spring] threw:", error); activeSprings.delete(spring); }
+  }
+  springRaf = activeSprings.size ? requestAnimationFrame(springLoop) : 0;
+};
+const wake = () => { if (!springRaf) springRaf = requestAnimationFrame(springLoop); };
+class Spring {
+  constructor(value = 0, config = DEFAULT) {
+    this.value = value;
+    this.velocity = 0;
+    this.config = config;
+    this.listeners = new Set();
+    this.anim = null;
+  }
+  get() { return this.value; }
+  onChange(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
+  _emit() { for (const fn of this.listeners) fn(this.value); }
+  set(value) {
+    this.anim = null;
+    activeSprings.delete(this);
+    this.velocity = 0;
+    if (value === this.value) return;
+    this.value = value;
+    this._emit();
+  }
+  stop() { this.anim = null; activeSprings.delete(this); this.velocity = 0; }
+  /** start(to, { config, delay, onRest, immediate }) — a new start replaces the running one. */
+  start(to, { config = this.config, delay = 0, onRest, immediate = false } = {}) {
+    if (REDUCED || immediate) {
+      if (delay > 0 && !REDUCED) {
+        this.anim = { to, config: { duration: 0 }, startAt: performance.now() + delay, onRest, began: false };
+        activeSprings.add(this);
+        wake();
+        return;
+      }
+      this.set(to);
+      if (onRest) onRest();
+      return;
+    }
+    this.anim = { to, config, startAt: performance.now() + delay, onRest, began: false };
+    activeSprings.add(this);
+    wake();
+  }
+  _advance(now) {
+    const a = this.anim;
+    if (!a) { activeSprings.delete(this); return; }
+    if (now < a.startAt) return;
+    if (!a.began) {
+      a.began = true;
+      a.from = this.value;
+      a.last = a.startAt;
+      if (a.from === a.to && this.velocity === 0) { this._finish(a); return; }
+    }
+    const c = a.config;
+    if (c.duration !== undefined) {
+      const t = c.duration > 0 ? Math.min(1, (now - a.startAt) / c.duration) : 1;
+      this.value = t >= 1 ? a.to : a.from + (a.to - a.from) * (c.easing || easings.linear)(t);
+    } else {
+      const tension = c.tension ?? 170;
+      const friction = c.friction ?? 26;
+      const mass = c.mass ?? 1;
+      const precision = c.precision ?? (a.from === a.to ? 0.005 : Math.min(1, Math.abs(a.to - a.from) * 0.001));
+      const steps = Math.ceil(Math.min(64, now - a.last));
+      a.last = now;
+      let pos = this.value;
+      let vel = this.velocity;
+      const dir = Math.sign(a.to - pos);
+      for (let i = 0; i < steps; i++) {
+        const springForce = -tension * 0.000001 * (pos - a.to);
+        const dampingForce = -friction * 0.001 * vel;
+        vel += (springForce + dampingForce) / mass;
+        pos += vel;
+        if (c.clamp && dir !== 0 && Math.sign(a.to - pos) !== dir) { pos = a.to; vel = 0; break; }
+      }
+      this.velocity = vel;
+      this.value = pos;
+      if (Math.abs(vel) < precision / 10 && Math.abs(a.to - pos) < precision) { this.value = a.to; this.velocity = 0; }
+    }
+    this._emit();
+    if (this.value === a.to && this.anim === a && (c.duration !== undefined || this.velocity === 0)) this._finish(a);
+  }
+  _finish(a) {
+    this.anim = null;
+    this.velocity = 0;
+    activeSprings.delete(this);
+    if (a.onRest) a.onRest();
+  }
+}
+
+
+// ---------------------------------------------------------------------------
+// The kit: thin-line parts every option is composed from. Shapes only, no numbers,
+// so nothing reads as a real metric.
+// ---------------------------------------------------------------------------
+const T = { ink: "rgba(255,255,255,.92)", mute: "rgba(255,255,255,.3)", soft: "rgba(255,255,255,.1)", line: "rgba(255,255,255,.18)", acc: "#f24d12", acc2: "#ffe2bb" };
+const rng = (s) => () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const S = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+class Kit {
+  constructor(svg, R, base, idx) { this.g = svg; this.R = R; this.base = base; this.i = 0; this.idx = idx; }
+  add(e, c) { e.setAttribute("class", c || "p"); e.style.animationDelay = this.base + this.i++ * 34 + "ms"; this.g.appendChild(e); return e; }
+  ln(x1, y1, x2, y2, st, w, c) { return this.add(S("line", { x1, y1, x2, y2, stroke: st, "stroke-width": w || 1, "stroke-linecap": "round" }), c); }
+  cell(x, y, w, h) { return this.add(S("rect", { x: x + .5, y: y + .5, width: w, height: h, rx: 7, fill: "rgba(255,255,255,.03)", stroke: T.line })); }
+  head(s) {
+    const t = S("text", { x: 18, y: 28, "font-size": 11.5, "font-weight": 500, fill: T.ink }); t.textContent = s; this.add(t);
+    const n = S("text", { x: 302, y: 28, "font-size": 8, "text-anchor": "end", "letter-spacing": ".07em" }); n.setAttribute("class", "p mono");
+    (this.tags || []).forEach((tg, j) => { const ts = S("tspan", { fill: tg[1] ? "#fff" : T.mute, "data-k": j }); ts.textContent = (j ? " \u00B7 " : "") + tg[0].toUpperCase(); n.appendChild(ts); });
+    n.style.animationDelay = this.base + this.i++ * 34 + "ms"; this.g.appendChild(n);
+    this.ln(18, 40.5, 302, 40.5, T.soft);
+  }
+  kpi(x, y, w, h) { this.cell(x, y, w, h); this.ln(x + 10, y + 13, x + 10 + w * .36, y + 13, T.mute, 2); this.ln(x + 10, y + h - 13, x + 10 + w * (.3 + this.R() * .32), y + h - 13, T.ink, 5); }
+  bars(x, y, w, h, n) { this.ln(x, y + h + .5, x + w, y + h + .5, T.line); const hi = (this.R() * n) | 0; for (let i = 0; i < n; i++) { const v = .22 + this.R() * .78, bx = x + (i + .5) * w / n; this.add(S("rect", { x: bx - 2.5, y: y + h * (1 - v), width: 5, height: h * v, rx: 1.5, fill: i === hi ? T.acc : T.mute }), "gr"); } }
+  spark(x, y, w, h) {
+    const n = 10; let d = "", lx = 0, ly = 0;
+    for (let i = 0; i < n; i++) { const v = Math.max(.06, Math.min(.94, .14 + .66 * i / (n - 1) + (this.R() - .5) * .3)); lx = x + w * i / (n - 1); ly = y + h * (1 - v); d += (i ? "L" : "M") + lx.toFixed(1) + " " + ly.toFixed(1); }
+    this.ln(x, y + h + .5, x + w, y + h + .5, T.line);
+    this.add(S("path", { d, fill: "none", stroke: T.acc, "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1 }), "dr");
+    this.add(S("circle", { cx: lx, cy: ly, r: 3, fill: T.acc2 }));
+  }
+  donut(cx, cy, r) {
+    const f = .38 + this.R() * .42, an = f * Math.PI * 2;
+    this.add(S("circle", { cx, cy, r, fill: "none", stroke: T.soft, "stroke-width": 3 }));
+    this.add(S("path", { d: `M${cx} ${cy - r}A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${(cx + r * Math.sin(an)).toFixed(1)} ${(cy - r * Math.cos(an)).toFixed(1)}`, fill: "none", stroke: T.acc, "stroke-width": 3, "stroke-linecap": "round", pathLength: 1 }), "dr");
+  }
+  rows(x, y, w, n, gap) { for (let i = 0; i < n; i++) { this.add(S("circle", { cx: x + 2.5, cy: y + i * gap, r: 2, fill: i === 0 ? T.acc : T.mute })); this.ln(x + 12, y + i * gap, x + 12 + (w - 12) * (.4 + this.R() * .6), y + i * gap, T.line, 2.5); } }
+  prog(x, y, w, n, gap) { for (let i = 0; i < n; i++) { this.ln(x, y + i * gap, x + w, y + i * gap, T.soft, 3); this.ln(x, y + i * gap, x + w * (.22 + this.R() * .7), y + i * gap, i % 2 ? T.acc2 : T.acc, 3); } }
+  kan(x, y, w, h) {
+    const cw = (w - 16) / 3;
+    for (let c = 0; c < 3; c++) {
+      const cx = x + c * (cw + 8); this.cell(cx, y, cw, h); this.ln(cx + 10, y + 12, cx + 10 + cw * .34, y + 12, T.mute, 2);
+      const n = 1 + ((this.R() * 3) | 0);
+      for (let k = 0; k < n; k++) { this.add(S("rect", { x: cx + 7, y: y + 24 + k * 28, width: cw - 14, height: 22, rx: 5, fill: T.soft })); this.ln(cx + 14, y + 35 + k * 28, cx + 14 + (cw - 28) * (.45 + this.R() * .5), y + 35 + k * 28, k === 0 && c === 1 ? T.acc : T.mute, 2.5); }
+    }
+  }
+  time(x, y, w, n) { this.ln(x, y, x + w, y, T.line); const d = (this.R() * (n - 1)) | 0; for (let i = 0; i < n; i++) { const cx = x + w * i / (n - 1); this.add(S("circle", { cx, cy: y, r: 3.5, fill: i <= d ? T.acc : "#1a100c", stroke: i <= d ? T.acc : T.mute })); this.ln(cx - 11, y + 16, cx + 11, y + 16, T.line, 2.5); } }
+  heat(x, y, c, r, s) { for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) { const e = S("rect", { x: x + i * (s + 3.5), y: y + j * (s + 3.5), width: s, height: s, rx: 2, fill: T.acc, opacity: (.08 + this.R() * .82).toFixed(2) }); e.setAttribute("class", "p"); e.style.animationDelay = this.base + (this.i + i + j) * 20 + "ms"; this.g.appendChild(e); } this.i += 6; }
+  big(x, y, w) { this.ln(x + 4, y + 8, x + w, y + 8, T.ink, 9); this.add(S("path", { d: `M${x + w + 16} ${y + 13}l6 -9l6 9z`, fill: T.acc })); this.ln(x + 1, y + 28, x + w * 1.25, y + 28, T.mute, 2); }
+}
+const LAYOUTS = [
+  { name: "headline", aud: "leader", f: (k, s) => { k.head(s); k.big(18, 60, 84); k.spark(18, 112, 284, 66); } },
+  { name: "board", aud: "team", f: (k, s) => { k.head(s); k.kan(18, 52, 284, 130); } },
+  { name: "progress", aud: "customer", f: (k, s) => { k.head(s); k.big(18, 58, 62); k.prog(18, 122, 284, 3, 24); } },
+  { name: "scorecard", aud: "leader", f: (k, s) => { k.head(s); k.kpi(18, 52, 88, 50); k.kpi(116, 52, 88, 50); k.kpi(214, 52, 88, 50); k.donut(48, 150, 22); k.rows(96, 128, 206, 4, 15); } },
+  { name: "table", aud: "team", f: (k, s) => { k.head(s); k.rows(18, 58, 170, 9, 15); k.bars(212, 62, 90, 116, 6); } },
+  { name: "timeline", aud: "customer", f: (k, s) => { k.head(s); k.time(30, 72, 260, 5); k.rows(18, 124, 284, 4, 17); } },
+  { name: "trend", aud: "leader", f: (k, s) => { k.head(s); k.spark(18, 56, 184, 122); k.kpi(220, 54, 82, 58); k.kpi(220, 122, 82, 58); } },
+  { name: "operations", aud: "team", f: (k, s) => { k.head(s); for (let i = 0; i < 4; i++) k.kpi(18 + i * 72, 52, 66, 42); k.bars(18, 110, 150, 68, 9); k.rows(186, 114, 116, 5, 15); } },
+  { name: "status", aud: "customer", f: (k, s) => { k.head(s); k.donut(160, 108, 42); k.ln(120, 172, 200, 172, T.mute, 2.5); } },
+  { name: "signal", aud: "leader", f: (k, s) => { k.head(s); k.donut(74, 116, 44); k.rows(156, 84, 146, 3, 26); k.ln(156, 164, 232, 164, T.acc, 3); } },
+  { name: "heatmap", aud: "team", f: (k, s) => { k.head(s); k.heat(18, 54, 10, 7, 14); k.rows(210, 60, 92, 8, 16); } },
+  { name: "steps", aud: "customer", f: (k, s) => { k.head(s); for (let i = 0; i < 3; i++) { const x = 18 + i * 97; k.cell(x, 52, 90, 128); k.add(S("circle", { cx: x + 18, cy: 74, r: 6, fill: i === 0 ? T.acc : "none", stroke: i === 0 ? T.acc : T.mute })); k.ln(x + 12, 100, x + 70, 100, T.ink, 4); k.ln(x + 12, 116, x + 58, 116, T.mute, 2); k.ln(x + 12, 128, x + 66, 128, T.mute, 2); } } },
+];
+
+// ---------------------------------------------------------------------------
+// The intro
+// ---------------------------------------------------------------------------
+const el = (id) => document.getElementById(id);
+const stage = el("stage"), story = el("story");
+const big = el("big"), under = el("under"), veil = el("veil"), mid = el("mid"), narr = el("narr"), openBox = el("open"), work = el("work"), grid = el("grid"), tray = el("tray"), row = el("row"), countEl = el("count"), fill = el("fill"), rowLabel = el("rowlabel"), promptEl = el("prompt"), fine = el("fine"), mine = el("mine"), skip = el("skip");
+const TOPICS = ["a product launch", "customer feedback", "team workload", "a new idea"];
+/* Page 02, verbatim, cut into the phrases the picture answers one at a time. */
+const S1 = ["As the ability to make becomes more accessible,"];
+const S2 = ["The opportunity is not simply", "to make more things,", "faster."];
+const S3 = ["It’s to make better decisions", "about what we create,", "why it matters", "and how it should feel."];
+const S4 = ["The role of design isn’t diminished.", "It evolves."];
+const NEED = ["need", [["explore", "They need to explore the data"], ["answer", "They need an answer"]], "Does this need to be a dashboard at all?"];
+const WHAT = ["what", [["read", "Something to read at a glance"], ["tool", "Something to work in"]], "How will they use it?"];
+const HOW = ["how", [["push", "Before they have to ask"], ["pull", "When they ask"]], "How should it reach them?"];
+const WHY = ["aud", [["leader", "A leader has to make a call"], ["team", "A team has to get work done"], ["customer", "A customer has to trust us"]], "Who has to act on it?"];
+const FEEL = ["feel", [["calm", "Calm"], ["bold", "Bold"]]];
+const ATTR = { headline: ["read", "calm"], signal: ["read", "bold"], scorecard: ["tool", "calm"], trend: ["tool", "bold"], table: ["read", "calm"], heatmap: ["read", "bold"], board: ["tool", "calm"], operations: ["tool", "bold"], status: ["read", "calm"], progress: ["read", "bold"], timeline: ["tool", "calm"], steps: ["tool", "bold"] };
+LAYOUTS.forEach((L) => { L.what = ATTR[L.name][0]; L.feel = ATTR[L.name][1]; L.need = "explore"; });
+let run = 0, topic = "", seed = 0, cards = [], peak = 12, sel = {};
+const wait = (ms) => { const r = run; return new Promise((res, rej) => setTimeout(() => (r === run ? res() : rej("stale")), REDUCED ? Math.min(ms, 60) : ms)); };
+const quiet = (p) => p.catch((e) => { if (e !== "stale") throw e; });
+const shown = (n) => { if (REDUCED) { n.classList.add("shown"); return; } n.addEventListener("animationend", (e) => { if (e.target === n && n.classList.contains("in")) { n.classList.remove("in"); n.classList.add("shown"); n.style.animationDelay = ""; } }); };
+
+/* Fluid layout. Whenever the composition changes, everything already on screen glides from where it was to where it now belongs
+   (first, last, invert, play) on one soft spring, so the page reorganizes instead of snapping. New things only fade in. */
+const flights = new Map();
+const tracked = () => [...narr.children, ...cards, openBox, tray].filter((e) => e.isConnected && e.offsetParent !== null);
+const fluid = (change) => {
+  const first = new Map(tracked().map((e) => [e, e.getBoundingClientRect()]));
+  change();
+  const now = tracked().filter((e) => first.has(e));
+  now.forEach((e) => { const f = flights.get(e); if (f) { f.stop(); flights.delete(e); } e.style.transform = ""; });
+  const last = new Map(now.map((e) => [e, e.getBoundingClientRect()]));
+  now.forEach((e) => {
+    const f = first.get(e), l = last.get(e); if (!l.width || !f.width) return;
+    const isCard = e.classList.contains("card");
+    const dx = f.left - l.left, dy = f.top - l.top, sx = isCard ? f.width / l.width : 1;
+    if (Math.abs(dx) < .5 && Math.abs(dy) < .5 && Math.abs(sx - 1) < .003) return;
+    e.style.transformOrigin = "0 0";
+    const s = new Spring(0, { tension: 120, friction: 22 });
+    const paint = (v) => { e.style.transform = v === 1 ? "" : `translate3d(${(dx * (1 - v)).toFixed(2)}px,${(dy * (1 - v)).toFixed(2)}px,0)` + (isCard ? ` scale(${(sx + (1 - sx) * v).toFixed(4)})` : ""); };
+    s.onChange(paint); paint(0); s.start(1, { onRest: () => flights.delete(e) }); flights.set(e, s);
+  });
+};
+
+/* The narrator: centered, and it re-centers as it grows. A phrase is added when its moment comes; what was read dims. */
+let phrases = [];
+const addPhrase = (t) => { const sp = document.createElement("span"); sp.className = "ph in"; sp.textContent = t; narr.appendChild(sp); phrases.push(sp); };
+/* The whole sentence is laid out from the start, so the line never shifts sideways; each phrase resolves in place when its moment comes
+   (Relay's focus reveal: out of a blur, with a soft mask sweeping in reading order). */
+const narrSet = async (parts) => {
+  phrases.forEach((sp) => sp.classList.add("gone")); await wait(280);
+  fluid(() => { narr.textContent = ""; phrases = []; parts.forEach((t) => addPhrase(t)); phrases.forEach((sp, k) => { if (k) sp.classList.remove("in"); }); narr._i = 1; fit(); });
+  narr.setAttribute("aria-label", parts.join(" ")); narr._parts = parts;
+};
+const narrNext = () => { phrases.forEach((sp, k) => { if (k < narr._i) sp.classList.add("seen"); }); const sp = phrases[narr._i++]; if (sp) sp.classList.add("in"); };
+
+/* Big lines rise out of a mask, a line at a time (Calder Venn's hero rule). */
+const setLines = (host, text, { delay = 0, stagger = 150 } = {}) => {
+  host.textContent = "";
+  const sr = document.createElement("span"); sr.setAttribute("style", SEO_STYLE); sr.textContent = text; host.appendChild(sr);
+  const holder = document.createElement("span"); holder.setAttribute("aria-hidden", "true");
+  holder.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;column-gap:.24em"; host.appendChild(holder);
+  const inners = text.split(" ").map((word) => {
+    const wrap = document.createElement("span"); wrap.className = "line-word";
+    const inner = document.createElement("span"); inner.style.cssText = "display:inline-block;opacity:0;transform:translate3d(0,110%,0)"; inner.textContent = word;
+    wrap.appendChild(inner); holder.appendChild(wrap); return inner;
+  });
+  const tops = [], out = [];
+  inners.forEach((inner) => {
+    const top = inner.parentElement.offsetTop;
+    let i = tops.findIndex((v) => Math.abs(v - top) < 3);
+    if (i < 0) { tops.push(top); i = tops.length - 1; out.push({ spring: new Spring(0, { tension: 90, friction: 22 }), els: [] }); }
+    out[i].els.push(inner);
+  });
+  out.forEach((line, i) => {
+    line.spring.onChange((v) => line.els.forEach((n) => { n.style.opacity = String(Math.min(1, v * 1.25)); n.style.transform = `translate3d(0,${(1 - v) * 110}%,0)`; }));
+    line.spring.start(1, { delay: delay + i * stagger });
+  });
+  return out;
+};
+let lines = [];
+const say = (text, { dim = false, delay = 0 } = {}) => { lines = setLines(big, text, { delay }); veil.className = dim ? "on" : "soft"; };
+const clear = () => { lines.forEach((line) => line.spring.start(0, { config: { duration: 380, easing: easings.easeInCubic } })); under.className = "off"; veil.className = ""; return wait(400); };
+
+/* The index rule: counts what exists right now. */
+const p = new Spring(0, { tension: 70, friction: 26, clamp: true });
+p.onChange((v) => { fill.style.transform = `scaleX(${Math.min(1, v / peak)})`; countEl.textContent = String(Math.round(v)).padStart(2, "0"); });
+const rowT = new Spring(1);
+rowT.onChange((v) => { row.style.opacity = String(1 - v); row.style.transform = `translate3d(0, ${v * 1.5}rem, 0)`; });
+const rowShow = (label) => { if (label) rowLabel.textContent = label; rowT.start(0, { config: { duration: 450, easing: easings.easeOutCubic } }); };
+const rowHide = () => rowT.start(1, { config: { duration: 450, easing: easings.easeInCubic } });
+
+/* The options */
+const makeCard = (i, variant = 0, lite = false, delay = 0) => {
+  const b = document.createElement("div"); b.className = "card in" + (LAYOUTS[i].feel === "bold" ? " bold" : "") + (lite ? " lite" : ""); b.dataset.i = String(i); b.style.animationDelay = delay + "ms";
+  const svg = S("svg", { viewBox: "0 0 320 200", "aria-hidden": "true", class: "still" });
+  const k = new Kit(svg, rng(seed + i * 7919 + variant * 104729), 0, i);
+  k.tags = [[LAYOUTS[i].what, !!sel.what], [LAYOUTS[i].aud, !!sel.aud], [LAYOUTS[i].feel, !!sel.feel]];
+  LAYOUTS[i].f(k, topic); b.appendChild(svg); shown(b); return b;
+};
+const lightTags = () => cards.forEach((c) => c.querySelectorAll("tspan[data-k]").forEach((t) => { if (sel[["what", "aud", "feel"][+t.dataset.k]]) t.setAttribute("fill", "#fff"); }));
+const fit = () => {
+  const n = cards.length; if (!n) return;
+  const W = mid.clientWidth, H = mid.clientHeight - narr.offsetHeight - parseFloat(getComputedStyle(mid).rowGap || 28) - 46;
+  const gap = n > 12 ? 8 : Math.max(8, Math.min(16, W * 0.012));
+  const cap = n === 1 ? 540 : n <= 2 ? 380 : n <= 6 ? 290 : n <= 12 ? 226 : 180;
+  let best = 0, cols = 1;
+  for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), cw = Math.min((W - gap * (c - 1)) / c, ((H - gap * (r - 1)) / r) * 1.6); if (cw > best + .5) { best = cw; cols = c; } }
+  grid.style.setProperty("--gap", gap + "px");
+  grid.style.gridTemplateColumns = `repeat(${cols}, ${Math.max(40, Math.min(best, cap)).toFixed(1)}px)`;
+};
+addEventListener("resize", () => { if (cards.length) fluid(fit); });
+const floodTo = (n) => fluid(() => { let j = 0; while (cards.length < n) { const k = cards.length, c = makeCard(k % 12, 1 + Math.floor(k / 12), true, 120 + j++ * 24); grid.appendChild(c); cards.push(c); } fit(); });
+const keepOnly = async (stay) => {
+  const go = cards.filter((c) => !stay.includes(c));
+  go.forEach((c) => { c.classList.remove("in", "shown", "dimmed", "match"); c.classList.add("gone"); });
+  stay.forEach((c) => c.classList.remove("dimmed", "match"));
+  await wait(280);
+  fluid(() => { go.forEach((c) => c.remove()); cards = stay; lightTags(); fit(); });
+  p.start(stay.length);
+};
+const label = (s) => {
+  s = s.trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "")
+    .replace(/^(please\s+)?(can you\s+|could you\s+)?(build|make|create|design|give|show)\s+(me\s+|us\s+)?/i, "").replace(/^(a|an|the)\s+/i, "")
+    .replace(/^(dashboard|app|tool|tracker|report)\b\s*/i, "").replace(/^(for|about|on|of|to track|that tracks|to)\s+/i, "").replace(/^(a|an|the)\s+/i, "");
+  if (!s) s = "Dashboard";
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  return s.length > 20 ? s.slice(0, 19) + "…" : s;
+};
+/* A decision. The tray floats over the options; pointing at an answer shows which options it keeps before you commit. */
+const decide = ([key, options, ask]) => new Promise((res) => {
+  tray.textContent = ""; tray.className = "";
+  if (ask) { const q = document.createElement("span"); q.className = "ask"; q.textContent = ask; tray.appendChild(q); }
+  const rowEl = document.createElement("div"); rowEl.className = "optrow"; tray.appendChild(rowEl); tray.dataset.below = cards.length < 3 ? "1" : "0";
+  const preview = (val) => cards.forEach((c) => { const L = LAYOUTS[+c.dataset.i]; const m = val == null || !L || L[key] === val; c.classList.toggle("dimmed", !m); c.classList.toggle("match", val != null && m); });
+  let done = false;
+  const btns = options.map((o) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o[1];
+    b.addEventListener("pointerenter", () => { if (!done) preview(o[0]); }); b.addEventListener("focus", () => { if (!done) preview(o[0]); });
+    b.addEventListener("pointerleave", () => { if (!done) preview(null); }); b.addEventListener("blur", () => { if (!done) preview(null); });
+    b.addEventListener("click", async () => {
+      if (done) return; done = true; preview(o[0]);
+      btns.forEach((x) => x.classList.add(x === b ? "picked" : "passed"));
+      sel[key] = o[0];
+      setTimeout(() => { tray.className = "gone"; }, REDUCED ? 0 : 420);
+      setTimeout(() => { tray.textContent = ""; tray.className = ""; res(o[0]); }, REDUCED ? 0 : 640);
+    });
+    rowEl.appendChild(b); return b;
+  });
+  tray.className = "in";
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) btns[0].focus({ preventScroll: true }), preview(null);
+});
+/* The other ending: not a dashboard. One answer, in the same thin-line kit, that changes with who it is for and how it reaches them. */
+const AUDWORD = { leader: "leader", team: "team", customer: "customer" };
+const drawAnswer = (b) => {
+  const svg = b.firstChild; svg.textContent = ""; const add = (n, a, txt) => { const e = S(n, a); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  add("text", { x: 18, y: 28, "font-size": 11.5, "font-weight": 500, fill: "#f2f2f2" }, topic);
+  const tg = add("text", { x: 302, y: 28, "font-size": 8, "text-anchor": "end", "letter-spacing": ".07em" });
+  [["answer", true], [sel.aud ? AUDWORD[sel.aud] : "who", !!sel.aud], [sel.how ? (sel.how === "push" ? "told" : "asked") : "how", !!sel.how]].forEach((t, j) => { const ts = S("tspan", { fill: t[1] ? "#fff" : "rgba(242,242,242,.4)" }); ts.textContent = (j ? "  \u00b7  " : "") + t[0].toUpperCase(); tg.appendChild(ts); });
+  if (sel.how === "push") { add("circle", { cx: 22, cy: 58, r: 4, fill: "#f24d12" }); add("circle", { cx: 22, cy: 58, r: 8, fill: "none", stroke: "rgba(242,77,18,.45)", "stroke-width": 1 }); add("rect", { x: 38, y: 55.5, width: 46, height: 5, rx: 2.5, fill: "rgba(242,242,242,.5)" }); }
+  const y0 = sel.how === "push" ? 78 : 66;
+  add("rect", { x: 18, y: y0, width: 232, height: 13, rx: 6.5, fill: "rgba(242,242,242,.94)" });
+  add("rect", { x: 18, y: y0 + 21, width: 164, height: 13, rx: 6.5, fill: "rgba(242,242,242,.94)" });
+  add("path", { d: `M18 ${y0 + 70} c22 -4 30 -18 52 -14 s26 12 44 2 s20 -18 34 -20`, fill: "none", stroke: "#f24d12", "stroke-width": 1.6, "stroke-linecap": "round" });
+  add("circle", { cx: 148, cy: y0 + 38, r: 3, fill: "#f24d12" });
+  add("rect", { x: 172, y: y0 + 46, width: 112, height: 4.5, rx: 2.25, fill: "rgba(242,242,242,.38)" });
+  add("rect", { x: 172, y: y0 + 57, width: 84, height: 4.5, rx: 2.25, fill: "rgba(242,242,242,.26)" });
+  if (sel.how === "pull") { add("rect", { x: 18, y: 166, width: 284, height: 22, rx: 11, fill: "rgba(255,255,255,.06)", stroke: "rgba(255,255,255,.28)", "stroke-width": 1 }); add("rect", { x: 30, y: 174.5, width: 92, height: 5, rx: 2.5, fill: "rgba(242,242,242,.4)" }); add("circle", { cx: 290, cy: 177, r: 7, fill: "#f2f2f2" }); }
+};
+const answerCard = () => { const b = document.createElement("div"); b.className = "card in answer"; b.appendChild(S("svg", { viewBox: "0 0 320 200", "aria-hidden": "true", class: "still" })); drawAnswer(b); shown(b); return b; };
+const matchSel = (c) => { const L = LAYOUTS[+c.dataset.i]; return (!sel.what || L.what === sel.what) && (!sel.aud || L.aud === sel.aud) && (!sel.feel || L.feel === sel.feel); };
+
+/* The sequence */
+let started = false, ended = false;
+const unlock = () => { document.documentElement.classList.remove("locked"); skip.hidden = true; };
+const finish = (keptIdx) => {
+  ended = true; grid.textContent = ""; cards = []; narr.textContent = ""; phrases = []; tray.textContent = ""; openBox.textContent = ""; work.hidden = true; rowT.set(1);
+  promptEl.textContent = ""; fine.textContent = ""; mid.classList.remove("lift");
+  mine.textContent = ""; if (keptIdx != null) { const c = keptIdx === "answer" ? answerCard() : makeCard(keptIdx); c.classList.remove("in"); mine.appendChild(c); mine.classList.add("on"); }
+  const sub = document.createElement("p"); sub.className = "sub"; sub.textContent = "A perspective on the evolving role of design, the people behind it and what we can create together.";
+  const cue = document.createElement("a"); cue.className = "cue"; cue.href = "#pov"; cue.innerHTML = 'Scroll <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  cue.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("pov").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
+  const again = document.createElement("button"); again.type = "button"; again.className = "pill"; again.textContent = "Start over";
+  again.addEventListener("click", () => { run++; scrollTo({ top: 0 }); quiet(clear().catch(() => {}).then(() => open())); });
+  again.className = "cue quiet"; stage.classList.add("titled");
+  let tr = story.querySelector(".rule"); if (!tr) { tr = document.createElement("div"); tr.className = "rule"; tr.innerHTML = '<span class="mark">01</span><span class="line"></span><span class="pages">Pages 01\u201303</span>'; story.insertBefore(tr, big); }
+  const acts = document.createElement("div"); acts.className = "tacts"; acts.append(cue, again);
+  under.textContent = ""; under.append(sub, acts);
+  say("Designing for Tomorrow.", { delay: 100 }); under.className = "live";
+  unlock();
+};
+const open = async () => {
+  stage.classList.remove("titled"); { const tr = story.querySelector(".rule"); if (tr) tr.remove(); }
+  started = false; ended = false; sel = {}; peak = 12; grid.textContent = ""; cards = []; mine.classList.remove("on"); rowT.set(1); p.set(0); work.hidden = true; tray.textContent = "";
+  promptEl.textContent = ""; fine.textContent = ""; big.textContent = ""; under.textContent = ""; mid.classList.remove("out"); mid.classList.add("lift"); veil.className = "soft";
+  document.documentElement.classList.add("locked"); skip.hidden = false;
+  const bridge = document.createElement("p"); bridge.className = "bridge"; bridge.appendChild(document.createTextNode("See for yourself."));
+  const form = document.createElement("form"); form.className = "composer"; form.autocomplete = "off";
+  const input = document.createElement("input"); input.maxLength = 70; input.placeholder = "Build me a dashboard for…"; input.setAttribute("aria-label", "Build me a dashboard for");
+  const sendBtn = document.createElement("button"); sendBtn.className = "send"; sendBtn.type = "submit"; sendBtn.setAttribute("aria-label", "Send");
+  sendBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" fill="none" stroke="#0c0c0c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  form.append(input, sendBtn);
+  form.addEventListener("submit", (e) => { e.preventDefault(); const v = input.value.trim(); if (!v) { input.focus(); return; } quiet(send(v)); });
+  const chips = document.createElement("div"); chips.className = "chips";
+  TOPICS.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = "A dashboard for " + t; b.addEventListener("click", () => quiet(send("Build me a dashboard for " + t))); chips.appendChild(b); });
+  openBox.className = ""; openBox.hidden = false; openBox.textContent = ""; openBox.append(bridge, form, chips);
+  [bridge, form, chips].forEach((n, i) => { n.style.animationDelay = 700 + i * 140 + "ms"; });
+  narr.textContent = ""; phrases = []; narr._parts = S1; addPhrase(S1[0]); phrases[0].style.animationDuration = "1.1s"; phrases[0].style.animationDelay = "250ms";
+  await wait(1900);
+  if (!started && matchMedia("(hover: hover) and (pointer: fine)").matches) input.focus({ preventScroll: true });
+};
+const send = async (text) => {
+  if (started) return; started = true;
+  topic = label(text); seed = 0; for (let c = 0; c < topic.length; c++) seed = (seed * 31 + topic.charCodeAt(c)) | 0;
+  /* the invitation leaves; the sentence stays and makes room as the twelve arrive under it */
+  openBox.className = "gone"; veil.className = ""; await wait(300);
+  promptEl.textContent = "“" + text + "”";
+  fine.textContent = "Illustration. The options are composed on this page from a kit of parts, not live AI.";
+  fluid(() => {
+    openBox.hidden = true; openBox.textContent = ""; work.hidden = false; mid.classList.remove("lift");
+    cards = LAYOUTS.map((L, i) => { const c = makeCard(i, 0, false, 260 + i * 80); grid.appendChild(c); return c; }); fit();
+  });
+  rowShow("Options");
+  for (let k = 1; k <= 12; k++) { await wait(k === 1 ? 420 : 80); p.set(k); }
+  await wait(1500);
+  rowHide(); say("Making gets easier.", { dim: true });
+  await wait(2800);
+
+  /* more things, faster: the flood rises with the words */
+  clear(); await wait(160); rowShow(); await narrSet(S2);
+  await wait(1900);
+  narrNext(); peak = 48; floodTo(24); p.start(24);
+  await wait(2000);
+  narrNext(); floodTo(48); p.start(48);
+  await wait(2200);
+
+  /* better decisions: the flood recedes as the sentence turns, then three decisions on the work itself */
+  peak = 12; narrSet(S3); await keepOnly(cards.slice(0, 12));
+  await wait(1900);
+  /* the first decision is whether the thing asked for is the thing needed */
+  narrNext(); await wait(700);
+  let last;
+  if (await decide(NEED) === "answer") {
+    await keepOnly([]); const ans = answerCard(); fluid(() => { grid.appendChild(ans); cards = [ans]; fit(); }); p.start(1);
+    await wait(1300);
+    narrNext(); await wait(700); await decide(WHY); drawAnswer(ans);
+    await wait(900);
+    narrNext(); await wait(700); await decide(HOW); drawAnswer(ans); rowLabel.textContent = "Kept"; last = "answer";
+  } else {
+    await wait(900);
+    narrNext(); await wait(700); await decide(WHY); keepOnly(cards.filter(matchSel));
+    await wait(900);
+    narrNext(); await wait(700); await decide(WHAT); await keepOnly(cards.filter(matchSel).slice(0, 1)); rowLabel.textContent = "Kept"; last = +cards[0].dataset.i;
+  }
+  await wait(2400);
+  rowHide(); phrases.forEach((sp) => sp.classList.add("gone")); say("Judgment matters more.", { dim: true });
+  await wait(3000);
+
+  /* isn't disappearing, it's evolving: into the title */
+  clear(); await wait(160); await narrSet(S4);
+  await wait(2300);
+  narrNext();
+  await wait(2200);
+  mid.classList.add("out"); await wait(420); mid.classList.remove("out");
+  finish(last);
+};
+skip.addEventListener("click", () => { run++; started = true; lines.forEach((l) => l.spring.set(0)); veil.className = ""; finish(null); });
+quiet(open());
+
+/* each chapter has its own light: the same Occultation, re-coloured. 01 and 08 are the supplied palette. */
+const PAL = { "01": ["#0b0503", "#2a0f06", "#f24d12", "#3a86a8", "#ffe2bb"], "02": ["#0b0703", "#2a1a06", "#f29a12", "#3a9ea8", "#fff0c4"], "03": ["#0b0405", "#2a0810", "#f2364f", "#7a5aa8", "#ffd9d2"],
+  "04": ["#0a040a", "#280a26", "#d93ad0", "#3a6aa8", "#ffd9f6"], "05": ["#07040c", "#180c30", "#7d52f2", "#3aa8a0", "#e4dcff"], "06": ["#04060c", "#0a1630", "#2f72f2", "#3ac0b0", "#d6e6ff"],
+  "07": ["#04080a", "#08222a", "#12b8c8", "#a88a3a", "#d9fbff"], "08": ["#0b0503", "#2a0f06", "#f24d12", "#3a86a8", "#ffe2bb"] };
+const PKEYS = ["bgColor", "colorA", "colorB", "colorC", "colorD"];
+const hx3 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (v) => "#" + v.map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
+let palNow = PKEYS.map((k) => hx3(CONFIG[k])), palRaf = 0;
+window.__ground = (n) => {
+  const to = (PAL[n] || PAL["01"]).map(hx3), from = palNow.map((v) => v.slice()), t0 = performance.now(); cancelAnimationFrame(palRaf);
+  const step = (t) => { const k = Math.min(1, (t - t0) / 1600), e = k * k * (3 - 2 * k);
+    PKEYS.forEach((key, i) => { palNow[i] = from[i].map((v, c) => v + (to[i][c] - v) * e); CONFIG[key] = toHex(palNow[i]); });
+    try { applyConfig(); } catch (err) { return; }
+    if (k < 1) palRaf = requestAnimationFrame(step); };
+  palRaf = requestAnimationFrame(step);
+};
+})();
+</script>
+<script>
+// ---------------------------------------------------------------------------
+// The hub: reveal on scroll, chapter index, and the handful of sections that open up
+// ---------------------------------------------------------------------------
+(() => {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: .08 });
+  $$("[data-r]").forEach((n, i) => { n.style.transitionDelay = (n.dataset.r || 0) * 90 + "ms"; io.observe(n); });
+  /* chapter index */
+  const links = $$("#chap a");
+  const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.dataset.ch === e.target.dataset.ch))); }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("[data-ch]").forEach((n) => cio.observe(n));
+
+  /* a segmented control that swaps a panel */
+  const seg = (root, render, start = 0) => {
+    const btns = $$(".seg button", root), panel = root.querySelector(".panel");
+    const pick = (i) => { btns.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); panel.classList.remove("swap"); void panel.offsetWidth; render(i, panel); panel.classList.add("swap"); };
+    btns.forEach((b, i) => b.addEventListener("click", () => pick(i))); pick(start); return pick;
+  };
+  const kv = (pairs) => { const dl = document.createElement("dl"); dl.className = "kv"; pairs.forEach(([k, v]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); }); return dl; };
+  const text = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; return e; };
+
+  /* 08 layers */
+  $$(".layers").forEach((root) => { const planes = $$(".stack i", root), btns = $$(".lay button", root); const on = (i) => { planes.forEach((p, k) => p.classList.toggle("on", k === i)); btns.forEach((b, k) => b.classList.toggle("on", k === i)); }; btns.forEach((b, i) => { b.addEventListener("pointerenter", () => on(i)); b.addEventListener("focus", () => on(i)); b.addEventListener("click", () => on(i)); }); on(0); });
+  /* 11 levels, 13 stages */
+  $$("[data-levels]").forEach((root) => { const L = JSON.parse(root.dataset.levels); seg(root, (i, p) => { p.textContent = ""; p.append(text("p", "q", L[i][1]), kv([["Who and when", L[i][2]], ["Key questions", L[i][3]]])); }); });
+  $$("[data-stages]").forEach((root) => { const D = JSON.parse(root.dataset.stages); seg(root, (i, p) => { p.textContent = ""; p.append(text("p", "q", D[i][1]), kv([["Criteria", D[i][2]], ["Avoid", D[i][3]]])); }); });
+
+  /* 15 library */
+  const CAPS = window.CAPS, PRI = { "pilot-proposed": ["Proposed pilot", "pilot"], "next-priority": ["Next priority", "next"], "future-opportunity": ["Future opportunity", ""] };
+  $$("[data-library]").forEach((root) => {
+    const detail = root.querySelector(".capd"), btns = $$(".capb", root);
+    const show = (id) => {
+      const c = CAPS.find((x) => x.id === id); btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+      detail.classList.remove("swap"); void detail.offsetWidth; detail.textContent = "";
+      const h = document.createElement("h6"); h.append(document.createTextNode(c.name)); const t = text("span", "tag" + (c.priority !== "future-opportunity" ? " hot" : ""), PRI[c.priority][0]); h.append(t, text("span", "tag", c.family));
+      detail.append(h, kv([["Solves", c.solves], ["When", c.when], ["Audience", c.audience], ["Status", "Not confirmed live"]])); detail.classList.add("swap");
+    };
+    btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.id)));
+    const fb = $$(".seg button", root); fb.forEach((b) => b.addEventListener("click", () => { fb.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); const f = b.dataset.f; btns.forEach((c) => c.classList.toggle("fade", f !== "all" && c.dataset.p !== f)); }));
+    show("why-build");
+  });
+
+  /* 16 / 17 the model: the same thirty objects in three arrangements */
+  const FAM = ["Think", "Create", "Communicate", "Evaluate", "Scale"];
+  const hash = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const CAPTION = { A: ["A / Fragmented", "individual Skills, multiple tools and outputs."], B: ["B / Monolithic", "everything loaded together; can be difficult to focus, test and maintain."], C: ["C / Composable", "understands intent, selects specialist knowledge, one contextual response."] };
+  const SCN = [
+    ["Explore an idea", "I'm considering a new product idea. Help me understand whether it's worth pursuing.", ["Problem Framing", "Why Build", "Scope Challenge"], "challenge problem, identify assumptions and explore value before committing to a build."],
+    ["Refine an experience", "Help me pressure-test this conversational prototype. The visual direction isn't final.", ["UX Crit", "UX Copy", "Agent Experience Crit"], "interaction, clarity, AI behavior, trust and recovery without premature visual polish."],
+    ["Prepare for release", "We're preparing this experience for a client session. What should we validate?", ["Accessibility Check", "Brand Check", "System Check", "Release Check"], "applicable quality checks and outstanding risks requiring human validation."],
+  ];
+  $$("[data-model]").forEach((root) => {
+    const box = root.querySelector(".model"), svg = box.querySelector("svg"), cap = root.querySelector(".mcap"), NSV = "http://www.w3.org/2000/svg";
+    const perFam = {}; const nodes = CAPS.map((c, i) => { const f = FAM.indexOf(c.family); perFam[f] = (perFam[f] || 0) + 1; const d = document.createElement("i"); d.className = "nd"; d.dataset.n = c.name; box.appendChild(d); return { d, c, i, f, j: perFam[f] - 1 }; });
+    FAM.forEach((f, k) => { const h = text("span", "famh", f); h.style.left = 26 + k * 12 + "%"; box.appendChild(h); });
+    const intent = text("span", "end", "Intent"); intent.style.cssText = "left:9%;top:52%"; const resp = text("span", "end resp", "One contextual response"); resp.style.cssText = "left:88%;top:52%"; box.append(intent, resp);
+    const pos = (n, mode) => mode === "A" ? [8 + (n.i % 6) * 16.4 + (hash(n.i, 1) - .5) * 6, 14 + Math.floor(n.i / 6) * 18 + (hash(n.i, 2) - .5) * 8]
+      : mode === "B" ? [38.5 + (n.i % 6) * 4.6, 28 + Math.floor(n.i / 6) * 11] : [26 + n.f * 12, 17 + n.j * 10.5];
+    let active = [];
+    const lines = () => { svg.textContent = ""; if (box.dataset.mode !== "C") return; nodes.filter((n) => active.includes(n.c.name)).forEach((n) => { const [x, y] = pos(n, "C"); [[9, 52, x, y], [x, y, 88, 52]].forEach(([a, b, c2, d2]) => { const l = document.createElementNS(NSV, "line"); l.setAttribute("x1", a); l.setAttribute("y1", b); l.setAttribute("x2", c2); l.setAttribute("y2", d2); svg.appendChild(l); requestAnimationFrame(() => l.classList.add("on")); }); }); };
+    const setMode = (mode) => { box.dataset.mode = mode; nodes.forEach((n) => { const [x, y] = pos(n, mode); n.d.style.left = x + "%"; n.d.style.top = y + "%"; n.d.classList.toggle("on", mode === "C" && active.includes(n.c.name)); }); lines(); };
+    svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none");
+    if (root.dataset.model === "abc") {
+      active = SCN[0][2];
+      const btns = $$(".seg button", root); let auto = true;
+      const pick = (m) => { btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === m))); setMode(m); cap.textContent = ""; cap.append(text("strong", "", CAPTION[m][0]), document.createTextNode(CAPTION[m][1].charAt(0).toUpperCase() + CAPTION[m][1].slice(1))); };
+      btns.forEach((b) => b.addEventListener("click", () => { auto = false; pick(b.dataset.m); })); pick("A");
+      new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); if (matchMedia("(prefers-reduced-motion: reduce)").matches) { pick("C"); return; } setTimeout(() => auto && pick("B"), 2600); setTimeout(() => auto && pick("C"), 5200); }, { threshold: .5 }).observe(box);
+    } else {
+      const btns = $$(".seg button", root), out = root.querySelector(".scn");
+      const pick = (i) => { btns.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); active = SCN[i][2]; setMode("C"); out.classList.remove("swap"); void out.offsetWidth; out.textContent = ""; const q = text("q", "", SCN[i][1]); const acts = document.createElement("div"); acts.className = "acts"; SCN[i][2].forEach((a) => acts.appendChild(text("span", "tag hot", a))); out.append(q, acts, kv([["Output focus", SCN[i][3]]])); out.classList.add("swap"); };
+      btns.forEach((b, i) => b.addEventListener("click", () => pick(i))); pick(0);
+    }
+  });
+
+  /* 22 live prototype */
+  const live = document.getElementById("live");
+  $$("[data-live]").forEach((b) => b.addEventListener("click", () => { live.querySelector("iframe").src = b.dataset.live; live.querySelector(".t").textContent = b.dataset.title; live.classList.add("on"); live.querySelector("button").focus(); }));
+  const shut = () => { live.classList.remove("on"); live.querySelector("iframe").removeAttribute("src"); };
+  live.querySelector("button").addEventListener("click", shut); addEventListener("keydown", (e) => { if (e.key === "Escape" && live.classList.contains("on")) shut(); });
+})();
+// ---------------------------------------------------------------------------
+// System layer behaviour: chapter light, drawn paths that keep moving, altitude zoom, examples, film
+// ---------------------------------------------------------------------------
+(() => {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const inView = (el, fn, opts) => new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting, e)), opts || { threshold: .35 }).observe(el);
+
+  /* each chapter has its own light: the ground and the reading surface shift together */
+  const GROUND = { "01": "#0c0806", "02": "#0c0905", "03": "#0d0607", "04": "#0b060b", "05": "#08060d", "06": "#05080d", "07": "#050a0c", "08": "#0c0806" };
+  let chNow = "01";
+  const gio = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const n = e.target.dataset.ch; if (n === chNow) return; chNow = n; document.documentElement.style.setProperty("--ground", GROUND[n] || GROUND["01"]); if (window.__ground) window.__ground(n); }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("[data-ch]").forEach((n) => gio.observe(n));
+
+  /* 08: one frame, three altitudes. Choosing a level moves the view to it. */
+  $$("[data-alt]").forEach((root) => {
+    const rects = $$(".frames rect", root), zoom = root.querySelector(".zoom"), btns = $$(".alist button", root), S = [1, 1.62, 4.3];
+    let touched = false;
+    const on = (i) => { btns.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k === i)); }); rects.forEach((r, k) => r.classList.toggle("on", k === i)); zoom.style.transform = `scale(${S[i]})`; };
+    btns.forEach((b, i) => { const go = () => { touched = true; on(i); }; b.addEventListener("click", go); b.addEventListener("pointerenter", go); b.addEventListener("focus", go); });
+    on(0);
+    if (!REDUCED) { let done = false; inView(root, (v) => { if (!v || done) return; done = true; [1, 2, 0].forEach((k, j) => setTimeout(() => !touched && on(k), 1100 + j * 1700)); }, { threshold: .5 }); }
+  });
+
+  /* 10: more than one example */
+  $$("[data-fb]").forEach((root) => {
+    const F = JSON.parse(root.dataset.fb), [prev, next] = $$(".pg button", root), ix = root.querySelector(".ix"), qa = root.querySelector(".a q"), qb = root.querySelector(".b q"), body = root.querySelector(".fb2");
+    let i = 0;
+    const show = () => { body.classList.remove("swap"); void body.offsetWidth; qa.textContent = F[i][0]; qb.textContent = F[i][1]; ix.textContent = (i + 1) + " / " + F.length; body.classList.add("swap"); };
+    prev.addEventListener("click", () => { i = (i + F.length - 1) % F.length; show(); }); next.addEventListener("click", () => { i = (i + 1) % F.length; show(); }); show();
+  });
+
+  /* 15: on a phone the detail is a half sheet over the list (tap outside, the close button, or swipe it down) */
+  $$("[data-library]").forEach((root) => {
+    const d = root.querySelector(".capd"), home = d.parentNode, mq = matchMedia("(max-width:760px)");
+    const scrim = document.createElement("div"); scrim.className = "sheetscrim"; document.body.appendChild(scrim);
+    const x = document.createElement("button"); x.type = "button"; x.className = "sheetx"; x.setAttribute("aria-label", "Close"); x.textContent = "\u00d7";
+    const close = () => { d.classList.remove("open"); scrim.classList.remove("on"); d.style.translate = ""; };
+    const place = () => { close(); if (mq.matches) { d.classList.add("sheet"); document.body.appendChild(d); } else { d.classList.remove("sheet"); home.appendChild(d); x.remove(); } };
+    place(); mq.addEventListener("change", place);
+    $$(".capb", root).forEach((b) => b.addEventListener("click", () => { if (!mq.matches) return; d.appendChild(x); d.scrollTop = 0; d.classList.add("open"); scrim.classList.add("on"); }));
+    scrim.addEventListener("click", close); x.addEventListener("click", close); addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    let y0 = null;
+    d.addEventListener("pointerdown", (e) => { if (mq.matches && d.scrollTop <= 0) y0 = e.clientY; });
+    d.addEventListener("pointermove", (e) => { if (y0 == null) return; const dy = e.clientY - y0; if (dy > 0) { d.style.transition = "none"; d.style.translate = "0 " + dy + "px"; } });
+    const up = (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; d.style.transition = ""; if (dy > 70) close(); else d.style.translate = ""; };
+    d.addEventListener("pointerup", up); d.addEventListener("pointercancel", up);
+  });
+
+  /* film: pick a size for the screen, play only while visible, poster until the first frame */
+  $$("video.bgv").forEach((v) => {
+    let set = false;
+    inView(v, (vis) => {
+      if (REDUCED) return;
+      if (vis && !set) { set = true; v.src = innerWidth * (devicePixelRatio || 1) > 1000 ? "media/chair-1440.mp4" : "media/chair-800.mp4"; v.muted = true; }
+      if (vis) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    }, { threshold: .05 });
+  });
+})();
+</script>
+</body>
+</html>

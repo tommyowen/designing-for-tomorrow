@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIBE OS Room Screen</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screen.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="ambient" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i><i class="blob c"></i><i class="grid"></i><canvas id="embers"></canvas></div>
+<div id="frame">
+  <div id="stage">
+    <header class="sbar">
+      <div class="brand lockup" role="img" aria-label="PwC VIBE OS"><img class="logo lg-dark" src="assets/pwc-logo-dark.svg" alt=""><img class="logo lg-light" src="assets/pwc-logo-light.svg" alt=""><i class="rule"></i><span class="word">Vibe <b class="os">OS</b></span></div>
+      <span class="art" id="art"></span>
+    </header>
+    <div id="scenes"></div>
+    <footer class="sfoot"><span class="dot live breathe"></span><span id="room">Room A</span><span class="sep"></span><span>Presence and telemetry only. No inputs retained.</span><span class="clock" id="clock"></span></footer>
+    <div id="wait"><span class="dot live breathe"></span>Waiting for VIBE OS Insights</div>
+  </div>
+</div>
+<button id="fs" class="gbtn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg><span>Full screen</span><kbd>F</kbd></button>
+<script src="js/contract.js"></script>
+<script src="js/store.js"></script>
+<script src="js/gradient.js"></script>
+<script src="js/screen.js"></script>
+</body>
+</html>

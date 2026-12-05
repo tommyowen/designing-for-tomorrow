@@ -1,0 +1,312 @@
+{
+  "status": "Proposed roadmap; not 30 standalone products. Audiences and timings are planning suggestions, not approved access.",
+  "families": [
+    "Think",
+    "Create",
+    "Communicate",
+    "Evaluate",
+    "Scale"
+  ],
+  "capabilities": [
+    {
+      "id": "problem-framing",
+      "family": "Think",
+      "name": "Problem Framing",
+      "priority": "future-opportunity",
+      "solves": "Define the problem, user, outcome and assumptions",
+      "when": "Intake, before solution commitment",
+      "audience": "Designers; PM; strategy",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "why-build",
+      "family": "Think",
+      "name": "Why Build",
+      "priority": "pilot-proposed",
+      "solves": "Challenge value, analogs, differentiation, necessity and scope",
+      "when": "Before funding or building a product, feature or experience",
+      "audience": "Designers; PM; strategy; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "scope-challenge",
+      "family": "Think",
+      "name": "Scope Challenge",
+      "priority": "future-opportunity",
+      "solves": "Separate essential features from platform complexity",
+      "when": "Scoping or when the build grows beyond the hypothesis",
+      "audience": "Designers; PM; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "do-go-map",
+      "family": "Think",
+      "name": "Do-Go Mapping",
+      "priority": "next-priority",
+      "solves": "Map actions, destinations, decisions and states",
+      "when": "Before functional prototyping or code",
+      "audience": "Designers; PM; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "experience-map",
+      "family": "Think",
+      "name": "Experience Map",
+      "priority": "future-opportunity",
+      "solves": "Identify journey, pain points and opportunities",
+      "when": "Discovery and experience planning",
+      "audience": "Designers; PM; strategy",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "research-synthesis",
+      "family": "Think",
+      "name": "Research Synthesis",
+      "priority": "future-opportunity",
+      "solves": "Extract supported themes, evidence and assumptions from approved research",
+      "when": "After research or to frame next questions",
+      "audience": "Designers; strategy; PM",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "concept-explore",
+      "family": "Create",
+      "name": "Concept Explore",
+      "priority": "future-opportunity",
+      "solves": "Explore meaningfully different solutions, not cosmetic variants",
+      "when": "Early exploration",
+      "audience": "Designers; PM",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "ui-build",
+      "family": "Create",
+      "name": "UI Build",
+      "priority": "future-opportunity",
+      "solves": "Build coherent interfaces with approved patterns/components",
+      "when": "After intent is established",
+      "audience": "Designers; builders; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "visual-direction",
+      "family": "Create",
+      "name": "Visual Direction",
+      "priority": "future-opportunity",
+      "solves": "Explore typography, composition, imagery and aesthetic direction",
+      "when": "Concept and design direction",
+      "audience": "Designers",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "interaction-design",
+      "family": "Create",
+      "name": "Interaction Design",
+      "priority": "future-opportunity",
+      "solves": "Develop interactions, transitions and feedback states",
+      "when": "Experience design and refinement",
+      "audience": "Designers; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "prototype",
+      "family": "Create",
+      "name": "Prototype",
+      "priority": "future-opportunity",
+      "solves": "Make a validated flow tangible and functional",
+      "when": "After mapping the experience",
+      "audience": "Designers; PM; builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "vibe-experience",
+      "family": "Create",
+      "name": "Vibe Experience",
+      "priority": "future-opportunity",
+      "solves": "Design around Vibe learning goals, format and audience",
+      "when": "Session/activation experience planning",
+      "audience": "Designers; Vibe team",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "ux-copy",
+      "family": "Communicate",
+      "name": "UX Copy",
+      "priority": "next-priority",
+      "solves": "Clear, purposeful interface language with applicable voice",
+      "when": "Interaction design, editing or pre-release",
+      "audience": "Designers; PM; builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "story-arc",
+      "family": "Communicate",
+      "name": "Story Arc",
+      "priority": "future-opportunity",
+      "solves": "Structure narrative around audience, tension, opportunity and resolution",
+      "when": "Before communications or deck production",
+      "audience": "Designers; communications; strategy",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "executive-comms",
+      "family": "Communicate",
+      "name": "Executive Comms",
+      "priority": "future-opportunity",
+      "solves": "Translate complexity into concise decision-oriented communication",
+      "when": "Leadership or partner communication",
+      "audience": "Designers; leads; PM; strategy",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "deck-design",
+      "family": "Communicate",
+      "name": "Deck Design",
+      "priority": "future-opportunity",
+      "solves": "Intentional hierarchy, composition and content density",
+      "when": "Once narrative and audience are established",
+      "audience": "Designers; communications",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "vibe-voice",
+      "family": "Communicate",
+      "name": "Vibe Voice",
+      "priority": "future-opportunity",
+      "solves": "Apply established Vibe positioning, language and tone",
+      "when": "Vibe communications",
+      "audience": "Designers; Vibe team",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "experience-comms",
+      "family": "Communicate",
+      "name": "Experience Comms",
+      "priority": "future-opportunity",
+      "solves": "Attendee communications, onboarding and instructions",
+      "when": "Experience planning and rollout",
+      "audience": "Designers; Vibe team; builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "design-crit",
+      "family": "Evaluate",
+      "name": "Design Crit",
+      "priority": "pilot-proposed",
+      "solves": "Stage-aware evaluation, material concerns and next steps",
+      "when": "Throughout design, before human critique",
+      "audience": "Designers; later friendly builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "ux-crit",
+      "family": "Evaluate",
+      "name": "UX Crit",
+      "priority": "future-opportunity",
+      "solves": "Identify usability, navigation and interaction issues",
+      "when": "Experience design, prototype review",
+      "audience": "Designers; PM; builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "craft-crit",
+      "family": "Evaluate",
+      "name": "Craft Crit",
+      "priority": "next-priority",
+      "solves": "Evaluate hierarchy, typography, spacing, composition and restraint",
+      "when": "Visual refinement",
+      "audience": "Designers",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "accessibility-check",
+      "family": "Evaluate",
+      "name": "Accessibility Check",
+      "priority": "future-opportunity",
+      "solves": "Identify accessibility concerns requiring validation",
+      "when": "Throughout design, especially pre-release",
+      "audience": "Designers; engineering; builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "agent-experience-crit",
+      "family": "Evaluate",
+      "name": "Agent Experience Crit",
+      "priority": "next-priority",
+      "solves": "Evaluate AI trust, transparency, uncertainty, control and recovery",
+      "when": "Intelligent/agentic experience design",
+      "audience": "Designers; PM; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "experience-test",
+      "family": "Evaluate",
+      "name": "Experience Test",
+      "priority": "future-opportunity",
+      "solves": "Walk scenarios and identify workflow breakdowns",
+      "when": "Prototype and implementation validation",
+      "audience": "Designers; QA; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "release-check",
+      "family": "Evaluate",
+      "name": "Release Check",
+      "priority": "future-opportunity",
+      "solves": "Identify missing states, readiness and unresolved risk",
+      "when": "Before intended audience release; not certification",
+      "audience": "Designers; PM; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "system-check",
+      "family": "Scale",
+      "name": "System Check",
+      "priority": "future-opportunity",
+      "solves": "Check use of approved components, tokens and patterns",
+      "when": "Build/review and pre-release",
+      "audience": "Designers; builders; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "brand-check",
+      "family": "Scale",
+      "name": "Brand Check",
+      "priority": "future-opportunity",
+      "solves": "Assess against applicable approved brand guidance",
+      "when": "Design refinement and pre-release",
+      "audience": "Designers; communications; builders",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "vibe-kit",
+      "family": "Scale",
+      "name": "Vibe Kit",
+      "priority": "future-opportunity",
+      "solves": "Generate collateral from approved Vibe templates/assets",
+      "when": "Recurring session/activation materials",
+      "audience": "Designers; Vibe team",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "handoff",
+      "family": "Scale",
+      "name": "Handoff",
+      "priority": "future-opportunity",
+      "solves": "Capture decisions, states, specifications and implementation context",
+      "when": "When transitioning to implementation",
+      "audience": "Designers; engineering",
+      "implementationStatus": "not-confirmed-live"
+    },
+    {
+      "id": "capture-learning",
+      "family": "Scale",
+      "name": "Capture Learning",
+      "priority": "future-opportunity",
+      "solves": "Identify recurring feedback worth codifying and validating",
+      "when": "After critiques, experiments and releases",
+      "audience": "Designers; leads",
+      "implementationStatus": "not-confirmed-live"
+    }
+  ]
+}

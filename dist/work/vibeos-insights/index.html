@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIBE OS Insights</title>
+<script>try{var t=localStorage.getItem('vibe-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="app">
+  <aside class="rail" aria-label="Navigation">
+    <div class="brand lockup" role="img" aria-label="PwC VIBE OS"><img class="logo lg-dark" src="assets/pwc-logo-dark.svg" alt=""><img class="logo lg-light" src="assets/pwc-logo-light.svg" alt=""><i class="rule"></i><span class="word">Vibe <b class="os">OS</b></span></div>
+
+    <div class="artifact">
+      <span class="t-caption">Insights for</span>
+      <label class="select"><select id="artifact" aria-label="Artifact"></select></label>
+      <span class="t-caption" id="artMeta"></span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <p class="ngroup">Live</p>
+      <button data-page="overview"><svg viewBox="0 0 16 16"><path d="M2 8.5L8 3l6 5.5M4 7v6h8V7"/></svg><span>Overview</span></button>
+      <button data-page="laptops"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="7" rx="1"/><path d="M1 13h14"/></svg><span>Laptops</span><em id="nLap"></em></button>
+      <button data-page="models"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5" cy="4" r="1.5"/><circle cx="10" cy="8" r="1.5"/><circle cx="7" cy="12" r="1.5"/></svg><span>Models</span></button>
+      <button data-page="autonomy"><svg viewBox="0 0 16 16"><path d="M2.5 11a5.5 5.5 0 0 1 11 0"/><path d="M8 11l3-4"/></svg><span>Autonomy</span></button>
+      <button data-page="cost"><svg viewBox="0 0 16 16"><path d="M2 13l4-4 3 2 5-6"/><path d="M10 5h4v4"/></svg><span>Cost</span></button>
+      <button data-page="activity"><svg viewBox="0 0 16 16"><path d="M1.5 8h3l2-4.5 3 9 2-4.5h3"/></svg><span>Activity</span></button>
+      <p class="ngroup">Facilitate</p>
+      <button data-page="screen"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5"/></svg><span>Room screen</span><em id="nScr"></em></button>
+      <button data-page="tasks"><svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2 4.5l6 4.5 6-4.5"/></svg><span>Tasks</span><em id="nTask"></em></button>
+    </nav>
+
+    <div class="mirror">
+      <button class="mframe" data-page="screen" aria-label="Room screen">
+        <iframe id="mirror" src="screen.html?role=mirror" title="What the room screen shows" tabindex="-1"></iframe>
+      </button>
+      <span class="t-caption" id="mirrorLbl">Room screen</span>
+      <button class="gbtn sm" id="openScreen">Open room screen</button>
+    </div>
+
+    <div class="seg theme" id="theme" role="group" aria-label="Theme"><span class="thumb"></span><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <p class="crumb" id="crumb"></p>
+      <div class="health" id="health" aria-live="polite"></div>
+    </header>
+
+    <main>
+      <!-- Overview -->
+      <section class="page" id="p-overview">
+        <div class="hero card ring">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot live breathe"></span>Right now</p>
+            <h1 class="hero-h grad" id="oHead"></h1>
+            <ul class="story" id="oLines"></ul>
+          </div>
+          <div class="hero-act"><button class="cta" id="oCta">Send the brief</button></div>
+          <ul class="nudges" id="nudges"></ul>
+        </div>
+        <section class="kpis card" aria-label="Room totals">
+          <div class="kpi"><span class="t-caption">Builds started</span><span class="v"><span id="kB">0</span><small id="kBt"> / 24</small></span><span class="s" id="kBs"></span></div>
+          <div class="kpi"><span class="t-caption">Steps set</span><span class="v"><span id="kS">0</span><small id="kSt"> / 120</small></span><span class="s" id="kSs"></span></div>
+          <div class="kpi"><span class="t-caption">Model calls</span><span class="v" id="kC">0</span><span class="s" id="kCs"></span></div>
+          <div class="kpi"><span class="t-caption">Spent so far</span><span class="v" id="kSp">$0.00</span><span class="s" id="kSps"></span></div>
+          <div class="kpi"><span class="t-caption">Per build, per year</span><span class="v" id="kY">–</span><span class="s" id="kYs"></span></div>
+        </section>
+        <section class="card">
+          <div class="card-h"><h2 class="t-title">The room</h2><div class="legend"><span><i style="background:var(--m-haiku)"></i>Haiku</span><span><i style="background:var(--m-sonnet)"></i>Sonnet</span><span><i style="background:var(--m-opus)"></i>Opus</span></div></div>
+          <div class="card-b"><div class="tiles" id="tiles"></div></div>
+        </section>
+      </section>
+
+      <!-- Laptops -->
+      <section class="page" id="p-laptops" hidden>
+        <div class="ph"><div><h1 class="t-headline grad" id="lHead"></h1><p class="muted" id="lSub"></p></div><button class="cta" data-show="room">Show on room screen</button></div>
+        <section class="card"><div class="card-h">
+          <div class="seg" id="lFilter" role="group" aria-label="Filter laptops"><span class="thumb"></span><button data-v="all">All <em></em></button><button data-v="need">Needs attention <em></em></button><button data-v="building">Building <em></em></button><button data-v="done">Finished <em></em></button></div>
+          <div class="legend"><span><i style="background:var(--m-haiku)"></i>Haiku</span><span><i style="background:var(--m-sonnet)"></i>Sonnet</span><span><i style="background:var(--m-opus)"></i>Opus</span><span>• Decisive step</span></div></div>
+          <div class="card-b">
+          <table class="tbl">
+            <thead><tr>
+              <th><button data-sort="id">Laptop</button></th><th>Status</th><th>In app</th>
+              <th><button data-sort="build">Build</button></th><th>Autonomy</th>
+              <th class="r"><button data-sort="calls">Calls</button></th><th class="r">Tokens in · out</th><th class="r"><button data-sort="year">Per year</button></th><th class="go"></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div></section>
+      </section>
+
+      <!-- Models -->
+      <section class="page" id="p-models" hidden>
+        <div class="ph"><div><h1 class="t-headline grad" id="mHead"></h1><p class="muted" id="mSub"></p></div><button class="cta" data-show="routing">Show on room screen</button></div>
+        <div id="mBody"></div>
+      </section>
+
+      <!-- Autonomy -->
+      <section class="page" id="p-autonomy" hidden>
+        <div class="ph"><div><h1 class="t-headline grad" id="aHead"></h1><p class="muted" id="aSub"></p></div><button class="cta" data-show="autonomy">Show on room screen</button></div>
+        <div id="aBody"></div>
+      </section>
+
+      <!-- Cost -->
+      <section class="page" id="p-cost" hidden>
+        <div class="ph"><div><h1 class="t-headline grad" id="cHead"></h1><p class="muted" id="cSub"></p></div><button class="cta" data-show="cost">Show on room screen</button></div>
+        <div class="grid2">
+          <div class="col">
+          <section class="card"><div class="card-h"><h2 class="t-title">Per build, per year</h2><div class="seg" id="runsSeg"><span class="thumb"></span><button data-v="5">5 a day</button><button data-v="20">20 a day</button><button data-v="100">100 a day</button></div></div>
+            <div class="card-b"><div id="cMain"></div><p class="t-caption" id="cAssume" style="margin-top:var(--s3)"></p></div></section>
+            <section class="card"><div class="card-h"><h2 class="t-title">Spent this session</h2><span class="t-caption" id="cSpent"></span></div>
+              <div class="card-b"><svg class="spark" viewBox="0 0 300 72" preserveAspectRatio="none"><path id="cArea" fill="var(--accent-soft)"/><path id="cPath" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></section>
+          </div>
+            <section class="card"><div class="card-h"><h2 class="t-title">Most expensive builds</h2><span class="t-caption">Open one to see why</span></div><div class="card-b"><ul class="toplist" id="cTop"></ul></div></section>
+        </div>
+      </section>
+
+      <!-- Activity -->
+      <section class="page" id="p-activity" hidden>
+        <div class="ph"><div><h1 class="t-headline grad">Activity</h1><p class="muted" id="fSub"></p></div>
+          <div class="seg" id="feedFilter"><span class="thumb"></span><button data-v="all">All</button><button data-v="apps">Apps</button><button data-v="builds">Builds</button><button data-v="models">Models</button><button data-v="tasks">Tasks</button></div></div>
+        <section class="card feedcard"><div class="feedhead"><span>Time</span><span>Laptop</span><span>Event</span><span>Detail</span></div><div class="card-b feedscroll"><ul class="feed" id="feed"></ul></div></section>
+      </section>
+
+      <!-- Room screen -->
+      <section class="page" id="p-screen" hidden>
+        <div class="ph"><div><h1 class="t-headline grad" id="sHead">Room screen</h1><p class="muted" id="sSub"></p></div><button class="gbtn" id="openScreen2">Open room screen</button></div>
+        <div class="stagewrap">
+          <section class="card"><div class="card-b">
+            <div class="pv" id="pv"><span class="chip tag" id="pvTag">Preview</span><iframe id="pvFrame" src="screen.html?role=preview" title="Room screen preview" tabindex="-1"></iframe></div>
+          </div></section>
+          <div class="col">
+          <section class="card"><div class="card-h"><h2 class="t-title">Choose a scene</h2></div>
+            <div class="card-b" style="display:flex;flex-direction:column;gap:var(--s4)">
+              <div class="scenes" id="scenes"></div>
+              <div class="pick" id="pick" hidden></div>
+              <button class="cta block" id="push">Put on screen</button>
+            </div></section>
+          <section class="card"><div class="card-h"><h2 class="t-title">Background</h2><span class="t-caption">Changes the screen now</span></div>
+            <div class="card-b"><div class="seg block" id="bgSeg" role="group" aria-label="Room screen background"><span class="thumb"></span><button data-v="ambient">Ambient</button><button data-v="mint">Mint</button><button data-v="ember">Ember</button></div>
+            <p class="t-caption" style="margin-top:var(--s3)">Mint shows dark type on a light field. Ember keeps the black and orange look.</p></div></section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section class="page" id="p-tasks" hidden>
+        <div class="ph"><div><h1 class="t-headline grad">Tasks</h1><p class="muted" id="tSub"></p></div></div>
+        <div class="grid2">
+          <section class="card"><div class="card-h"><h2 class="t-title">Choose a task</h2></div>
+            <div class="card-b"><ul class="tasks" id="tasks"></ul></div></section>
+          <section class="card"><div class="card-h"><h2 class="t-title">Send to</h2></div>
+            <div class="card-b" style="display:flex;flex-direction:column;gap:var(--s4)">
+              <div class="to"><div class="seg" id="toSeg"><span class="thumb"></span><button data-v="all">Everyone</button><button data-v="one">One laptop</button></div>
+                <label class="select" id="toPick" hidden><select id="toId" aria-label="Laptop"></select></label></div>
+              <button class="cta block" id="send">Send to everyone</button>
+              <div><h4 class="t-caption" style="margin-bottom:var(--s2)">Sent</h4><ul class="mini" id="sentLog"></ul></div>
+            </div></section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Presence and telemetry only. No inputs retained.</span>
+      <span class="demo">Demo feed <div class="seg" id="speed"><span class="thumb"></span><button data-v="1">1×</button><button data-v="10">10×</button><button data-v="60">60×</button></div><button class="tbtn" id="restart">Restart</button></span>
+    </footer>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-hidden="true" aria-label="Laptop detail"></aside>
+<div class="toast" id="toast" role="status"><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span id="toastMsg"></span></div>
+
+<script src="js/contract.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/link.js"></script>
+<script src="js/hub.js"></script>
+</body>
+</html>

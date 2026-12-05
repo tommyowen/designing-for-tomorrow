@@ -1,0 +1,206 @@
+/* VIBE Hub — design tokens.
+   Three tiers, same convention as the Relay template (relay/src/app/globals.css):
+     1. --raw-*   literal values only. Relay names are kept exactly so each can be traced back.
+     2. semantic  what a value is for. Redefined per theme.
+     3. components read tier 2 only (see components.css).
+   Sources
+     Relay  globals.css, style/sections/hero.css, style/sections/product.css, lib/motion.ts
+     PwC    Claude/MASTER.md (PwC design system: orange, grey, status scales) and the
+            font stack from Site Narrative Test/vibe-site/src/app/globals.css.
+            The logo artwork itself uses #fd5109, one step off orange-500; keep it as supplied. */
+
+/* ---------- Tier 1: raw ---------- */
+:root{
+  /* Relay, verbatim */
+  --raw-color-white:#ffffff;
+  --raw-color-black:#000000;
+  --raw-color-white-a04:rgba(255,255,255,.04);
+  --raw-color-white-a05:rgba(255,255,255,.05);
+  --raw-color-white-a06:rgba(255,255,255,.06);
+  --raw-color-white-a10:rgba(255,255,255,.1);
+  --raw-color-white-a16:rgba(255,255,255,.16);
+  --raw-color-white-a22:rgba(255,255,255,.22);
+  --raw-color-white-a70:rgba(255,255,255,.7);
+  --raw-color-black-a55:rgba(7,7,7,.55);
+  --raw-color-black-a70:rgba(0,0,0,.7);
+  --raw-color-neutral-300:#bababa;
+  --raw-color-neutral-400:#9ba0a6;
+  --raw-color-neutral-500:#747980;
+  --raw-color-neutral-850:#131416;
+  --raw-color-ink-950:#0a0b09;
+  --raw-color-ink-glass:rgba(8,9,10,.22);
+  --raw-color-ink-card-glass:rgba(14,15,17,.42);
+  --raw-hero-color-window:#0c0d0e;
+  --raw-hero-color-window-glass:rgba(12,13,14,.5);
+  --raw-hero-color-card-glass:rgba(22,23,26,.5);
+  --raw-product-color-card-border:rgba(255,255,255,.07);
+  --raw-product-color-hairline:rgba(255,255,255,.09);
+  --raw-blur-2:.125rem;            /* glass button frost */
+  --raw-blur-slab:.75rem;          /* glass slab */
+  --raw-blur-nav:.75rem;           /* nav once scrolled */
+  --raw-blur-card:1rem;            /* glass card */
+  --raw-hero-blur-window:1.5rem;   /* product window */
+  --raw-shadow-float:0 .5rem 1.375rem -.25rem rgba(0,0,0,.5);
+  --raw-drop-shadow-cta:0 .5rem .6875rem rgba(0,0,0,.5);
+  --raw-product-radius-card:1.625rem;
+  --raw-duration-fast:150ms;
+  --raw-duration-normal:250ms;
+
+  /* PwC */
+  --raw-pwc-orange:#fd5108;        /* orange-500, primary brand */
+  --raw-pwc-orange-100:#ffe8d4;
+  --raw-pwc-orange-200:#ffcda8;
+  --raw-pwc-orange-300:#ffaa72;    /* brand variant */
+  --raw-pwc-orange-400:#fe7c39;    /* brand variant hover */
+  --raw-pwc-orange-700:#c52b09;    /* orange text on light, 4.5:1 */
+  --raw-pwc-grey-1000:#111113;
+  --raw-pwc-grey-800:#626771;      /* fg-secondary, light */
+  --raw-pwc-grey-700:#787e8a;
+  --raw-pwc-grey-500:#a1a8b3;
+  --raw-pwc-grey-300:#cbd1d6;
+  --raw-pwc-grey-100:#eeeff1;
+  --raw-pwc-grey-50:#f5f7f8;
+  --raw-pwc-success-500:#059669;
+  --raw-pwc-error-600:#d12121;
+  --raw-status-green-dark:#34c77b; /* success lifted for a dot on black (not in MASTER.md) */
+  --raw-status-red-dark:#ff5a4e;   /* error lifted for a dot on black (not in MASTER.md) */
+
+  /* type — PwC brand packages first, then system copies (vibe-site stack) */
+  --raw-font-sans:"Helvetica Neue","Helvetica Neue LT Pro",Helvetica,"Lato",Arial,sans-serif;
+  --raw-font-serif:"ITC Charter Com","ITC Charter",Charter,Georgia,serif;
+  --raw-font-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* motion — Relay lib/motion.ts springs, expressed as CSS easings */
+  --raw-ease-spring:cubic-bezier(.22,1,.36,1);       /* SPRING  {280,32}, ~450ms, no overshoot */
+  --raw-ease-spring-soft:cubic-bezier(.16,1,.3,1);   /* SPRING_SOFT {120,26}, slower settle */
+  --raw-ease-in-out-cubic:cubic-bezier(.65,0,.35,1); /* glass stroke sweep */
+  --raw-step:70ms;                                   /* stagger between siblings */
+}
+
+/* ---------- Tier 2: semantic, dark (default) ---------- */
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --page:var(--raw-color-black);
+  --bloom-a:rgba(253,81,8,.20);
+  --bloom-b:rgba(255,170,114,.08);
+  --dot:rgba(213,213,213,.06);
+
+  --fg:var(--raw-color-white);
+  --fg-muted:var(--raw-color-neutral-400);
+  --fg-dim:var(--raw-color-neutral-500);
+  --title-to:var(--raw-color-neutral-300);
+
+  --card:var(--raw-color-ink-card-glass);
+  --card-frost:var(--raw-blur-card);
+  --card-edge:var(--raw-product-color-card-border);
+  --hairline:var(--raw-product-color-hairline);
+  --raised:var(--raw-color-white-a04);
+  --raised-hover:var(--raw-color-white-a06);
+  --window:var(--raw-hero-color-window-glass);
+  --window-frost:var(--raw-hero-blur-window);
+  --nav:var(--raw-color-black-a70);
+  --nav-frost:var(--raw-blur-nav);
+  --status-surface:var(--raw-color-black-a55);
+  --sheet:rgba(14,15,17,.82);
+
+  --glass-from:var(--raw-color-white-a16);
+  --glass-to:var(--raw-color-white-a04);
+  --glass-border:var(--raw-color-white-a22);
+  --glass-blur:var(--raw-blur-2);
+  --glass-stroke-active:var(--raw-color-white-a70);
+  --float:var(--raw-shadow-float);
+  --cta-shadow:var(--raw-drop-shadow-cta);
+
+  --accent:var(--raw-pwc-orange);
+  --on-accent:var(--raw-color-ink-950);
+  --accent-text:var(--raw-pwc-orange-400);
+  --accent-soft:rgba(253,81,8,.14);
+  --ring-from:rgba(253,81,8,.55);
+  --ring-to:var(--raw-product-color-card-border);
+
+  --ok:var(--raw-status-green-dark);
+  --bad:var(--raw-status-red-dark);
+
+  /* data — one ramp, read as "more orange = more capable, more costly" */
+  --m-haiku:var(--raw-pwc-grey-700);
+  --m-sonnet:var(--raw-pwc-orange-300);
+  --m-opus:var(--raw-pwc-orange);
+  --a-shadow:var(--raw-pwc-grey-700);
+  --a-recommend:var(--raw-pwc-orange-300);
+  --a-auto:var(--raw-pwc-orange);
+  --track:var(--raw-color-white-a06);
+}
+
+/* ---------- Tier 2: semantic, light ----------
+   Relay ships dark only. These glass values are derived to keep the same structure
+   (translucent fill + frost + hairline + float) on a light page. */
+[data-theme="light"]{
+  color-scheme:light;
+  --page:var(--raw-pwc-grey-50);
+  --bloom-a:rgba(253,81,8,.16);
+  --bloom-b:rgba(255,205,168,.35);
+  --dot:rgba(12,13,14,.06);
+
+  --fg:var(--raw-pwc-grey-1000);
+  --fg-muted:var(--raw-pwc-grey-800);
+  --fg-dim:var(--raw-pwc-grey-700);
+  --title-to:var(--raw-pwc-grey-800);
+
+  --card:rgba(255,255,255,.62);
+  --card-edge:rgba(12,13,14,.08);
+  --hairline:rgba(12,13,14,.08);
+  --raised:rgba(12,13,14,.035);
+  --raised-hover:rgba(12,13,14,.06);
+  --window:rgba(255,255,255,.55);
+  --nav:rgba(245,245,247,.72);
+  --status-surface:rgba(255,255,255,.7);
+  --sheet:rgba(255,255,255,.86);
+
+  --glass-from:rgba(255,255,255,.92);
+  --glass-to:rgba(255,255,255,.5);
+  --glass-border:rgba(12,13,14,.12);
+  --glass-stroke-active:rgba(12,13,14,.55);
+  --float:0 .5rem 1.375rem -.25rem rgba(12,13,14,.16);
+  --cta-shadow:0 .5rem .6875rem rgba(208,74,2,.22);
+
+  --accent:var(--raw-pwc-orange);
+  --on-accent:var(--raw-color-ink-950);
+  --accent-text:var(--raw-pwc-orange-700);
+  --accent-soft:rgba(253,81,8,.1);
+  --ok:var(--raw-pwc-success-500);
+  --bad:var(--raw-pwc-error-600);
+  --ring-from:rgba(253,81,8,.5);
+  --ring-to:rgba(12,13,14,.08);
+
+  --m-haiku:var(--raw-pwc-grey-300);
+  --m-sonnet:var(--raw-pwc-orange-300);
+  --m-opus:var(--raw-pwc-orange);
+  --a-shadow:var(--raw-pwc-grey-300);
+  --a-recommend:var(--raw-pwc-orange-300);
+  --a-auto:var(--raw-pwc-orange);
+  --track:rgba(12,13,14,.06);
+}
+
+/* ---------- Type scale and spacing ----------
+   Roles follow Material 3 (display / headline / title / body / label), sizes on an 8pt grid
+   with Apple HIG's 17pt body-emphasis step. One display and one headline per view, at most. */
+:root{
+  --sans:var(--raw-font-sans);
+  --serif:var(--raw-font-serif);
+  --mono:var(--raw-font-mono);
+  --t-display:400 44px/48px var(--serif);
+  --t-headline:400 28px/34px var(--serif);
+  --t-title:600 17px/24px var(--sans);
+  --t-body:400 15px/22px var(--sans);
+  --t-label:500 13px/18px var(--sans);
+  --t-caption:500 12px/16px var(--sans);
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  /* Corners: three steps only. Large for surfaces, medium for controls, small for marks.
+     A control inside a padded container takes the next step down so the curves stay concentric. */
+  --r-lg:16px;--r-md:8px;--r-sm:4px;
+  --r-card:var(--r-lg);--r-inner:var(--r-md);--r-pill:var(--r-md);
+  --ease:var(--raw-ease-spring);
+  --soft:var(--raw-ease-spring-soft);
+  --fast:var(--raw-duration-fast);
+  --normal:var(--raw-duration-normal);
+}
