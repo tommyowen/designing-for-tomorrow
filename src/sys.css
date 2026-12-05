@@ -262,9 +262,8 @@ figure.fig{margin-inline:0}
 #stage.titled #under{align-items:flex-start;width:min(46em,100%);margin-top:var(--sp6);gap:var(--sp5)}
 #stage.titled .sub{max-width:30em}
 .tacts{display:flex;align-items:center;gap:var(--sp6)}
-.cue.quiet{color:rgba(242,242,242,.6);text-decoration:none}
+.cue.quiet{color:rgba(242,242,242,.6);text-decoration:none;transition:color .2s ease}
 .cue.quiet:hover{color:#fff}
-#mine::before{content:"You kept";display:block;margin-bottom:8px;font-size:var(--t-label);font-weight:500;color:rgba(242,242,242,.6)}
 #mine{right:var(--m);width:clamp(120px,12vw,190px)}
 @media (max-width:760px){#stage.titled #story{padding-bottom:var(--sp7)}#mine{display:none}}
 

@@ -181,7 +181,7 @@ details.more .kv{margin-top:14px;font-size:15px}
 .worki{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px 28px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:center;font-size:clamp(16px,1.3vw,20px);line-height:1.4}
 .worki strong{font-weight:500}.worki span{color:rgba(242,242,242,.72)}
 @media (max-width:860px){.worki{grid-template-columns:1fr}}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#0c0c0c;font-size:14.5px;font-weight:500;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#0c0c0c;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .2s ease}
 .btn:hover{background:#fff}
 #live{position:fixed;inset:0;z-index:20;background:rgba(6,3,2,.92);display:none;flex-direction:column;padding:16px}
 #live.on{display:flex}

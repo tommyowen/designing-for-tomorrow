@@ -124,7 +124,7 @@ header{position:fixed;z-index:10;left:var(--pad);right:var(--pad);top:calc(var(-
 #rowlabel{font-size:var(--foot-fs);font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 #fine{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) * .5);font-size:11.5px;color:rgba(242,242,242,.42);text-align:center;pointer-events:none;padding:0 100px}
 @media (max-width:760px){#fine{padding:0 92px 0 0;text-align:left}}
-#skip{position:absolute;z-index:6;right:var(--pad);bottom:calc(var(--pad) * .4);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.55);padding:8px 0}
+#skip{position:absolute;z-index:6;right:var(--pad);bottom:calc(var(--pad) * .4);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.55);padding:8px 0;transition:color .2s ease}
 #skip:hover{color:#fff}
 #mine{position:absolute;z-index:4;right:var(--pad);top:calc(var(--pad) + var(--nav-fs) + 34px);width:clamp(120px,14vw,220px);visibility:hidden}
 #mine.on{visibility:visible}
@@ -462,7 +462,7 @@ details.more .kv{margin-top:14px;font-size:15px}
 .worki{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px 28px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:center;font-size:clamp(16px,1.3vw,20px);line-height:1.4}
 .worki strong{font-weight:500}.worki span{color:rgba(242,242,242,.72)}
 @media (max-width:860px){.worki{grid-template-columns:1fr}}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#0c0c0c;font-size:14.5px;font-weight:500;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#0c0c0c;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .2s ease}
 .btn:hover{background:#fff}
 #live{position:fixed;inset:0;z-index:20;background:rgba(6,3,2,.92);display:none;flex-direction:column;padding:16px}
 #live.on{display:flex}
@@ -812,9 +812,8 @@ figure.fig{margin-inline:0}
 #stage.titled #under{align-items:flex-start;width:min(46em,100%);margin-top:var(--sp6);gap:var(--sp5)}
 #stage.titled .sub{max-width:30em}
 .tacts{display:flex;align-items:center;gap:var(--sp6)}
-.cue.quiet{color:rgba(242,242,242,.6);text-decoration:none}
+.cue.quiet{color:rgba(242,242,242,.6);text-decoration:none;transition:color .2s ease}
 .cue.quiet:hover{color:#fff}
-#mine::before{content:"You kept";display:block;margin-bottom:8px;font-size:var(--t-label);font-weight:500;color:rgba(242,242,242,.6)}
 #mine{right:var(--m);width:clamp(120px,12vw,190px)}
 @media (max-width:760px){#stage.titled #story{padding-bottom:var(--sp7)}#mine{display:none}}
 

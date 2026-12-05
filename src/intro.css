@@ -88,7 +88,7 @@
 #rowlabel{font-size:var(--foot-fs);font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 #fine{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) * .5);font-size:11.5px;color:rgba(242,242,242,.42);text-align:center;pointer-events:none;padding:0 100px}
 @media (max-width:760px){#fine{padding:0 92px 0 0;text-align:left}}
-#skip{position:absolute;z-index:6;right:var(--pad);bottom:calc(var(--pad) * .4);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.55);padding:8px 0}
+#skip{position:absolute;z-index:6;right:var(--pad);bottom:calc(var(--pad) * .4);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,242,242,.55);padding:8px 0;transition:color .2s ease}
 #skip:hover{color:#fff}
 #mine{position:absolute;z-index:4;right:var(--pad);top:calc(var(--pad) + var(--nav-fs) + 34px);width:clamp(120px,14vw,220px);visibility:hidden}
 #mine.on{visibility:visible}
