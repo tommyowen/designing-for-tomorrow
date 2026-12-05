@@ -197,3 +197,24 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
   .rm p{margin:0;font-size:var(--t-body);line-height:1.5;color:rgba(242,242,242,.82)}
 }
 @media (prefers-reduced-motion:reduce){.rl-list,.rl-list button,.rl-card,.rl-pane,.rl-pane.on{transition:none}}
+
+/* ---- 22, cinematic: the deck leaves its container and takes the whole screen. The light behind it is the chosen piece's own picture, out of focus. ---- */
+.fig.reel{padding:0;border:0;border-radius:0;background:none;box-shadow:none;max-width:none;overflow:hidden;-webkit-backdrop-filter:none;backdrop-filter:none}
+.reel-d{height:max(620px,100svh);grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr)}
+.rl-amb{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.rl-amb i{position:absolute;left:25%;top:25%;width:50%;height:50%;background:center / cover no-repeat;filter:blur(48px) saturate(1.5);transform:scale(2.3);opacity:0;transition:opacity 1.2s ease}
+.rl-amb i.on{opacity:.5}
+.rl-amb::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,rgba(8,5,4,.25),rgba(8,5,4,.72))}
+.rl-list{--row:clamp(96px,10.5vw,170px);left:var(--m)}
+.rl-list button{max-width:60%;font-size:clamp(26px,3vw,50px);letter-spacing:-.03em;line-height:.98;color:rgba(242,242,242,.5);filter:blur(2px)}
+.rl-list button.on{transform:scale(1.42)}
+.rl-card{width:clamp(320px,34vw,640px);border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04) inset;filter:blur(calc(var(--a) * 6px));opacity:calc(1 - var(--a) * .45)}
+.rl-play i{width:72px;height:72px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.rl-info{padding:0 calc(var(--m) + 28px) 0 clamp(16px,3vw,48px)}
+.rl-pane p{font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:rgba(242,242,242,.9);max-width:22em}
+.rl-pane .tag{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.rl-nav button{width:52px;height:52px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.rl-nav button:hover{background:rgba(255,255,255,.2)}
+@media (max-width:899px){
+  .reel-m{padding:0 var(--m)}
+}

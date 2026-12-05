@@ -51,12 +51,15 @@
 
   /* 22: the work as a deck. Each card sits at its distance from the chosen one; names, arrows, the cards and the arrow keys all move it. */
   $$("[data-reel]").forEach((root) => {
-    const list = root.querySelector(".rl-list"), names = $$("button", list), cards = $$(".rl-card", root), panes = $$(".rl-pane", root), [prev, next] = $$(".rl-nav button", root), ix = root.querySelector(".rl-ix"), n = cards.length;
+    const list = root.querySelector(".rl-list"), names = $$("button", list), cards = $$(".rl-card", root), panes = $$(".rl-pane", root), [prev, next] = $$(".rl-nav button", root), ix = root.querySelector(".rl-ix"), amb = $$(".rl-amb i", root), n = cards.length;
+    /* the stage runs the full width of the screen, whatever column the page gives it */
+    const bleed = () => { root.style.marginLeft = "0px"; root.style.width = ""; const w = document.documentElement.clientWidth, l = root.getBoundingClientRect().left; root.style.width = w + "px"; root.style.marginLeft = -l + "px"; };
+    bleed(); addEventListener("resize", bleed); if (window.ResizeObserver) new ResizeObserver(bleed).observe(root.parentElement);
     let i = 0;
     const set = (k) => { i = Math.max(0, Math.min(n - 1, k)); list.style.setProperty("--i", String(i));
       names.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); });
       cards.forEach((c, j) => { c.style.setProperty("--o", String(j - i)); c.style.setProperty("--a", String(Math.abs(j - i))); c.classList.toggle("on", j === i); c.classList.toggle("far", Math.abs(j - i) > 1); c.style.removeProperty("--tx"); c.style.removeProperty("--ty"); c.classList.remove("tilt"); });
-      panes.forEach((p, j) => p.classList.toggle("on", j === i)); prev.disabled = i === 0; next.disabled = i === n - 1; ix.textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); };
+      panes.forEach((p, j) => p.classList.toggle("on", j === i)); amb.forEach((a, j) => a.classList.toggle("on", j === i)); prev.disabled = i === 0; next.disabled = i === n - 1; ix.textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); };
     names.forEach((b, j) => b.addEventListener("click", () => set(j)));
     cards.forEach((c, j) => c.addEventListener("click", () => { if (j !== i) set(j); }));
     prev.addEventListener("click", () => set(i - 1)); next.addEventListener("click", () => set(i + 1));
