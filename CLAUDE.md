@@ -34,6 +34,7 @@ Borrow contextually: use a Relay pattern only where it helps the point being mad
 This site keeps its own palette, typeface and Occultation ground. Do not adopt Relay's colours, serif accent or lime accent.
 
 ## Rules
+- `content/TOM-VOICE-AND-WRITING-GUIDE.md` is the standard for any future on-page copy. Read it before drafting or editing a line. Do not rewrite existing copy against it unless Tom asks.
 - Use Tom's words verbatim. Copy changes are surgical and get flagged. Lines not from the narrative are marked in code comments as drafted (the intro's questions and answers, three of the four feedback examples, the lead line on page 03 which is from his presenter notes).
 - No fabricated metrics, quotes, staff names, live agents or brand approvals. Label illustrations and placeholders. Model C is a direction to test. Why Build and Design Crit are proposed pilots, subject to change.
 - Nothing about roles, hiring or org lanes on the site.

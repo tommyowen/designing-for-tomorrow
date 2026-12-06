@@ -36,7 +36,7 @@ The value of design isn't disappearing. It's evolving.
 # Never before has a designer had so much power.
 We can take an idea from our mind, understand how we want someone to feel, pull the research together, design it and even code it.
 So can everyone else. That's why judgment matters more: whether it solves the right problem, where it falls short, and how far to take it.
-With that power comes great responsibility. Not only for the user, but for our clients and the business.
+That power comes with responsibility to the user, our clients and the business.
 So we raise the floor of what everyone can create, and keep pushing the ceiling of what's possible.
 
 ### 03 / The creative process
@@ -130,8 +130,7 @@ Experience brings intuition, judgment and perspective. Fresh perspectives bring 
 We need both.
 
 And as design leaders, we should stay connected to the work we're asking others to do.
-**Pull quote:** I don't need to be a fixer. I don't need to be the creative point for every decision being made.
-**Pull quote:** I want the team to hold the same standard whether I'm in the room or not.
+**Pull quote:** I stay close to the work on purpose. The goal is a team that holds the same standard whether I'm in the room or not.
 
 **Graphic labels:** Vision — Where could this go? Experience — How should it work? Craft — How should it feel?
 
@@ -296,7 +295,7 @@ Specialist knowledge comes together behind the experience, making it easier for 
 # We need to think differently about creative capacity.
 Today, capacity means people and their availability.
 
-The same assistant that helps you check your thinking can take on the work around the work. Pull the research together. Draft three directions. Build the first prototype. Check it against what we know good looks like.
+The same assistant that helps you check your thinking can take on the work around the work. It can pull the research together, draft a few directions, build a first prototype and check it against what we know good looks like.
 
 The designer briefs it, reviews what comes back and decides.
 
@@ -345,7 +344,7 @@ Clear interactions. Purposeful copy. Appropriate components. Strong design funda
 As that capability matures, we can extend it into more client-facing experiences with the right expertise, validation and oversight.
 
 Enabling everyone to build doesn't diminish the value of specialist design.
-**Pull quote:** The first question I always ask: was this grounded in best practices? Too often the answer is no.
+**Pull quote:** The first question I ask is whether it was grounded in best practices.
 
 **Presenter notes:** We'd like critique to focus on meaning, not repeatedly correcting basic hierarchy, components or language. Client work is a capability we can grow into; not everybody has the experience or context to determine readiness. Outputs share the same quality bar; release risk differs.
 
@@ -433,7 +432,7 @@ Success is not the number of Skills we've built. It's the difference they make t
 # More designers capable of shaping.
 # More room to create something exceptional.
 
-Be curious. Explore. And more importantly, have fun.
+Be curious, explore, and more importantly, have fun.
 
 Growth AI / Creative
 
