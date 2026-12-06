@@ -244,3 +244,69 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
   .opener .pages{display:none}
 }
 @media (prefers-reduced-motion:reduce){#chapm,#chapm.on,#chapscrim{transition:none}}
+
+/* ---- point of view: the lead is one short sentence now, so it takes the statement step ---- */
+.pov1{font-size:var(--t-display2);line-height:1.03;letter-spacing:-.038em;max-width:11em}
+/* ---- pull quote: one small style, reused. Lead size, a hairline on the left, no ornament, no attribution. ---- */
+.pqs{display:grid;gap:var(--sp5);margin-top:var(--sp7,40px);max-width:36em}
+.pq{margin:0;padding:2px 0 2px var(--sp5);border-left:1px solid rgba(255,255,255,.4)}
+.pq p{margin:0;font-family:var(--font);font-size:var(--t-lead);line-height:1.4;letter-spacing:-.008em;font-weight:500;color:#fff;text-wrap:pretty}
+/* ---- closing: one line under the three statements ---- */
+.closing .closeline{margin:0;font-size:var(--t-lead);line-height:1.45;color:rgba(242,242,242,.84)}
+
+/* ---- 03 rebuilt with frames. Two rows, one length, shared start and end. An option is one small frame (the intro's option card, seen from further back).
+   Widths are shares of the track; both Build bars are the last 14%. Everything plays once, when the figure is reached. ---- */
+.tl2{display:grid;gap:var(--sp7,40px);padding-top:var(--sp5)}
+.tl2 .r{display:grid;grid-template-columns:4.5em minmax(0,1fr);column-gap:var(--sp5);align-items:start}
+.tl2 .lk{font-size:var(--t-body);font-weight:500;color:#f2f2f2;align-self:start}
+.trk{position:relative;display:grid;column-gap:2%;row-gap:10px;align-items:center}
+.trk.b{grid-template-columns:66% 16% 14%}
+.trk.n{grid-template-columns:17% 34% 9% 18% 14%}
+.trk>*{grid-row:1;min-width:0}
+.trk>em{grid-row:2;align-self:start;justify-self:start;font-style:normal;font-size:var(--t-small);line-height:1.25;color:rgba(242,242,242,.62);white-space:nowrap}
+.trk>em.mid{justify-self:center}
+.tl2 .r>.lk{line-height:1}
+.trk .bar{position:relative;height:8px;border-radius:4px;background:rgba(242,242,242,.46)}
+/* the shared start and end: a point on the first bar's left end and on the last bar's right end, at the same x in both rows */
+.bar.strat::before,.bar.build::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#f2f2f2}
+.bar.strat::before{left:-4px}.bar.build::after{right:-4px;background:var(--accent);box-shadow:0 0 0 6px rgba(242,77,18,.18)}
+.trk .bar.build{background:rgba(242,242,242,.8)}
+.frs{display:grid;gap:4px;position:relative}
+.frs.c3{grid-template-columns:repeat(3,1fr);gap:3px}.frs.c7{grid-template-columns:repeat(7,1fr)}.frs.c2{grid-template-columns:repeat(2,1fr)}
+.fr{display:block;aspect-ratio:5 / 4;border-radius:4px;border:1px solid rgba(255,255,255,.2);background-color:rgba(255,255,255,.07)}
+.fr.ship{background-color:var(--accent);border-color:var(--accent)}
+.fr.first{background-color:rgba(242,77,18,.5);border-color:rgba(242,77,18,.6)}
+.frs.c2 .fr{background-color:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
+.fr.dim{filter:opacity(.3)}
+.fr.dec{width:50%;justify-self:start;border-radius:7px;background-color:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(242,77,18,.16);transform-origin:0 50%}
+.fpa2{position:absolute;left:0;bottom:calc(100% + 8px);font-size:var(--t-small);line-height:1.2;color:#f2f2f2;white-space:nowrap}
+.fpa2::after{content:"";position:absolute;left:5px;top:100%;height:6px;border-left:1px solid rgba(242,242,242,.5)}
+.f03 .tl2+.note{margin-top:0}
+/* before it is reached, nothing is drawn; once reached, each part arrives on its own beat */
+.f03:not(.seen) .trk>*,.f03:not(.seen) .fr,.f03:not(.seen) .fpa2{opacity:0}
+.f03.seen .bar.strat{animation:f03draw var(--t,1s) var(--sweep) var(--d,0s) both}
+.f03.seen .bar.fade,.f03.seen .trk>em,.f03.seen .fpa2{animation:f03fade .5s ease var(--d,0s) both}
+.f03.seen .fr{animation:f03in .45s var(--spring) var(--d,0s) both}
+.f03.seen .fr.ship{animation:f03in .45s var(--spring) var(--d,0s) both,f03acc .4s ease 2.05s both}
+.f03.seen .fr.dim{animation:f03in .45s var(--spring) var(--d,0s) both,f03dim .6s ease 2.6s both}
+.f03.seen .fr.dec{animation:f03dec .7s var(--spring) var(--d,0s) both}
+@keyframes f03draw{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px)}}
+@keyframes f03fade{from{opacity:0}to{opacity:1}}
+@keyframes f03in{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes f03acc{from{background-color:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}}
+@keyframes f03dim{from{filter:opacity(1)}to{filter:opacity(.3)}}
+@keyframes f03dec{0%{opacity:0;scale:.5;background-color:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:0 0 0 0 rgba(242,77,18,0)}25%{opacity:1;scale:.5;background-color:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:0 0 0 0 rgba(242,77,18,0)}100%{opacity:1;scale:1}}
+@media (max-width:760px){
+  .tl2 .r{grid-template-columns:1fr;row-gap:var(--sp4)}
+  .trk{margin-inline:5px}
+  .frs.c7{grid-template-columns:repeat(5,1fr)}.frs.c7 .fr.x{display:none}
+  .frs{gap:3px}.frs.c3{gap:2px}
+  .fr{border-radius:3px}
+  .fr.dec{width:62%;margin-left:7px;box-shadow:0 0 0 4px rgba(242,77,18,.16)}
+  .trk.n>em:nth-of-type(4){margin-left:7px}
+  .trk>em{font-size:12px}
+  .trk>em.mid{justify-self:end}
+  .trk.n{margin-top:22px}
+}
+/* reduced motion: the finished picture, no animation */
+@media (prefers-reduced-motion:reduce){.f03 .trk>*,.f03 .fr,.f03 .fpa2{opacity:1!important}}
