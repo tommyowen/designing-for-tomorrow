@@ -282,13 +282,24 @@ void main() {
     place(); sg.classList.add("slid");
   });
 
+  /* phone: tap the chapter count to jump to any chapter */
+  (() => { const chap = document.getElementById("chap"); if (!chap) return; const mq = matchMedia("(max-width:760px)"), links = $$("a", chap);
+    const scrim = document.createElement("div"); scrim.id = "chapscrim"; const menu = document.createElement("nav"); menu.id = "chapm"; menu.setAttribute("aria-label", "Jump to a chapter");
+    menu.innerHTML = links.map((a) => '<a href="' + a.getAttribute("href") + '" data-ch="' + a.dataset.ch + '"><b>' + a.dataset.ch + "</b><span>" + a.querySelector(".lb").textContent + "</span></a>").join("");
+    document.body.append(scrim, menu);
+    const close = () => { menu.classList.remove("on"); scrim.classList.remove("on"); chap.setAttribute("aria-expanded", "false"); };
+    const open = () => { $$("a", menu).forEach((m) => m.setAttribute("aria-current", String(links.some((a) => a.dataset.ch === m.dataset.ch && a.getAttribute("aria-current") === "true")))); menu.classList.add("on"); scrim.classList.add("on"); chap.setAttribute("aria-expanded", "true"); };
+    chap.addEventListener("click", (e) => { if (!mq.matches) return; e.preventDefault(); menu.classList.contains("on") ? close() : open(); });
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) close(); }); scrim.addEventListener("click", close);
+    addEventListener("keydown", (e) => { if (e.key === "Escape") close(); }); mq.addEventListener("change", close); })();
+
   /* film: pick a size for the screen, play only while visible, poster until the first frame */
   $$("video.bgv").forEach((v) => {
     let set = false;
     inView(v, (vis) => {
       if (REDUCED) return;
       if (vis && !set) { set = true; v.src = innerWidth * (devicePixelRatio || 1) > 1000 ? "media/chair-1440.mp4" : "media/chair-800.mp4"; v.muted = true; }
-      if (vis) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      if (vis) { const p = v.play(); if (p && p.catch) p.catch(() => { const go = () => { if (!v.paused) return; const q = v.play(); if (q && q.catch) q.catch(() => {}); }; addEventListener("touchend", go, { once: true, passive: true }); addEventListener("click", go, { once: true }); }); } else v.pause();
     }, { threshold: .05 });
   });
 })();

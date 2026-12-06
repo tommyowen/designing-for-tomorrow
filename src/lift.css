@@ -224,3 +224,23 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
   .rm p{margin:0;font-size:var(--t-body);line-height:1.5;color:rgba(242,242,242,.82)}
 }
 @media (prefers-reduced-motion:reduce){.rl-list,.rl-list button,.rl-card,.rl-pane,.rl-pane.on{transition:none}}
+
+/* ---- phone: jump to a chapter. The count in the header is the button; the list drops from it. ---- */
+#chapscrim,#chapm{display:none}
+@media (max-width:760px){
+  #chap a[aria-current="true"]{display:inline-flex;align-items:center;gap:0;padding:8px 26px 8px 10px;border:1px solid rgba(255,255,255,.22);border-radius:999px;position:relative;white-space:pre}
+  #chap a[aria-current="true"]::before{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid rgba(255,255,255,.7);border-bottom:1.5px solid rgba(255,255,255,.7);rotate:45deg;transition:rotate .25s ease,margin-top .25s ease}
+  #chap[aria-expanded="true"] a[aria-current="true"]::before{rotate:225deg;margin-top:-1px}
+  #chapscrim{display:block;position:fixed;inset:0;z-index:48;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  #chapscrim.on{opacity:1;pointer-events:auto}
+  #chapm{display:grid;position:fixed;z-index:49;top:64px;left:var(--m);right:var(--m);padding:8px;border-radius:20px;background:rgba(22,18,16,.94);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);
+    opacity:0;visibility:hidden;translate:0 -8px;filter:blur(6px);transition:opacity .2s ease,translate .2s ease,filter .2s ease,visibility 0s .2s}
+  #chapm.on{opacity:1;visibility:visible;translate:0 0;filter:none;transition:opacity .35s var(--spring),translate .35s var(--spring),filter .35s var(--spring)}
+  #chapm a{display:flex;align-items:baseline;gap:14px;padding:13px 12px;border-radius:12px;color:rgba(242,242,242,.72);text-decoration:none;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+  #chapm a b{font-weight:500;font-size:13px;font-variant-numeric:tabular-nums;color:rgba(242,242,242,.45);min-width:1.6em}
+  #chapm a[aria-current="true"]{color:#fff;background:rgba(255,255,255,.08)}
+  #chapm a[aria-current="true"] b{color:var(--accent)}
+  /* the page range beside the chapter number says little on a phone */
+  .opener .pages{display:none}
+}
+@media (prefers-reduced-motion:reduce){#chapm,#chapm.on,#chapscrim{transition:none}}
