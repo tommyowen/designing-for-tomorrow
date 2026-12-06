@@ -253,15 +253,6 @@ void main() {
   /* figures move only while they are on screen */
   $$(".fig").forEach((f) => inView(f, (v) => f.classList.toggle("live", v), { rootMargin: "0px 0px -34% 0px", threshold: 0 }));
 
-  /* 03: once the paths have drawn, a point travels the chosen one, start to finish */
-  $$(".f03 .sg.exp").forEach((sg) => {
-    const p = sg.querySelector("path.pick"); if (!p || REDUCED) return;
-    const dot = document.createElement("i"); dot.className = "trav"; sg.appendChild(dot); let done = false;
-    inView(sg, (v) => { if (!v || done) return; done = true; const len = p.getTotalLength(), t0 = performance.now() + 2400, dur = 1700;
-      const tick = (t) => { let k = (t - t0) / dur; if (k < 0) return requestAnimationFrame(tick); if (k >= 1) { dot.style.opacity = "0"; return; } k = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; const pt = p.getPointAtLength(len * k); dot.style.left = pt.x + "%"; dot.style.top = pt.y + "%"; dot.style.opacity = "1"; requestAnimationFrame(tick); };
-      requestAnimationFrame(tick); }, { threshold: .6 });
-  });
-
   /* 14: a packet travels the loop. Each node lights as it passes, and the centre keeps a notch for every lap. */
   $$("[data-loop]").forEach((root) => {
     const orb = root.querySelector(".orb"), nodes = $$("b", root), ticks = $$(".nt line", root); if (REDUCED) return;

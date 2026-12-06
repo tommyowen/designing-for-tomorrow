@@ -5,10 +5,11 @@ Status as of 5 Dec 2026. "Needs Tom" means a wording or approval call only he ca
 ## 1. Decisions waiting on Tom
 - **Approved by Tom 5 Dec:** the drafted intro questions and answers and the extra feedback examples. Previously listed as: The intro's three questions and their answers (`NEED`, `WHY`, `WHAT`, `HOW` in `src/intro.js`), and three of the four feedback examples (`FEEDBACK` in `build.py`; only "Make it bigger" is his).
 - **Vibe OS Sandbox.** Not embedded. The file is about 860 KB of code once its images are set aside, including a second app packed inside it, which was too much to read in full in the chat session. To add it: copy the file to `dist/work/vibeos-sandbox.html` and add a second button to the Vibe OS row in `fig22` (`build.py`), the same way the other three are wired.
-- **Page 21, "Where can exceptional design make the greatest difference?"** Add one line that carries the senior guidance: question the familiar pattern. Candidate from his own notes: "Internal shouldn't mean inferior." Needs Tom.
+- **Done 6 Dec (Tom placed "Internal shouldn't mean inferior." as a pull quote on page 21).** Previously: **Page 21, "Where can exceptional design make the greatest difference?"** Add one line that carries the senior guidance: question the familiar pattern. Candidate from his own notes: "Internal shouldn't mean inferior." Needs Tom.
 - **A home for "AI changes what an interface is."** The intro now acts it out, but no page states it. Needs Tom's wording.
 - **Page 09, how we're organized.** Shows roles only. Confirm whether names ever appear, or whether the page is cut for partner audiences.
 - **Pilots.** The source lists two proposed pilots (Why Build, Design Crit) and four next priorities. Tom recalled more pilots; confirm which, if any, to promote.
+- Move page 22 (the work) up after the pillars: structural, not done in this pass.
 - **Sharing.** The published artifact is public. It contains the live Zenith prototype and internal philosophy.
 
 ## 0a. Intro visuals: not updated since the story changed (do this with the illustration lift)

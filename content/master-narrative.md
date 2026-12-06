@@ -30,6 +30,15 @@ The value of design isn't disappearing. It's evolving.
 
 **Visual / interaction:** Proliferation of forms, concepts or compositions followed by intentional selection. Do not imply measurable changes with an unsupported chart.
 
+### Point of view (the screen between the intro and page 03)
+**On-page**
+
+# Never before has a designer had so much power.
+We can take an idea from our mind, understand how we want someone to feel, pull the research together, design it and even code it.
+So can everyone else. That's why judgment matters more: whether it solves the right problem, where it falls short, and how far to take it.
+That power comes with responsibility to the user, our clients and the business.
+So we raise the floor of what everyone can create, and keep pushing the ceiling of what's possible.
+
 ### 03 / The creative process
 **On-page**
 
@@ -40,7 +49,7 @@ But the messy part of design still matters. It's where we discover possibilities
 
 It used to be that you could move too slowly. Now the danger is settling too early.
 
-**Graphic labels:** The trap: Problem → First plausible answer. The opportunity: Ambiguity → Exploration → Intentional direction. Faster to possibility. Not necessarily faster to final.
+**Graphic labels:** Before: Strategy / Design, squeezed / Build. Now: Strategy / First plausible answer / Explore wide / Ground / Decide / Build. Don't go fast to final. Go fast to possibilities.
 
 **Presenter notes:** We have all experienced strategy having considerable runway while design gets compressed at the end. AI lets design start sooner and contribute earlier, not replace strategy or research. AI helps frame hypotheses; it cannot manufacture customer truth.
 
@@ -54,6 +63,7 @@ It used to be that you could move too slowly. Now the danger is settling too ear
 # Make good design accessible.
 # Make exceptional design intentional.
 Give everyone the ability to build with confidence, develop designers who think independently, and invest our creative talent where it can make the greatest difference.
+**Pull quote:** We don't need a designer to be the designer on absolutely everything.
 
 **Presenter notes:** We don't need a designer to be the designer on absolutely everything. We do have a responsibility to establish what good looks like and make that accessible. Where design can change the outcome, I want us to have the capacity and ambition to push further.
 
@@ -103,6 +113,7 @@ We can participate earlier, make ideas tangible, challenge assumptions and help 
 - **Stay close to the craft.** Keep making, experimenting and developing your capabilities.
 - **Be willing to be wrong.** Challenge assumptions and welcome better ideas.
 - **Make the team better.** Share what you learn and contribute to our collective intelligence.
+**Pull quote:** We spend all this time and it still doesn't hit the mark, because we didn't ask the questions.
 
 **Presenter notes:** I don't expect everyone to have all the answers. I expect curiosity and a willingness to form a perspective. There is a difference between asking what I want you to do and bringing a direction with rationale that we can challenge together. Defending thinking doesn't mean refusing to change it. Independence is not isolation.
 
@@ -119,6 +130,7 @@ Experience brings intuition, judgment and perspective. Fresh perspectives bring 
 We need both.
 
 And as design leaders, we should stay connected to the work we're asking others to do.
+**Pull quote:** I stay close to the work on purpose. The goal is a team that holds the same standard whether I'm in the room or not.
 
 **Graphic labels:** Vision — Where could this go? Experience — How should it work? Craft — How should it feel?
 
@@ -155,6 +167,7 @@ Challenge the idea, not the individual. Be constructive, specific and willing to
 Defend the intent, not the elements on the page.
 
 The goal isn't agreement. It's a better outcome.
+**Pull quote:** I don't want critique to become about what I personally like.
 
 **Presenter notes:** I don't want critique to become about what I personally like. If a designer's rationale supports the experience, I'm open to a different answer than the one I might have arrived at. Be kind enough to challenge each other rather than simply be nice (inspired by Ramp's Diego Zaks).
 
@@ -216,6 +229,7 @@ Challenge the problem during intent. The possibilities during exploration. The i
 
 # What we learn today should improve what someone builds tomorrow.
 We shouldn't have to solve the same foundational design problems or give the same feedback repeatedly.
+If we keep finding the same problems with progressive forms, button hierarchy or unnecessary complexity, we shouldn't have to repeat that feedback indefinitely.
 
 By capturing proven principles, patterns, examples and methodologies, we can make our collective design intelligence accessible to both people and AI.
 
@@ -231,7 +245,7 @@ The goal is a stronger starting point for everyone, without restricting what exc
 **On-page**
 
 # Make our collective intelligence accessible.
-Imagine being able to draw on the team's established methodologies, design principles, experience patterns and specialist knowledge whenever you need them.
+Draw on the team's established methodologies, design principles, experience patterns and specialist knowledge whenever you need them.
 
 Not a collection of generic prompts. Intelligence informed by how we work, what we've learned and what we believe good looks like.
 
@@ -278,16 +292,24 @@ Specialist knowledge comes together behind the experience, making it easier for 
 ### 18 / Creative capacity
 **On-page**
 
-# What if we thought differently about creative capacity?
-Today, we think about resourcing primarily in terms of people, their expertise and their availability.
+# We need to think differently about creative capacity.
+Today, capacity means people and their availability.
 
-Imagine being able to deploy additional intelligence alongside a designer, helping them research, explore, prototype, communicate and evaluate their work.
+The same assistant that helps you check your thinking can take on the work around the work. It can pull the research together, draft a few directions, build a first prototype and check it against what we know good looks like.
+
+The designer briefs it, reviews what comes back and decides.
 
 The designer remains responsible for the direction, judgment and quality of the experience.
 
 What changes is the capacity available to them.
 
-**Graphic labels:** Traditional resourcing / Human + agent. Extend capacity. Preserve human accountability.
+**Graphic labels:** Traditional resourcing / Designer + one assistant. Extend capacity. Preserve human accountability.
+
+**You call it by name.** A designer runs Why Build or Design Crit on their own work.
+**It chooses.** You describe the goal. The assistant selects the skills and shows what it picked, so you can correct it.
+**It works alongside.** You hand it a brief. It does a defined job and comes back for review.
+**Step tags:** Proposed pilot / Direction to test / Later
+**Step note:** Each step is earned by the one before it.
 
 **Presenter notes:** Rather than just seeing agents as tools, think about capabilities we can deploy alongside the team. Define responsibilities, context, evaluation criteria and a human owner. The internal headcount analogy is useful for resourcing, not for claiming agent = employee or promising staffing reductions. Measure net time recovered and quality including human review.
 
@@ -311,7 +333,7 @@ These are our proposed starting points because they address challenges we encoun
 
 ## 07 — Intentional Excellence (20–22)
 
-### 20 / Establish a stronger starting point
+### 20 / Raise the floor
 **On-page**
 
 # Good design should be accessible to everyone.
@@ -322,21 +344,24 @@ Clear interactions. Purposeful copy. Appropriate components. Strong design funda
 As that capability matures, we can extend it into more client-facing experiences with the right expertise, validation and oversight.
 
 Enabling everyone to build doesn't diminish the value of specialist design.
+**Pull quote:** The first question I ask is whether it was grounded in best practices.
 
 **Presenter notes:** We'd like critique to focus on meaning, not repeatedly correcting basic hierarchy, components or language. Client work is a capability we can grow into; not everybody has the experience or context to determine readiness. Outputs share the same quality bar; release risk differs.
 
 **Visual / interaction:** Diverse creations with a common baseline (not identical templates). Reveal shared principles beneath them.
 
-### 21 / Where we push further
+### 21 / Push the ceiling
 **On-page**
 
 # Where can exceptional design make the greatest difference?
+Not everything needs to be an 11/10.
 - **Commercial opportunity** — Experiences that support client opportunities and growth for the firm.
 - **Strategic importance** — P1 initiatives and differentiated capabilities that shape our future.
 - **Brand visibility** — High-profile moments where the experience influences how people perceive our capabilities.
 - **Sustained value** — The products, tools and experiences we rely on repeatedly.
 
 Good design is the foundation. Exceptional design is an intentional investment.
+**Pull quote:** Internal shouldn't mean inferior.
 
 **Presenter notes:** For EmTech Vibe experiences with CEOs and CTOs, push beyond expectations. Same for P1 and commercial opportunities. Also, why take quality shortcuts for things we use ourselves only to be frustrated down the road? Internal shouldn't mean inferior. A disposable experiment is different from a daily-use tool; judgment means knowing when extra effort compounds.
 
@@ -406,6 +431,8 @@ Success is not the number of Skills we've built. It's the difference they make t
 # More people capable of making.
 # More designers capable of shaping.
 # More room to create something exceptional.
+
+Be curious, explore, and more importantly, have fun.
 
 Growth AI / Creative
 

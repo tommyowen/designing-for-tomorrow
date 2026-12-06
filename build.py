@@ -22,7 +22,9 @@ for sec in re.split(r'\n(?=### |## )', md):
         line = line.strip()
         if not line or line == '**On-page**' or line.startswith('**Presenter notes') or line.startswith('**Visual'): continue
         if line.startswith('# '): pg['heads'].append(line[2:]); continue
-        m2 = re.match(r'\*\*(Graphic labels|Graphic|Small future-state teaser):\*\*\s*(.+)', line)
+        m2 = re.match(r'\*\*Pull quote:\*\*\s*(.+)', line)
+        if m2: pg['blocks'].append(('q', m2.group(1))); continue
+        m2 = re.match(r'\*\*(Graphic labels|Graphic|Small future-state teaser|Step tags|Step note):\*\*\s*(.+)', line)
         if m2: pg['labels'][m2.group(1)] = m2.group(2); continue
         m2 = re.match(r'- \*\*(.+?)\*\*(?: —)?\s*(.+)', line)
         if m2: pg['blocks'].append(('li', m2.group(1), m2.group(2))); continue
@@ -50,19 +52,25 @@ PRI = {'pilot-proposed': ('Proposed pilot', 'pilot'), 'next-priority': ('Next pr
 # ---------- figures ----------
 def fig03(pg):
     lead = [('p', 'We have all experienced strategy having considerable runway while design gets compressed at the end.')]   # his line, lifted from this page's presenter notes
-    def fan(pick):
-        out = ''
-        for k, a in enumerate([40, -40, 24, -24, 9, -9]):
-            cls = ' class="pick"' if k == pick else ''
-            out += f'<path{cls} pathLength="1" d="M0 50 C 26 50, 24 {50 - a}, 50 {50 - a} S 74 50, 100 50" style="transition-delay:{.5 + k * .09:.2f}s"/>'
-        return f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{out}</svg>'
-    return paras(lead + pg['blocks']) + f"""<figure class="fig f03" data-r="3" role="img" aria-label="Two timelines with the same start and end. Before: a long wait, then exploration compressed at the end. Now: a short wait, then exploration across the span, passing the first plausible answer and narrowing to an intentional direction.">
-<div class="tl">
-<div class="trow"><span class="lk">Before</span><div class="track"><div class="sg wait" style="flex:70"><em>Waiting</em></div><div class="sg exp" style="flex:30">{fan(2)}<em>Exploration</em></div></div></div>
-<div class="trow now"><span class="lk">Now</span><div class="track"><div class="sg wait" style="flex:14"><em>Wait</em></div><div class="sg exp" style="flex:86">{fan(2)}<span class="fpa"><i></i>First plausible answer</span><em>Exploration</em></div></div></div>
-<div class="trow ax"><span></span><div class="axis"><span>Ambiguity</span><span>Intentional direction</span></div></div>
+    # Before / Now as two timelines of the same length, drawn with frames: an "option" is one small frame, the intro's option card seen from further back.
+    # Times are seconds after the figure comes into view. Sibling step 70ms (Before frames), 40ms for the pour.
+    fr = lambda cls, d, extra='': f'<i class="fr{cls}" style="--d:{d:.2f}s"{extra}></i>'
+    before = ('<i class="bar strat" style="grid-column:1;--d:0s;--t:1.6s"></i><em style="grid-column:1;--d:.2s">Strategy</em>'
+              + '<div class="frs c3" style="grid-column:2">' + fr('', 1.6) + fr('', 1.67) + fr(' ship', 1.74) + '</div><em class="mid" style="grid-column:2;--d:1.7s">Design, squeezed</em>'
+              + '<i class="bar build fade" style="grid-column:3;--d:2.2s"></i><em style="grid-column:3;--d:2.2s">Build</em>')
+    field = ''.join(fr((' first' if k == 0 else '') + (' x' if k % 7 > 4 else ''), .7 + k * .04) for k in range(21))
+    ground = ''.join(fr(' dim' if k in (1, 2, 5) else '', 2.0 + k * .05) for k in range(6))
+    now = ('<i class="bar strat" style="grid-column:1;--d:.3s;--t:.4s"></i><em style="grid-column:1;--d:.4s">Strategy</em>'
+           + f'<div class="frs c7" style="grid-column:2"><span class="fpa2" style="--d:.7s">First plausible answer</span>{field}</div><em style="grid-column:2;--d:.9s">Explore wide</em>'
+           + f'<div class="frs c2" style="grid-column:3">{ground}</div><em class="mid" style="grid-column:3;--d:2.1s">Ground</em>'
+           + '<i class="fr dec" style="grid-column:4;--d:3.3s"></i><em style="grid-column:4;--d:3.4s">Decide</em>'
+           + '<i class="bar build fade" style="grid-column:5;--d:3.8s"></i><em style="grid-column:5;--d:3.8s">Build</em>')
+    return paras(lead + pg['blocks']) + f"""<figure class="fig f03" data-r="3" role="img" aria-label="Two timelines of the same length. Before: a long strategy phase, three design options squeezed in with the last one shipped, then build. Now: a short strategy phase, many explored options with the first plausible answer passed early, a smaller grounded set, one chosen direction, then build.">
+<div class="tl2">
+<div class="r"><span class="lk">Before</span><div class="trk b">{before}</div></div>
+<div class="r"><span class="lk">Now</span><div class="trk n">{now}</div></div>
 </div>
-<p class="note">Faster to possibility. Not necessarily faster to final.</p></figure>"""
+<p class="note">Don't go fast to final. Go fast to possibilities.</p></figure>"""
 
 def fig08(pg):
     L = [x.strip() for x in pg['labels']['Graphic labels'].split('?') if x.strip()]
@@ -162,8 +170,12 @@ def fig18(pg):
     for i, w in enumerate(words):
         r = 95 if i % 2 == 0 else 135; a = i * 2 * math.pi / 5 - 1.2; x, y = 150 + r * math.cos(a), 150 + r * math.sin(a)
         orb += f'<line class="spoke" pathLength="1" x1="150" y1="150" x2="{x:.1f}" y2="{y:.1f}" style="transition-delay:{.3 + i * .07:.2f}s"/><circle class="ag" cx="{x:.1f}" cy="{y:.1f}" r="6" style="transition-delay:{.5 + i * .07:.2f}s"/><circle class="go" cx="150" cy="150" r="3" style="--dx:{x - 150:.1f}px;--dy:{y - 150:.1f}px;animation-delay:{i * .9:.1f}s"/>'
+    steps = [(b[1], b[2]) for b in pg['blocks'] if b[0] == 'item']; tags = [t.strip() for t in pg['labels']['Step tags'].split('/')]; assert len(steps) == len(tags) == 3
+    cards = ''.join(f'<div class="pcard" data-r="{i}" style="min-height:0"><span class="tag">{E(tags[i])}</span><h4>{E(a)}</h4><p>{E(t)}</p></div>' for i, (a, t) in enumerate(steps))
+    # the aria sentence on the second diagram is drafted (not narrative copy), approved by Tom as written, 6 Dec: it says the five points are jobs for one assistant, not five agents
     return paras(pg['blocks']) + f'''<figure class="fig" data-r="3"><div class="cap2"><figure><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{me}</svg><figcaption>Traditional resourcing</figcaption></figure>
-<figure><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{ring(135)}{orb}{me}</svg><figcaption>Human + agent</figcaption><div class="chipsline">{"".join(f"<span class=tag>{w}</span>" for w in words)}</div></figure></div><p class="note" style="text-align:center;margin-inline:auto">Extend capacity. Preserve human accountability.</p></figure>'''
+<figure role="group" aria-label="Designer + one assistant. The five points around the designer are jobs the one assistant takes on, not five agents: {", ".join(words)}."><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{ring(135)}{orb}{me}</svg><figcaption>Designer + one assistant</figcaption><div class="chipsline">{"".join(f"<span class=tag>{w}</span>" for w in words)}</div></figure></div><p class="note" style="text-align:center;margin-inline:auto">Extend capacity. Preserve human accountability.</p></figure>
+<div class="cards3">{cards}</div><p class="note">{E(pg["labels"]["Step note"])}</p>'''
 
 def fig19(pg):
     b = pg['blocks']; cards = ''; tail = []
@@ -236,17 +248,18 @@ def generic(pg):
 
 def unit(pg):
     heads = ''.join(f'<span>{E(h)}</span>' for h in pg['heads'])
+    quotes = [b[1] for b in pg['blocks'] if b[0] == 'q']; pg['blocks'] = [b for b in pg['blocks'] if b[0] != 'q']
     body = FIG[pg['n']](pg) if pg['n'] in FIG else generic(pg)
+    if quotes:
+        qh = '<div class="pqs">' + ''.join(f'<blockquote class="pq" data-r="{i + 1}"><p>{E(q)}</p></blockquote>' for i, q in enumerate(quotes)) + '</div>'
+        k = body.find('<figure class="fig'); body = body[:k] + qh + body[k:] if k >= 0 else body + qh
     if pg['n'] == '22': return f'<article class="unit cine" id="p22"><div>{body}</div></article>'
     wide = ' wide' if pg['n'] in ('15', '16', '17') else ''
     return f'<article class="unit{wide}" id="p{pg["n"]}"><div class="kick" data-r><b>{pg["n"]}</b>{E(pg["name"])}</div><div><h3 class="hl" data-r>{heads}</h3>{body}</div></article>'
 
-MANIFESTO = ["As the ability to make becomes more accessible, the role of design isn\u2019t diminished. It evolves.",
- "Our responsibility as design leaders is no longer just to design great experiences ourselves, but to build the infrastructure that enables an entire organization to create better experiences.",
- "That means democratizing the ability to build while elevating the importance of judgment, intentionality and craft.",
- "We should be raising the floor of what everyone can create while continuously pushing the ceiling of what\u2019s possible.",
- "The future of design is as much about shaping how this organization thinks, builds and operates as it is about shaping how an experience looks, works and feels."]
-hub = '<section class="pov" id="pov" data-ch="01"><div class="wrap"><p class="cap" data-r>Our point of view</p><p class="pov1" data-r="1">' + E(MANIFESTO[1]) + '</p><div class="povrest">' + ''.join(f'<p data-r="{i + 2}">{E(t)}</p>' for i, t in enumerate(MANIFESTO[2:])) + '</div></div></section>'
+_pov = [l.strip() for l in re.search(r'### Point of view.*?\*\*On-page\*\*\n(.*?)\n### ', md, re.S).group(1).split('\n') if l.strip()]
+POV_LEAD, POV_REST = _pov[0][2:], _pov[1:]; assert _pov[0].startswith('# ') and len(POV_REST) == 4, _pov
+hub = '<section class="pov" id="pov" data-ch="01"><div class="wrap"><p class="cap" data-r>Our point of view</p><p class="pov1" data-r="1">' + E(POV_LEAD) + '</p><div class="povrest">' + ''.join(f'<p data-r="{i + 2}">{E(t)}</p>' for i, t in enumerate(POV_REST)) + '</div></div></section>'
 for ch in chapters:
     ids = [i for i in ch['ids'] if i not in ('01', '02', '25')]       # 01 and 02 are the intro; 25 is the closing
     if ch['n'] != '01':
@@ -254,7 +267,7 @@ for ch in chapters:
         hub += f'<section class="opener{" vid" if film else ""}" id="c{ch["n"]}" data-ch="{ch["n"]}">{film}<div class="wrap"><div class="rule"><span class="mark" data-r>{ch["n"]}</span><span class="line" data-r></span><span class="pages" data-r="2">Pages {E(ch["pages"])}</span></div><h2 class="ct" data-r="1">{E(ch["title"])}</h2></div></section>'
     hub += f'<div class="read" data-ch="{ch["n"]}"><div class="wrap">' + ''.join(unit(pages[i]) for i in ids) + '</div></div>'
 c = pages['25']
-hub += '<section class="closing" id="p25" data-ch="08"><div class="wrap"><h2>' + ''.join(f'<span data-r="{i * 3}">{E(h)}</span>' for i, h in enumerate(c['heads'])) + '</h2><p class="brand" data-r="9">Growth AI / Creative</p></div></section>'
+hub += '<section class="closing" id="p25" data-ch="08"><div class="wrap"><h2>' + ''.join(f'<span data-r="{i * 3}">{E(h)}</span>' for i, h in enumerate(c['heads'])) + '</h2>' + ''.join(f'<p class="closeline" data-r="8">{E(b[1])}</p>' for b in c['blocks'] if b[0] == 'p' and b[1] != 'Growth AI / Creative') + '<p class="brand" data-r="9">Growth AI / Creative</p></div></section>'
 
 # ---------- assemble ----------
 js0 = open('engine.js').read()
