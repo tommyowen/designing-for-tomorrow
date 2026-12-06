@@ -149,7 +149,7 @@ const decide = ([key, options, ask]) => new Promise((res) => {
     rowEl.appendChild(b); return b;
   });
   tray.className = "in";
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) btns[0].focus({ preventScroll: true }), preview(null);
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) preview(null);
 });
 /* The other ending: not a dashboard. One answer, in the same thin-line kit, that changes with who it is for and how it reaches them. */
 const AUDWORD = { leader: "leader", team: "team", customer: "customer" };
