@@ -202,7 +202,7 @@ Bring the intent, what you've explored, where you're leaning and what you'd like
 
 We're developing collective judgment, not another layer of approval.
 
-**Graphic labels:** Two illustrative mixed pods, sizes 4 and 3; 25 minutes, twice weekly, four-week pilot (proposed). No named assignments yet.
+**Graphic labels:** Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.
 
 **Presenter notes:** Experiment with smaller groups. Mixing leads and individual contributors gives exposure to different perspectives. I won't be a standing participant in every pod. Adapt and assess before standardizing. Truth Seeking Pods inspired by Diego Zaks / Ramp; four-level critique is our adaptation, not a reproduction of their hierarchy.
 
@@ -400,7 +400,7 @@ We should approach our own design intelligence with the same discipline we bring
 
 Advance when we have evidence that it works, not simply because a development cycle has ended.
 
-**Graphic labels:** Prove / weeks 1–2; Validate / weeks 3–4; Enable / weeks 5–6. Proposed two-week rhythm; adapt to complexity, risk and capacity.
+**Graphic labels:** Prove / 01; Validate / 02; Enable / 03.
 
 **Presenter notes:** No big platform first. Start with Why Build and Design Crit, learn from actual work. Use short-cycle development and evaluation practices; not every Skill requires six weeks or full-time effort. Internal → friendly → wider adoption, contingent on evidence.
 
@@ -418,7 +418,7 @@ Capture feedback continuously. Revalidate after material changes. Improve, conso
 
 Success is not the number of Skills we've built. It's the difference they make to the work.
 
-**Graphic labels:** Weekly first 30 days; monthly through day 90; quarterly once stable; continuous feedback and event-triggered validation; six-month library review (supporting detail). Outcomes: quality of decisions, independent building, reduced avoidable rework, creative capacity.
+**Graphic labels:** Continuous feedback and event-triggered validation. Outcomes: quality of decisions, independent building, reduced avoidable rework, creative capacity.
 
 **Presenter notes:** Avoid set-and-forget and duplicate standards. Use real feedback, representative evaluations and impact to decide what to invest in. Calendar is a safety net, not a substitute for continuous evaluation. Proposed intervals, not an industry standard.
 

@@ -106,7 +106,6 @@ def fig12(pg):
     svg = f'<svg class="podsvg" viewBox="0 0 640 250" role="img" aria-label="Two illustrative mixed pods, sizes 4 and 3, each around one piece of work">{pod(170, 4, "Pod of 4", -2.2)}{pod(470, 3, "Pod of 3", -1.2)}</svg>'
     return paras(pg['blocks']) + f"""<figure class="fig f12" data-r="3"><div class="podcol">{svg}
 <div class="plegend"><span><i></i>Design lead</span><span><i class="r"></i>Designer</span><span><i class="w"></i>The work in progress</span></div></div>
-<div class="stats"><div><b>25 minutes</b><span>per session</span></div><div><b>Twice weekly</b><span>cadence</span></div><div><b>Four weeks</b><span>pilot, proposed</span></div></div>
 <p class="note">Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.</p></figure>"""
 
 def fig05(pg):
@@ -223,14 +222,14 @@ def fig22(pg):
 
 def fig23(pg):
     before, items, after = split_at(pg['blocks'], ('item',))
-    weeks = ['Weeks 1–2', 'Weeks 3–4', 'Weeks 5–6']
+    weeks = ['01', '02', '03']      # sequence only; the durations live in practice-playbook.md, 'Timing (proposed, not on the site)'
     cards = ''.join(f'<div class="pcard" data-r="{i}" style="min-height:0"><span class="tag">{weeks[i]}</span><h4>{E(a)}</h4><p>{E(t)}</p></div>' for i, (_, a, t) in enumerate(items))
-    return paras(before) + f'<div class="cards3">{cards}</div><p class="note">Proposed two-week rhythm; adapt to complexity, risk and capacity.</p>' + paras(after)
+    return paras(before) + f'<div class="cards3">{cards}</div>' + paras(after)
 
 def fig24(pg):
-    cad = ['Weekly first 30 days', 'Monthly through day 90', 'Quarterly once stable', 'Continuous feedback and event-triggered validation', 'Six-month library review']
+    cad = ['Continuous feedback and event-triggered validation']      # the review intervals live in practice-playbook.md, 'Timing (proposed, not on the site)'
     out = ['Quality of decisions', 'Independent building', 'Reduced avoidable rework', 'Creative capacity']
-    return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><p class="cap" style="margin:0">Review cadence</p><ol class="cadrail">{"".join(f"<li>{E(c)}</li>" for c in cad[:3])}</ol><div class="chipsline">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad[3:])}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
+    return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><div class="chipsline" style="margin-top:0">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad)}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
 
 FIG = {'03': fig03, '05': fig05, '08': fig08, '09': fig09, '10': fig10, '11': fig11, '12': fig12, '13': fig13, '14': fig14, '15': fig15, '16': fig16, '17': fig17, '18': fig18, '19': fig19, '22': fig22, '23': fig23, '24': fig24}
 
