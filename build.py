@@ -18,8 +18,11 @@ for sec in re.split(r'\n(?=### |## )', md):
     m = re.match(r'### (\d\d) / (.+)', head)
     if not m: continue
     pg = {'n': m.group(1), 'name': m.group(2), 'heads': [], 'blocks': [], 'labels': {}}
+    spoken = False
     for line in sec.split('\n')[1:]:
         line = line.strip()
+        if line.startswith('**Tom, spoken opening'): spoken = True; continue      # presenter note: this line and the paragraph under it are not rendered
+        if spoken and line: spoken = False; continue
         if not line or line == '**On-page**' or line.startswith('**Presenter notes') or line.startswith('**Visual'): continue
         if line.startswith('# '): pg['heads'].append(line[2:]); continue
         m2 = re.match(r'\*\*Pull quote:\*\*\s*(.+)', line)
@@ -258,7 +261,7 @@ def unit(pg):
     return f'<article class="unit{wide}" id="p{pg["n"]}"><div class="kick" data-r><b>{pg["n"]}</b>{E(pg["name"])}</div><div><h3 class="hl" data-r>{heads}</h3>{body}</div></article>'
 
 _pov = [l.strip() for l in re.search(r'### Point of view.*?\*\*On-page\*\*\n(.*?)\n### ', md, re.S).group(1).split('\n') if l.strip()]
-POV_LEAD, POV_REST = _pov[0][2:], _pov[1:]; assert _pov[0].startswith('# ') and len(POV_REST) == 4, _pov
+POV_LEAD, POV_REST = _pov[0][2:], _pov[1:]; assert _pov[0].startswith('# ') and len(POV_REST) == 3, _pov
 hub = '<section class="pov" id="pov" data-ch="01"><div class="wrap"><p class="cap" data-r>Our point of view</p><p class="pov1" data-r="1">' + E(POV_LEAD) + '</p><div class="povrest">' + ''.join(f'<p data-r="{i + 2}">{E(t)}</p>' for i, t in enumerate(POV_REST)) + '</div></div></section>'
 for ch in chapters:
     ids = [i for i in ch['ids'] if i not in ('01', '02', '25')]       # 01 and 02 are the intro; 25 is the closing
@@ -267,7 +270,7 @@ for ch in chapters:
         hub += f'<section class="opener{" vid" if film else ""}" id="c{ch["n"]}" data-ch="{ch["n"]}">{film}<div class="wrap"><div class="rule"><span class="mark" data-r>{ch["n"]}</span><span class="line" data-r></span><span class="pages" data-r="2">Pages {E(ch["pages"])}</span></div><h2 class="ct" data-r="1">{E(ch["title"])}</h2></div></section>'
     hub += f'<div class="read" data-ch="{ch["n"]}"><div class="wrap">' + ''.join(unit(pages[i]) for i in ids) + '</div></div>'
 c = pages['25']
-hub += '<section class="closing" id="p25" data-ch="08"><div class="wrap"><h2>' + ''.join(f'<span data-r="{i * 3}">{E(h)}</span>' for i, h in enumerate(c['heads'])) + '</h2>' + ''.join(f'<p class="closeline" data-r="8">{E(b[1])}</p>' for b in c['blocks'] if b[0] == 'p' and b[1] != 'Growth AI / Creative') + '<p class="brand" data-r="9">Growth AI / Creative</p></div></section>'
+hub += '<section class="closing" id="p25" data-ch="08"><div class="wrap"><div class="closehead"><p class="cap" data-r>Our point of view</p><h2>' + ''.join(f'<span data-r="{i * 3}">{E(h)}</span>' for i, h in enumerate(c['heads'])) + '</h2></div>' + ''.join(f'<p class="closeline" data-r="8">{E(b[1])}</p>' for b in c['blocks'] if b[0] == 'p' and b[1] != 'Growth AI / Creative') + '<p class="brand" data-r="9">Growth AI / Creative</p></div></section>'
 
 # ---------- assemble ----------
 js0 = open('engine.js').read()

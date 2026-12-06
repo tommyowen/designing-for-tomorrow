@@ -14,6 +14,9 @@ Growth AI / Creative
 
 **Presenter notes:** I want to have a conversation that's a little bigger than which AI tools we're using or how quickly we can produce something. I'm more interested in what this moment means for design, how we develop as designers and how we can have a greater impact across Growth AI.
 
+**Tom, spoken opening**
+Never before has a designer had so much power. We can take an idea from our mind, understand how we want someone to feel, pull the research together, design it and even code it. So can everyone else. That's why judgment matters more: whether it solves the right problem, where it falls short, and how far to take it. That power comes with responsibility to the user, our clients and the business.
+
 **Visual:** Expressive cinematic opening; abstract forms evolving and resolving, confident editorial typography. Creative, not corporate. **Interaction:** Subtle invitation to begin; present and explore are visible without competing with the opening.
 
 ### 02 / The shift
@@ -33,11 +36,10 @@ The value of design isn't disappearing. It's evolving.
 ### Point of view (the screen between the intro and page 03)
 **On-page**
 
-# Never before has a designer had so much power.
-We can take an idea from our mind, understand how we want someone to feel, pull the research together, design it and even code it.
-So can everyone else. That's why judgment matters more: whether it solves the right problem, where it falls short, and how far to take it.
-That power comes with responsibility to the user, our clients and the business.
-So we raise the floor of what everyone can create, and keep pushing the ceiling of what's possible.
+# Our responsibility as design leaders is no longer just to design great experiences ourselves, but to build the infrastructure that enables an entire organization to create better experiences.
+That means democratizing the ability to build while elevating the importance of judgment, intentionality and craft.
+We should be raising the floor of what everyone can create while continuously pushing the ceiling of what's possible.
+The future of design is as much about shaping how this organization thinks, builds and operates as it is about shaping how an experience looks, works and feels.
 
 ### 03 / The creative process
 **On-page**
@@ -130,7 +132,6 @@ Experience brings intuition, judgment and perspective. Fresh perspectives bring 
 We need both.
 
 And as design leaders, we should stay connected to the work we're asking others to do.
-**Pull quote:** I stay close to the work on purpose. The goal is a team that holds the same standard whether I'm in the room or not.
 
 **Graphic labels:** Vision — Where could this go? Experience — How should it work? Craft — How should it feel?
 
@@ -167,7 +168,6 @@ Challenge the idea, not the individual. Be constructive, specific and willing to
 Defend the intent, not the elements on the page.
 
 The goal isn't agreement. It's a better outcome.
-**Pull quote:** I don't want critique to become about what I personally like.
 
 **Presenter notes:** I don't want critique to become about what I personally like. If a designer's rationale supports the experience, I'm open to a different answer than the one I might have arrived at. Be kind enough to challenge each other rather than simply be nice (inspired by Ramp's Diego Zaks).
 
@@ -344,7 +344,6 @@ Clear interactions. Purposeful copy. Appropriate components. Strong design funda
 As that capability matures, we can extend it into more client-facing experiences with the right expertise, validation and oversight.
 
 Enabling everyone to build doesn't diminish the value of specialist design.
-**Pull quote:** The first question I ask is whether it was grounded in best practices.
 
 **Presenter notes:** We'd like critique to focus on meaning, not repeatedly correcting basic hierarchy, components or language. Client work is a capability we can grow into; not everybody has the experience or context to determine readiness. Outputs share the same quality bar; release risk differs.
 
