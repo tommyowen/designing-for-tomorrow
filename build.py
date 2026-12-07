@@ -193,12 +193,14 @@ def fig19(pg):
 def fig22(pg):
     before, items, after = split_at(pg['blocks'], ('item',))
     extra = {'Conversational Intelligence': '<button type="button" class="btn" data-live="work/zenith.html" data-title="Zenith, live prototype">Open the live prototype</button>',
-             'Vibe': '<button type="button" class="btn" data-live="work/mars/index.html" data-title="Vibe Mars colony, proof of concept">Open the Mars colony prototype</button>', 'Vibe OS': '<button type="button" class="btn" data-live="work/vibeos-insights/index.html" data-title="Vibe OS Insights, demo feed">Open Vibe OS Insights</button>', 'Do-Go Mapping': '<span class="tag">Example needed</span>'}
+             'Vibe': '<button type="button" class="btn" data-live="work/mars/index.html" data-title="Vibe Mars colony, proof of concept">Open the Mars colony prototype</button>', 'Vibe OS': '<button type="button" class="btn" data-live="work/vibeos-insights/index.html" data-title="Vibe OS Insights, demo feed">Open Vibe OS Insights</button>', 'Golden Ticket': '<button type="button" class="btn" data-live="work/golden-ticket.html" data-title="Golden Ticket, prototype">Open the Golden Ticket</button>'}
     # A deck you move through (the technique is Google Flow's "Flow Sessions": a list of names, and cards offset in depth by their distance
     # from the chosen one). Names and descriptions are his, verbatim. The pictures are frames captured from the prototypes themselves.
-    # The kind labels reuse the wording already on the buttons' titles; "Example needed" stays a labelled placeholder.
-    IMG = {'Vibe': 'media/work-vibe.jpg', 'Conversational Intelligence': 'media/work-ci.jpg', 'Vibe OS': 'media/work-vibeos.jpg'}
-    KIND = {'Vibe': 'Proof of concept', 'Conversational Intelligence': 'Live prototype', 'Vibe OS': 'Demo feed', 'Do-Go Mapping': 'Example needed'}
+    # The kind labels reuse the wording already on the buttons' titles.
+    # Golden Ticket (7 Dec) replaces the Do-Go Mapping placeholder. Its name is shortened with Tom's say-so; its description line, kind label and
+    # button text are DRAFTED, not Tom's words: needs Tom before publishing.
+    IMG = {'Vibe': 'media/work-vibe.jpg', 'Conversational Intelligence': 'media/work-ci.jpg', 'Vibe OS': 'media/work-vibeos.jpg', 'Golden Ticket': 'media/work-ticket.jpg'}
+    KIND = {'Vibe': 'Proof of concept', 'Conversational Intelligence': 'Live prototype', 'Vibe OS': 'Demo feed', 'Golden Ticket': 'Prototype'}
     PLAY = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3.5v11l9-5.5z" fill="currentColor"/></svg>'
     ARW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     import re as _re

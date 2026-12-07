@@ -376,7 +376,7 @@ Good design is the foundation. Exceptional design is an intentional investment.
 
 **Vibe OS** — Designing for the people operating the experience as well as the people attending it.
 
-**Do-Go Mapping** — Making experience thinking tangible before committing to code.
+**Golden Ticket** — Designing the invitation as part of the experience, not the message before it.
 
 These are examples of the direction we're moving in and the foundation we can continue to build on.
 
