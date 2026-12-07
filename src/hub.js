@@ -36,7 +36,7 @@
       const c = CAPS.find((x) => x.id === id); btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
       detail.classList.remove("swap"); void detail.offsetWidth; detail.textContent = "";
       const h = document.createElement("h6"); h.append(document.createTextNode(c.name)); const t = text("span", "tag" + (c.priority !== "future-opportunity" ? " hot" : ""), PRI[c.priority][0]); h.append(t, text("span", "tag", c.family));
-      detail.append(h, kv([["Solves", c.solves], ["When", c.when], ["Status", "Not confirmed live"]])); detail.classList.add("swap");
+      detail.append(h, kv([["Solves", c.solves], ["When", c.when]])); detail.classList.add("swap");
     };
     btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.id)));
     const fb = $$(".seg button", root); fb.forEach((b) => b.addEventListener("click", () => { fb.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); const f = b.dataset.f; btns.forEach((c) => c.classList.toggle("fade", f !== "all" && c.dataset.p !== f)); }));
