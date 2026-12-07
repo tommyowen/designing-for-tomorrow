@@ -65,7 +65,6 @@ It used to be that you could move too slowly. Now the danger is settling too ear
 # Make good design accessible.
 # Make exceptional design intentional.
 Give everyone the ability to build with confidence, develop designers who think independently, and invest our creative talent where it can make the greatest difference.
-**Pull quote:** We don't need a designer to be the designer on absolutely everything.
 
 **Presenter notes:** We don't need a designer to be the designer on absolutely everything. We do have a responsibility to establish what good looks like and make that accessible. Where design can change the outcome, I want us to have the capacity and ambition to push further.
 
@@ -106,7 +105,7 @@ We can participate earlier, make ideas tangible, challenge assumptions and help 
 
 **Visual / interaction:** Expanding field of contribution, examples across research, vision, prototyping, storytelling and implementation; not a rigid job description.
 
-### 07 / What I expect from our designers
+### 07 / What we expect from our designers
 **On-page**
 
 # Don't just bring the work. Bring the thinking.
@@ -115,7 +114,6 @@ We can participate earlier, make ideas tangible, challenge assumptions and help 
 - **Stay close to the craft.** Keep making, experimenting and developing your capabilities.
 - **Be willing to be wrong.** Challenge assumptions and welcome better ideas.
 - **Make the team better.** Share what you learn and contribute to our collective intelligence.
-**Pull quote:** We spend all this time and it still doesn't hit the mark, because we didn't ask the questions.
 
 **Presenter notes:** I don't expect everyone to have all the answers. I expect curiosity and a willingness to form a perspective. There is a difference between asking what I want you to do and bringing a direction with rationale that we can challenge together. Defending thinking doesn't mean refusing to change it. Independence is not isolation.
 
@@ -150,8 +148,6 @@ Our portfolio structure gives designers clear direction and accountability. Our 
 Design leads establish direction and support their portfolios. Designers own their work, decisions and development.
 
 We operate as one creative team.
-
-**Graphic labels:** Growth AI / Creative Lead — Vision, direction, talent, creative excellence. Melanie — Design Lead, Vibe; Josh — Design Lead, AI Pulse; Carol — Design Lead, Conversational Intelligence (Zenith). Design talent: Reyia, Sophia, Bridget, Maya. Individual assignments not confirmed.
 
 **Presenter notes:** Portfolio leads are the first point of alignment. My role is broader creative direction, developing the team and involvement where I can make a meaningful difference. The organizational structure shouldn't dictate who we learn from or who can challenge us.
 
@@ -202,7 +198,7 @@ Bring the intent, what you've explored, where you're leaning and what you'd like
 
 We're developing collective judgment, not another layer of approval.
 
-**Graphic labels:** Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.
+**Graphic labels:** Two illustrative mixed pods, sizes 4 and 3. No named assignments yet. Truth Seeking Pods are inspired by Ramp's design practice.
 
 **Presenter notes:** Experiment with smaller groups. Mixing leads and individual contributors gives exposure to different perspectives. I won't be a standing participant in every pod. Adapt and assess before standardizing. Truth Seeking Pods inspired by Diego Zaks / Ramp; four-level critique is our adaptation, not a reproduction of their hierarchy.
 
@@ -303,7 +299,7 @@ The designer remains responsible for the direction, judgment and quality of the 
 
 What changes is the capacity available to them.
 
-**Graphic labels:** Traditional resourcing / Designer + one assistant. Extend capacity. Preserve human accountability.
+**Graphic labels:** Today / Designer + one assistant. Extend capacity. Preserve human accountability.
 
 **You call it by name.** A designer runs Why Build or Design Crit on their own work.
 **It chooses.** You describe the goal. The assistant selects the skills and shows what it picked, so you can correct it.
@@ -353,7 +349,6 @@ Enabling everyone to build doesn't diminish the value of specialist design.
 **On-page**
 
 # Where can exceptional design make the greatest difference?
-Not everything needs to be an 11/10.
 - **Commercial opportunity** — Experiences that support client opportunities and growth for the firm.
 - **Strategic importance** — P1 initiatives and differentiated capabilities that shape our future.
 - **Brand visibility** — High-profile moments where the experience influences how people perceive our capabilities.
@@ -362,7 +357,7 @@ Not everything needs to be an 11/10.
 Good design is the foundation. Exceptional design is an intentional investment.
 **Pull quote:** Internal shouldn't mean inferior.
 
-**Presenter notes:** For EmTech Vibe experiences with CEOs and CTOs, push beyond expectations. Same for P1 and commercial opportunities. Also, why take quality shortcuts for things we use ourselves only to be frustrated down the road? Internal shouldn't mean inferior. A disposable experiment is different from a daily-use tool; judgment means knowing when extra effort compounds.
+**Presenter notes:** Not everything needs to be an 11/10. For EmTech Vibe experiences with CEOs and CTOs, push beyond expectations. Same for P1 and commercial opportunities. Also, why take quality shortcuts for things we use ourselves only to be frustrated down the road? Internal shouldn't mean inferior. A disposable experiment is different from a daily-use tool; judgment means knowing when extra effort compounds.
 
 **Visual / interaction:** Shared quality floor and selective peaks (conceptual, not quantified). Reveal real project examples for each investment consideration.
 
