@@ -14,6 +14,9 @@ Growth AI / Creative
 
 **Presenter notes:** I want to have a conversation that's a little bigger than which AI tools we're using or how quickly we can produce something. I'm more interested in what this moment means for design, how we develop as designers and how we can have a greater impact across Growth AI.
 
+**Tom, spoken opening**
+Never before has a designer had so much power. We can take an idea from our mind, understand how we want someone to feel, pull the research together, design it and even code it. So can everyone else. That's why judgment matters more: whether it solves the right problem, where it falls short, and how far to take it. That power comes with responsibility to the user, our clients and the business.
+
 **Visual:** Expressive cinematic opening; abstract forms evolving and resolving, confident editorial typography. Creative, not corporate. **Interaction:** Subtle invitation to begin; present and explore are visible without competing with the opening.
 
 ### 02 / The shift
@@ -33,11 +36,10 @@ The value of design isn't disappearing. It's evolving.
 ### Point of view (the screen between the intro and page 03)
 **On-page**
 
-# Never before has a designer had so much power.
-We can take an idea from our mind, understand how we want someone to feel, pull the research together, design it and even code it.
-So can everyone else. That's why judgment matters more: whether it solves the right problem, where it falls short, and how far to take it.
-That power comes with responsibility to the user, our clients and the business.
-So we raise the floor of what everyone can create, and keep pushing the ceiling of what's possible.
+# Our responsibility as design leaders is no longer just to design great experiences ourselves, but to build the infrastructure that enables an entire organization to create better experiences.
+That means democratizing the ability to build while elevating the importance of judgment, intentionality and craft.
+We should be raising the floor of what everyone can create while continuously pushing the ceiling of what's possible.
+The future of design is as much about shaping how this organization thinks, builds and operates as it is about shaping how an experience looks, works and feels.
 
 ### 03 / The creative process
 **On-page**
@@ -130,7 +132,6 @@ Experience brings intuition, judgment and perspective. Fresh perspectives bring 
 We need both.
 
 And as design leaders, we should stay connected to the work we're asking others to do.
-**Pull quote:** I stay close to the work on purpose. The goal is a team that holds the same standard whether I'm in the room or not.
 
 **Graphic labels:** Vision — Where could this go? Experience — How should it work? Craft — How should it feel?
 
@@ -167,7 +168,6 @@ Challenge the idea, not the individual. Be constructive, specific and willing to
 Defend the intent, not the elements on the page.
 
 The goal isn't agreement. It's a better outcome.
-**Pull quote:** I don't want critique to become about what I personally like.
 
 **Presenter notes:** I don't want critique to become about what I personally like. If a designer's rationale supports the experience, I'm open to a different answer than the one I might have arrived at. Be kind enough to challenge each other rather than simply be nice (inspired by Ramp's Diego Zaks).
 
@@ -202,7 +202,7 @@ Bring the intent, what you've explored, where you're leaning and what you'd like
 
 We're developing collective judgment, not another layer of approval.
 
-**Graphic labels:** Two illustrative mixed pods, sizes 4 and 3; 25 minutes, twice weekly, four-week pilot (proposed). No named assignments yet.
+**Graphic labels:** Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.
 
 **Presenter notes:** Experiment with smaller groups. Mixing leads and individual contributors gives exposure to different perspectives. I won't be a standing participant in every pod. Adapt and assess before standardizing. Truth Seeking Pods inspired by Diego Zaks / Ramp; four-level critique is our adaptation, not a reproduction of their hierarchy.
 
@@ -344,7 +344,6 @@ Clear interactions. Purposeful copy. Appropriate components. Strong design funda
 As that capability matures, we can extend it into more client-facing experiences with the right expertise, validation and oversight.
 
 Enabling everyone to build doesn't diminish the value of specialist design.
-**Pull quote:** The first question I ask is whether it was grounded in best practices.
 
 **Presenter notes:** We'd like critique to focus on meaning, not repeatedly correcting basic hierarchy, components or language. Client work is a capability we can grow into; not everybody has the experience or context to determine readiness. Outputs share the same quality bar; release risk differs.
 
@@ -377,7 +376,7 @@ Good design is the foundation. Exceptional design is an intentional investment.
 
 **Vibe OS** — Designing for the people operating the experience as well as the people attending it.
 
-**Do-Go Mapping** — Making experience thinking tangible before committing to code.
+**Golden Ticket** — Designing the invitation as part of the experience, not the message before it.
 
 These are examples of the direction we're moving in and the foundation we can continue to build on.
 
@@ -401,7 +400,7 @@ We should approach our own design intelligence with the same discipline we bring
 
 Advance when we have evidence that it works, not simply because a development cycle has ended.
 
-**Graphic labels:** Prove / weeks 1–2; Validate / weeks 3–4; Enable / weeks 5–6. Proposed two-week rhythm; adapt to complexity, risk and capacity.
+**Graphic labels:** Prove / 01; Validate / 02; Enable / 03.
 
 **Presenter notes:** No big platform first. Start with Why Build and Design Crit, learn from actual work. Use short-cycle development and evaluation practices; not every Skill requires six weeks or full-time effort. Internal → friendly → wider adoption, contingent on evidence.
 
@@ -419,7 +418,7 @@ Capture feedback continuously. Revalidate after material changes. Improve, conso
 
 Success is not the number of Skills we've built. It's the difference they make to the work.
 
-**Graphic labels:** Weekly first 30 days; monthly through day 90; quarterly once stable; continuous feedback and event-triggered validation; six-month library review (supporting detail). Outcomes: quality of decisions, independent building, reduced avoidable rework, creative capacity.
+**Graphic labels:** Continuous feedback and event-triggered validation. Outcomes: quality of decisions, independent building, reduced avoidable rework, creative capacity.
 
 **Presenter notes:** Avoid set-and-forget and duplicate standards. Use real feedback, representative evaluations and impact to decide what to invest in. Calendar is a safety net, not a substitute for continuous evaluation. Proposed intervals, not an industry standard.
 

@@ -18,8 +18,11 @@ for sec in re.split(r'\n(?=### |## )', md):
     m = re.match(r'### (\d\d) / (.+)', head)
     if not m: continue
     pg = {'n': m.group(1), 'name': m.group(2), 'heads': [], 'blocks': [], 'labels': {}}
+    spoken = False
     for line in sec.split('\n')[1:]:
         line = line.strip()
+        if line.startswith('**Tom, spoken opening'): spoken = True; continue      # presenter note: this line and the paragraph under it are not rendered
+        if spoken and line: spoken = False; continue
         if not line or line == '**On-page**' or line.startswith('**Presenter notes') or line.startswith('**Visual'): continue
         if line.startswith('# '): pg['heads'].append(line[2:]); continue
         m2 = re.match(r'\*\*Pull quote:\*\*\s*(.+)', line)
@@ -103,7 +106,6 @@ def fig12(pg):
     svg = f'<svg class="podsvg" viewBox="0 0 640 250" role="img" aria-label="Two illustrative mixed pods, sizes 4 and 3, each around one piece of work">{pod(170, 4, "Pod of 4", -2.2)}{pod(470, 3, "Pod of 3", -1.2)}</svg>'
     return paras(pg['blocks']) + f"""<figure class="fig f12" data-r="3"><div class="podcol">{svg}
 <div class="plegend"><span><i></i>Design lead</span><span><i class="r"></i>Designer</span><span><i class="w"></i>The work in progress</span></div></div>
-<div class="stats"><div><b>25 minutes</b><span>per session</span></div><div><b>Twice weekly</b><span>cadence</span></div><div><b>Four weeks</b><span>pilot, proposed</span></div></div>
 <p class="note">Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.</p></figure>"""
 
 def fig05(pg):
@@ -191,12 +193,14 @@ def fig19(pg):
 def fig22(pg):
     before, items, after = split_at(pg['blocks'], ('item',))
     extra = {'Conversational Intelligence': '<button type="button" class="btn" data-live="work/zenith.html" data-title="Zenith, live prototype">Open the live prototype</button>',
-             'Vibe': '<button type="button" class="btn" data-live="work/mars/index.html" data-title="Vibe Mars colony, proof of concept">Open the Mars colony prototype</button>', 'Vibe OS': '<button type="button" class="btn" data-live="work/vibeos-insights/index.html" data-title="Vibe OS Insights, demo feed">Open Vibe OS Insights</button>', 'Do-Go Mapping': '<span class="tag">Example needed</span>'}
+             'Vibe': '<button type="button" class="btn" data-live="work/mars/index.html" data-title="Vibe Mars colony, proof of concept">Open the Mars colony prototype</button>', 'Vibe OS': '<button type="button" class="btn" data-live="work/vibeos-insights/index.html" data-title="Vibe OS Insights, demo feed">Open Vibe OS Insights</button>', 'Golden Ticket': '<button type="button" class="btn" data-live="work/golden-ticket.html" data-title="Golden Ticket, prototype">Open the Golden Ticket</button>'}
     # A deck you move through (the technique is Google Flow's "Flow Sessions": a list of names, and cards offset in depth by their distance
     # from the chosen one). Names and descriptions are his, verbatim. The pictures are frames captured from the prototypes themselves.
-    # The kind labels reuse the wording already on the buttons' titles; "Example needed" stays a labelled placeholder.
-    IMG = {'Vibe': 'media/work-vibe.jpg', 'Conversational Intelligence': 'media/work-ci.jpg', 'Vibe OS': 'media/work-vibeos.jpg'}
-    KIND = {'Vibe': 'Proof of concept', 'Conversational Intelligence': 'Live prototype', 'Vibe OS': 'Demo feed', 'Do-Go Mapping': 'Example needed'}
+    # The kind labels reuse the wording already on the buttons' titles.
+    # Golden Ticket (7 Dec) replaces the Do-Go Mapping placeholder. Its name is shortened with Tom's say-so; its description line, kind label and
+    # button text are DRAFTED, not Tom's words: needs Tom before publishing.
+    IMG = {'Vibe': 'media/work-vibe.jpg', 'Conversational Intelligence': 'media/work-ci.jpg', 'Vibe OS': 'media/work-vibeos.jpg', 'Golden Ticket': 'media/work-ticket.jpg'}
+    KIND = {'Vibe': 'Proof of concept', 'Conversational Intelligence': 'Live prototype', 'Vibe OS': 'Demo feed', 'Golden Ticket': 'Prototype'}
     PLAY = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3.5v11l9-5.5z" fill="currentColor"/></svg>'
     ARW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     import re as _re
@@ -220,14 +224,14 @@ def fig22(pg):
 
 def fig23(pg):
     before, items, after = split_at(pg['blocks'], ('item',))
-    weeks = ['Weeks 1–2', 'Weeks 3–4', 'Weeks 5–6']
+    weeks = ['01', '02', '03']      # sequence only; the durations live in practice-playbook.md, 'Timing (proposed, not on the site)'
     cards = ''.join(f'<div class="pcard" data-r="{i}" style="min-height:0"><span class="tag">{weeks[i]}</span><h4>{E(a)}</h4><p>{E(t)}</p></div>' for i, (_, a, t) in enumerate(items))
-    return paras(before) + f'<div class="cards3">{cards}</div><p class="note">Proposed two-week rhythm; adapt to complexity, risk and capacity.</p>' + paras(after)
+    return paras(before) + f'<div class="cards3">{cards}</div>' + paras(after)
 
 def fig24(pg):
-    cad = ['Weekly first 30 days', 'Monthly through day 90', 'Quarterly once stable', 'Continuous feedback and event-triggered validation', 'Six-month library review']
+    cad = ['Continuous feedback and event-triggered validation']      # the review intervals live in practice-playbook.md, 'Timing (proposed, not on the site)'
     out = ['Quality of decisions', 'Independent building', 'Reduced avoidable rework', 'Creative capacity']
-    return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><p class="cap" style="margin:0">Review cadence</p><ol class="cadrail">{"".join(f"<li>{E(c)}</li>" for c in cad[:3])}</ol><div class="chipsline">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad[3:])}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
+    return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><div class="chipsline" style="margin-top:0">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad)}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
 
 FIG = {'03': fig03, '05': fig05, '08': fig08, '09': fig09, '10': fig10, '11': fig11, '12': fig12, '13': fig13, '14': fig14, '15': fig15, '16': fig16, '17': fig17, '18': fig18, '19': fig19, '22': fig22, '23': fig23, '24': fig24}
 
@@ -258,7 +262,7 @@ def unit(pg):
     return f'<article class="unit{wide}" id="p{pg["n"]}"><div class="kick" data-r><b>{pg["n"]}</b>{E(pg["name"])}</div><div><h3 class="hl" data-r>{heads}</h3>{body}</div></article>'
 
 _pov = [l.strip() for l in re.search(r'### Point of view.*?\*\*On-page\*\*\n(.*?)\n### ', md, re.S).group(1).split('\n') if l.strip()]
-POV_LEAD, POV_REST = _pov[0][2:], _pov[1:]; assert _pov[0].startswith('# ') and len(POV_REST) == 4, _pov
+POV_LEAD, POV_REST = _pov[0][2:], _pov[1:]; assert _pov[0].startswith('# ') and len(POV_REST) == 3, _pov
 hub = '<section class="pov" id="pov" data-ch="01"><div class="wrap"><p class="cap" data-r>Our point of view</p><p class="pov1" data-r="1">' + E(POV_LEAD) + '</p><div class="povrest">' + ''.join(f'<p data-r="{i + 2}">{E(t)}</p>' for i, t in enumerate(POV_REST)) + '</div></div></section>'
 for ch in chapters:
     ids = [i for i in ch['ids'] if i not in ('01', '02', '25')]       # 01 and 02 are the intro; 25 is the closing
@@ -267,7 +271,7 @@ for ch in chapters:
         hub += f'<section class="opener{" vid" if film else ""}" id="c{ch["n"]}" data-ch="{ch["n"]}">{film}<div class="wrap"><div class="rule"><span class="mark" data-r>{ch["n"]}</span><span class="line" data-r></span><span class="pages" data-r="2">Pages {E(ch["pages"])}</span></div><h2 class="ct" data-r="1">{E(ch["title"])}</h2></div></section>'
     hub += f'<div class="read" data-ch="{ch["n"]}"><div class="wrap">' + ''.join(unit(pages[i]) for i in ids) + '</div></div>'
 c = pages['25']
-hub += '<section class="closing" id="p25" data-ch="08"><div class="wrap"><h2>' + ''.join(f'<span data-r="{i * 3}">{E(h)}</span>' for i, h in enumerate(c['heads'])) + '</h2>' + ''.join(f'<p class="closeline" data-r="8">{E(b[1])}</p>' for b in c['blocks'] if b[0] == 'p' and b[1] != 'Growth AI / Creative') + '<p class="brand" data-r="9">Growth AI / Creative</p></div></section>'
+hub += '<section class="closing" id="p25" data-ch="08"><div class="wrap"><div class="closehead"><p class="cap" data-r>Our point of view</p><h2>' + ''.join(f'<span data-r="{i * 3}">{E(h)}</span>' for i, h in enumerate(c['heads'])) + '</h2></div>' + ''.join(f'<p class="closeline" data-r="8">{E(b[1])}</p>' for b in c['blocks'] if b[0] == 'p' and b[1] != 'Growth AI / Creative') + '<p class="brand" data-r="9">Growth AI / Creative</p></div></section>'
 
 # ---------- assemble ----------
 js0 = open('engine.js').read()

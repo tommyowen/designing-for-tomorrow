@@ -245,8 +245,6 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
 }
 @media (prefers-reduced-motion:reduce){#chapm,#chapm.on,#chapscrim{transition:none}}
 
-/* ---- point of view: the lead is one short sentence now, so it takes the statement step ---- */
-.pov1{font-size:var(--t-display2);line-height:1.03;letter-spacing:-.038em;max-width:11em}
 /* ---- pull quote: one small style, reused. Lead size, a hairline on the left, no ornament, no attribution. ---- */
 .pqs{display:grid;gap:var(--sp5);margin-top:var(--sp7,40px);max-width:36em}
 .pq{margin:0;padding:2px 0 2px var(--sp5);border-left:1px solid rgba(255,255,255,.4)}
@@ -310,3 +308,6 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
 }
 /* reduced motion: the finished picture, no animation */
 @media (prefers-reduced-motion:reduce){.f03 .trk>*,.f03 .fr,.f03 .fpa2{opacity:1!important}}
+
+/* ---- closing: the "Our point of view" label, same step and same gap to the statement as on the opening screen ---- */
+.closing .cap{margin:0 0 var(--s3)}

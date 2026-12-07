@@ -61,3 +61,27 @@ Capabilities = what the system should do. Skills = modular methodology, instruct
 
 ## Measures
 Baseline before targets. Quality: repeated foundational issues, stage-appropriate critique. Independence: decisions without unnecessary escalations. Efficiency: rework and net time recovered including review/maintenance. Enablement: independent successful use. Creative capacity: validated alternatives, time for priority work. Collective intelligence: reusable learning. Business: customer outcomes, adoption and commercial outcomes where verifiable. Avoid using less feedback alone as evidence of quality or number of Skills as a success measure.
+
+## Timing (proposed, not on the site)
+Removed from the page on 6 Dec. The sequence stays on the site; these durations and dates live here so nothing is lost.
+
+### Page 12, Truth Seeking Pods (stat row)
+- 25 minutes / per session
+- Twice weekly / cadence
+- Four weeks / pilot, proposed
+- Narrative graphic label, as it was: Two illustrative mixed pods, sizes 4 and 3; 25 minutes, twice weekly, four-week pilot (proposed). No named assignments yet.
+
+### Page 23, Experiment, validate, enable (card tags and note)
+- Prove: Weeks 1–2
+- Validate: Weeks 3–4
+- Enable: Weeks 5–6
+- Proposed two-week rhythm; adapt to complexity, risk and capacity.
+- Narrative graphic label, as it was: Prove / weeks 1–2; Validate / weeks 3–4; Enable / weeks 5–6. Proposed two-week rhythm; adapt to complexity, risk and capacity.
+
+### Page 24, Keep the intelligence alive (review cadence)
+- Label: Review cadence
+- Weekly first 30 days
+- Monthly through day 90
+- Quarterly once stable
+- Six-month library review
+- Narrative graphic label, as it was: Weekly first 30 days; monthly through day 90; quarterly once stable; continuous feedback and event-triggered validation; six-month library review (supporting detail).

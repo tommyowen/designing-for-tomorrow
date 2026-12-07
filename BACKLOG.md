@@ -50,8 +50,8 @@ Motion rule: springs and steps from `reference/relay/src/lib/motion.ts`; animate
 
 ## 3. Assets and demos not placed
 - Done 5 Dec: Mars colony (`dist/work/mars/`) and Vibe OS Insights (`dist/work/vibeos-insights/`) are embedded on page 22 beside Zenith. Tom confirmed he built them and has permission to show them.
-- Do-Go Mapping example and a Vibe session photo: not supplied. Page 22 shows placeholders.
-- Zenith Golden Ticket: files not supplied.
+- Do-Go Mapping example and a Vibe session photo: not supplied. Do-Go Mapping came off page 22 on 7 Dec (replaced by the Golden Ticket); its line was "Do-Go Mapping — Making experience thinking tangible before committing to code."
+- Done 7 Dec: Zenith Golden Ticket supplied (team build, 23 Nov) and placed on page 22 as `dist/work/golden-ticket.html`, unchanged. Its description line on the page is drafted and needs Tom.
 - Voice playbook click-through: asked for early on, not built.
 
 ## 4. Not yet verified
