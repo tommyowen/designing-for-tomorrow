@@ -106,19 +106,13 @@ def fig12(pg):
     svg = f'<svg class="podsvg" viewBox="0 0 640 250" role="img" aria-label="Two illustrative mixed pods, sizes 4 and 3, each around one piece of work">{pod(170, 4, "Pod of 4", -2.2)}{pod(470, 3, "Pod of 3", -1.2)}</svg>'
     return paras(pg['blocks']) + f"""<figure class="fig f12" data-r="3"><div class="podcol">{svg}
 <div class="plegend"><span><i></i>Design lead</span><span><i class="r"></i>Designer</span><span><i class="w"></i>The work in progress</span></div></div>
-<p class="note">Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.</p></figure>"""
+<p class="note">Two illustrative mixed pods, sizes 4 and 3. No named assignments yet.</p><p class="note note2">Truth Seeking Pods are inspired by Ramp's design practice.</p></figure>"""
 
 def fig05(pg):
     links = {'Design Infrastructure': ('c05', 'Enable', '05'), 'A Culture of Critique': ('c04', 'Develop', '04'), 'Intentional Excellence': ('c07', 'Elevate', '07')}
     before, items, after = split_at(pg['blocks'], ('item',))
     cards = ''.join(f'<a class="pcard" href="#{links[a][0]}" data-r="{i}"><span class="tag">{links[a][1]}</span><h4>{E(a)}</h4><p>{E(b)}</p><span class="go">Chapter {links[a][2]} &rarr;</span></a>' for i, (_, a, b) in enumerate(items))
     return paras(before) + f'<div class="cards3">{cards}</div>' + paras(after)
-
-def fig09(pg):
-    return paras(pg['blocks']) + '''<figure class="fig" data-r="3"><div class="org">
-<div class="lead"><strong>Growth AI / Creative Lead</strong><span>Vision, direction, talent, creative excellence.</span></div><i class="stem"></i>
-<div class="pfs"><div class="pf"><strong>Design Lead</strong><span>Vibe</span></div><div class="pf"><strong>Design Lead</strong><span>AI Pulse</span></div><div class="pf"><strong>Design Lead</strong><span>Conversational Intelligence (Zenith)</span></div></div>
-<i class="stem"></i><div class="pf"><strong>Design talent</strong><span>Individual assignments not confirmed.</span></div></div></figure>'''
 
 def fig11(pg):
     before, items, after = split_at(pg['blocks'], ('li',))
@@ -175,7 +169,7 @@ def fig18(pg):
     steps = [(b[1], b[2]) for b in pg['blocks'] if b[0] == 'item']; tags = [t.strip() for t in pg['labels']['Step tags'].split('/')]; assert len(steps) == len(tags) == 3
     cards = ''.join(f'<div class="pcard" data-r="{i}" style="min-height:0"><span class="tag">{E(tags[i])}</span><h4>{E(a)}</h4><p>{E(t)}</p></div>' for i, (a, t) in enumerate(steps))
     # the aria sentence on the second diagram is drafted (not narrative copy): it says the five points are jobs for one assistant, not five agents
-    return paras(pg['blocks']) + f'''<figure class="fig" data-r="3"><div class="cap2"><figure><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{me}</svg><figcaption>Traditional resourcing</figcaption></figure>
+    return paras(pg['blocks']) + f'''<figure class="fig" data-r="3"><div class="cap2"><figure><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{me}</svg><figcaption>Today</figcaption></figure>
 <figure role="group" aria-label="Designer + one assistant. The five points around the designer are jobs the one assistant takes on, not five agents: {", ".join(words)}."><svg viewBox="0 0 300 300" aria-hidden="true">{ring(95)}{ring(135)}{orb}{me}</svg><figcaption>Designer + one assistant</figcaption><div class="chipsline">{"".join(f"<span class=tag>{w}</span>" for w in words)}</div></figure></div><p class="note" style="text-align:center;margin-inline:auto">Extend capacity. Preserve human accountability.</p></figure>
 <div class="cards3">{cards}</div><p class="note">{E(pg["labels"]["Step note"])}</p>'''
 
@@ -185,7 +179,7 @@ def fig19(pg):
     while i < len(b):
         if b[i][0] == 'ih':
             name, txt = b[i][1], b[i + 1][1]; c = cap_by_name[name]
-            cards += f'<div class="pcard" data-r="{len(cards) and 1}"><div class="chipsline" style="margin:0"><span class="tag hot"><i class="dot pilot"></i>Proposed pilot</span><span class="tag">Subject to change</span></div><h4>{E(name)}</h4><p>{E(txt)}</p><details class="more"><summary>Details</summary><dl class="kv"><dt>Solves</dt><dd>{E(c["solves"])}</dd><dt>When</dt><dd>{E(c["when"])}</dd><dt>Audience</dt><dd>{E(c["audience"])}</dd></dl></details></div>'
+            cards += f'<div class="pcard" data-r="{len(cards) and 1}"><div class="chipsline" style="margin:0"><span class="tag hot"><i class="dot pilot"></i>Proposed pilot</span><span class="tag">Subject to change</span></div><h4>{E(name)}</h4><p>{E(txt)}</p></div>'
             i += 2
         else: tail.append(b[i]); i += 1
     return f'<div class="cards2">{cards}</div>' + paras(tail)
@@ -233,7 +227,7 @@ def fig24(pg):
     out = ['Quality of decisions', 'Independent building', 'Reduced avoidable rework', 'Creative capacity']
     return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><div class="chipsline" style="margin-top:0">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad)}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
 
-FIG = {'03': fig03, '05': fig05, '08': fig08, '09': fig09, '10': fig10, '11': fig11, '12': fig12, '13': fig13, '14': fig14, '15': fig15, '16': fig16, '17': fig17, '18': fig18, '19': fig19, '22': fig22, '23': fig23, '24': fig24}
+FIG = {'03': fig03, '05': fig05, '08': fig08, '10': fig10, '11': fig11, '12': fig12, '13': fig13, '14': fig14, '15': fig15, '16': fig16, '17': fig17, '18': fig18, '19': fig19, '22': fig22, '23': fig23, '24': fig24}
 
 def generic(pg):
     out, run_p, run_i = '', [], []
@@ -330,7 +324,7 @@ header{position:fixed;z-index:10;left:var(--pad);right:var(--pad);top:calc(var(-
 
 <main id="hub">''' + hub + '''</main>
 <div id="live" role="dialog" aria-modal="true" aria-label="Live prototype"><div class="bar"><span class="t"></span><button type="button" class="pill">Close</button></div><iframe title="Live prototype"></iframe></div>
-<script>window.CAPS = ''' + json.dumps(caps['capabilities']) + ''';</script>
+<script>window.CAPS = ''' + json.dumps([{k: v for k, v in c.items() if k != 'audience'} for c in caps['capabilities']]) + ''';</script>
 <script>
 (() => {
 "use strict";

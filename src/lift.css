@@ -311,3 +311,6 @@ a.pcard:hover .go,a.pcard:focus-visible .go{color:#fff;translate:4px 0}
 
 /* ---- closing: the "Our point of view" label, same step and same gap to the statement as on the opening screen ---- */
 .closing .cap{margin:0 0 var(--s3)}
+
+/* ---- 12: a second note under the first; it follows on, so no second rule above it ---- */
+.fig .note + .note.note2{margin-top:var(--sp2,8px);padding-top:0;border-top:0}

@@ -85,3 +85,70 @@ Removed from the page on 6 Dec. The sequence stays on the site; these durations 
 - Quarterly once stable
 - Six-month library review
 - Narrative graphic label, as it was: Weekly first 30 days; monthly through day 90; quarterly once stable; continuous feedback and event-triggered validation; six-month library review (supporting detail).
+
+## Removed from the site, 7 Dec (kept here)
+
+### Page 19, card details (Why Build, Design Crit)
+- Why Build. Solves: Challenge value, analogs, differentiation, necessity and scope When: Before funding or building a product, feature or experience Audience: Designers; PM; strategy; engineering
+- Design Crit. Solves: Stage-aware evaluation, material concerns and next steps When: Throughout design, before human critique Audience: Designers; later friendly builders
+
+### Page 15, library: audience per capability
+Note under the figure, as it was: Proposed roadmap; not 30 standalone products. Audiences and timings are planning suggestions, not approved access.
+
+Think
+- Problem Framing: Designers; PM; strategy
+- Why Build: Designers; PM; strategy; engineering
+- Scope Challenge: Designers; PM; engineering
+- Do-Go Mapping: Designers; PM; engineering
+- Experience Map: Designers; PM; strategy
+- Research Synthesis: Designers; strategy; PM
+
+Create
+- Concept Explore: Designers; PM
+- UI Build: Designers; builders; engineering
+- Visual Direction: Designers
+- Interaction Design: Designers; engineering
+- Prototype: Designers; PM; builders
+- Vibe Experience: Designers; Vibe team
+
+Communicate
+- UX Copy: Designers; PM; builders
+- Story Arc: Designers; communications; strategy
+- Executive Comms: Designers; leads; PM; strategy
+- Deck Design: Designers; communications
+- Vibe Voice: Designers; Vibe team
+- Experience Comms: Designers; Vibe team; builders
+
+Evaluate
+- Design Crit: Designers; later friendly builders
+- UX Crit: Designers; PM; builders
+- Craft Crit: Designers
+- Accessibility Check: Designers; engineering; builders
+- Agent Experience Crit: Designers; PM; engineering
+- Experience Test: Designers; QA; engineering
+- Release Check: Designers; PM; engineering
+
+Scale
+- System Check: Designers; builders; engineering
+- Brand Check: Designers; communications; builders
+- Vibe Kit: Designers; Vibe team
+- Handoff: Designers; engineering
+- Capture Learning: Designers; leads
+
+### Page 09, org chart labels
+- Growth AI / Creative Lead: Vision, direction, talent, creative excellence.
+- Design Lead: Vibe
+- Design Lead: AI Pulse
+- Design Lead: Conversational Intelligence (Zenith)
+- Design talent: Individual assignments not confirmed.
+- Narrative graphic label, as it was: Growth AI / Creative Lead — Vision, direction, talent, creative excellence. Melanie — Design Lead, Vibe; Josh — Design Lead, AI Pulse; Carol — Design Lead, Conversational Intelligence (Zenith). Design talent: Reyia, Sophia, Bridget, Maya. Individual assignments not confirmed.
+
+### Pull quotes taken off the page
+- Page 04: We don't need a designer to be the designer on absolutely everything.
+- Page 07: We spend all this time and it still doesn't hit the mark, because we didn't ask the questions.
+- Page 08: I stay close to the work on purpose. The goal is a team that holds the same standard whether I'm in the room or not.
+- Page 10: I don't want critique to become about what I personally like.
+- Page 20: The first question I ask is whether it was grounded in best practices.
+
+### Page 18, caption as it was
+- Traditional resourcing (now "Today")
