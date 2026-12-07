@@ -152,3 +152,6 @@ Scale
 
 ### Page 18, caption as it was
 - Traditional resourcing (now "Today")
+
+### Page 15, library: status row as it was
+- Every capability panel showed "Status: Not confirmed live". Removed 7 Dec, for now.
