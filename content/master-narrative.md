@@ -409,11 +409,13 @@ Our design intelligence should evolve as our understanding, standards and capabi
 
 Every production capability needs accountable ownership, meaningful evaluation criteria and an appropriate review cadence.
 
+Design certifies what goes into the library, so there is one approved version of each skill.
+
 Capture feedback continuously. Revalidate after material changes. Improve, consolidate or retire capabilities as needed.
 
-Success is not the number of Skills we've built. It's the difference they make to the work.
+Success is skills people actually use, and the difference they make to the work.
 
-**Graphic labels:** Continuous feedback and event-triggered validation. Outcomes: quality of decisions, independent building, reduced avoidable rework, creative capacity.
+**Graphic labels:** Continuous feedback and event-triggered validation. Outcomes: certified skills in use, quality of decisions, independent building, reduced avoidable rework, creative capacity.
 
 **Presenter notes:** Avoid set-and-forget and duplicate standards. Use real feedback, representative evaluations and impact to decide what to invest in. Calendar is a safety net, not a substitute for continuous evaluation. Proposed intervals, not an industry standard.
 

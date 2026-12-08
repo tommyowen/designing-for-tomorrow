@@ -224,7 +224,7 @@ def fig23(pg):
 
 def fig24(pg):
     cad = ['Continuous feedback and event-triggered validation']      # the review intervals live in practice-playbook.md, 'Timing (proposed, not on the site)'
-    out = ['Quality of decisions', 'Independent building', 'Reduced avoidable rework', 'Creative capacity']
+    out = ['Certified skills in use', 'Quality of decisions', 'Independent building', 'Reduced avoidable rework', 'Creative capacity']
     return paras(pg['blocks']) + f'<figure class="fig" data-r="3"><div class="chipsline" style="margin-top:0">{"".join(f"<span class=tag>{E(c)}</span>" for c in cad)}</div><p class="cap" style="margin:26px 0 0">Outcomes</p><div class="chipsline">{"".join(f"<span class=\'tag hot\'>{E(c)}</span>" for c in out)}</div></figure>'
 
 FIG = {'03': fig03, '05': fig05, '08': fig08, '10': fig10, '11': fig11, '12': fig12, '13': fig13, '14': fig14, '15': fig15, '16': fig16, '17': fig17, '18': fig18, '19': fig19, '22': fig22, '23': fig23, '24': fig24}
